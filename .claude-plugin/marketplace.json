@@ -7,7 +7,7 @@
     {
       "name": "everyday-aisafety-advisor",
       "source": "./",
-      "description": "Daily AI safety coach for your personal agent: 100 small actions, one a day, with official sources and check-ups.",
+      "description": "Daily AI safety coach for your personal agent: 100 small actions, one a day, with sources you can check.",
       "homepage": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
       "repository": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
       "license": "MIT",
