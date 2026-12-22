@@ -1,6 +1,6 @@
 # Only used if GitHub Pages is switched on: it turns README.md into a website.
 title: Everyday AI Safety Advisor
-tagline: See what your agent can do without asking
+tagline: 100 small actions, one a day
 description: Daily AI safety coach for your personal agent. 100 small actions, one a day, with official sources. For OpenClaw, Hermes Agent and Claude Code.
 url: https://yuzhang-zhong.github.io
 baseurl: /everyday-AIsafety-advisor

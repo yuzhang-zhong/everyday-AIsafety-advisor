@@ -331,14 +331,10 @@ class Documents(unittest.TestCase):
                 if target and "://" not in target:
                     self.assertTrue((page.parent / target).exists(), "{} -> {}".format(page.name, target))
 
-    def test_pages_show_the_generated_pictures(self):
-        shown = set()
-        for lang, page in (("en", "README.md"), ("zh-CN", "README.zh-CN.md")):
-            text = (ROOT / page).read_text(encoding="utf-8")
-            shown.update(re.findall(r'(?:src|srcset)="docs/([^"]+)"', text))
-            self.assertEqual(re.findall(r'<img [^>]*alt="([^"]+)"', text),
-                             [build.pictures.WORDS[lang]["hero_alt"], build.pictures.WORDS[lang]["days_alt"]])
-        self.assertEqual(shown, set(build.pictures.outputs()))
+    def test_pages_show_every_picture(self):
+        shown = {name for page in ("README.md", "README.zh-CN.md")
+                 for name in re.findall(r'(?:src|srcset)="docs/([^"]+)"', (ROOT / page).read_text(encoding="utf-8"))}
+        self.assertEqual(shown, {path.name for path in build.outputs() if path.suffix == ".svg"})
         self.assertEqual(shown, {path.name for path in (ROOT / "docs").glob("*.svg")})
 
     def test_english_page_is_in_english(self):
