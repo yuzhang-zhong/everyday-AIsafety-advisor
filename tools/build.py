@@ -20,7 +20,7 @@ WORDS = {
         "intro": "One a day, in this order. Sources were opened and checked on {checked}. Where none is listed, the action is ordinary good practice.",
         "columns": ("#", "Action", "What to do", "Done when", "Why", "Who", "Again", "Sources"),
         "who": {"agent": "Agent looks", "together": "Together", "you": "You"},
-        "days": "{} days", "skip": "Skip if: ",
+        "days": "{} days", "skip": "Skip if: ", "after": "Builds on {}.", "and": " and ",
         "svg_title": "One hundred days, on one page",
         "svg_legend": {"agent": "your agent can look for you", "together": "you do it together", "you": "only you can do it"},
         "svg_ring": "comes back for a check-up",
@@ -31,7 +31,7 @@ WORDS = {
         "intro": "按这个顺序，每天一条。每个来源都在 {checked} 打开核对过。没有列出来源的，是通用的良好习惯。",
         "columns": ("#", "行动", "怎么做", "怎样算完成", "为什么", "谁来做", "复查", "来源"),
         "who": {"agent": "Agent 来查", "together": "一起做", "you": "你来做"},
-        "days": "{} 天", "skip": "可跳过：",
+        "days": "{} 天", "skip": "可跳过：", "after": "先做过第 {} 条更顺。", "and": "、",
         "svg_title": "一百天，都在这一页",
         "svg_legend": {"agent": "Agent 可以替你查", "together": "你和 Agent 一起做", "you": "只有你能做"},
         "svg_ring": "过一阵会回来复查",
@@ -42,17 +42,18 @@ WORDS = {
 def table(lang):
     words = WORDS[lang]
     lines = ["# " + words["title"], "", words["switch"], "", words["intro"].format(checked=CATALOG["checked"]), ""]
-    number = 0
+    numbers = {action["key"]: n for n, action in enumerate((a for area in CATALOG["areas"] for a in area["actions"]), 1)}
     for area in CATALOG["areas"]:
         lines += ["## " + area["title"][lang], "", "| " + " | ".join(words["columns"]) + " |", "|" + "---|" * len(words["columns"])]
         for action in area["actions"]:
-            number += 1
             do = action["do"][lang]
+            if "after" in action:
+                do += " *" + words["after"].format(words["and"].join(str(numbers[key]) for key in action["after"])) + "*"
             if "skip_if" in action:
                 do += " *" + words["skip"] + action["skip_if"][lang] + "*"
             again = words["days"].format(action["review_days"]) if "review_days" in action else ""
             sources = ", ".join("[{publisher}]({url})".format(**CATALOG["sources"][s]) for s in action["sources"])
-            cells = (number, "**{}** `{}`".format(action["title"][lang], action["key"]), do, action["done_when"][lang], action["why"][lang], words["who"][action["who"]], again, sources)
+            cells = (numbers[action["key"]], "**{}** `{}`".format(action["title"][lang], action["key"]), do, action["done_when"][lang], action["why"][lang], words["who"][action["who"]], again, sources)
             lines.append("| " + " | ".join(str(cell).replace("|", "&#124;") for cell in cells) + " |")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"

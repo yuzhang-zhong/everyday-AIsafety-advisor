@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+The 100 actions now come in the order in which they depend on each other. Your progress stays valid, because it is kept by name and not by number.
+
+- Prepare first, use later: back up the agent's setup before changing it, sign out strangers before setting new passwords, turn on backups before resetting an old device, find your subscriptions before switching off ways to pay, and fill in the emergency card before rehearsing with it.
+- The emergency card starts on day 10, with the stop switch, and grows from there.
+- An action names the ones it builds on. If you skipped or postponed one of them, your agent hears about it and helps with that part first. Nothing is held back.
+- Tests check that nothing comes before what it builds on.
+
 ## 1.1.1 (2026-12-22)
 
 Corrections after a code review of the first version. Your progress file stays valid.

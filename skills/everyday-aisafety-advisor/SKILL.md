@@ -2,7 +2,7 @@
 name: everyday-aisafety-advisor
 description: "Daily AI safety coach for a personal agent. Gives the person one small action a day out of 100, covering what their agent may do, prompt injection, passkeys, voice-clone and payment scams, backups and privacy, then remembers what is done and when to check again. Use when the person asks for a daily safety tip or reminder, asks how safe their agent or accounts are, says 'start my daily AI safety', 'what's today's safety action', 'done', 'later' or 'skip' about one, or thinks they are being scammed or their agent was hijacked. Also in Chinese: '每天一条 AI 安全建议', '帮我检查 Agent 的权限', '我是不是被骗了'."
 license: MIT
-version: 1.1.1
+version: 1.2.0
 ---
 
 # Everyday AI Safety Advisor
@@ -43,6 +43,7 @@ Menus move. If a path in the text doesn't match what they see, look up the maker
 
 When these fields are present:
 
+- `builds_on`: today's action uses the result of these, and they aren't done. Say so in a few words and do the small part it needs along the way, or offer to do that one first. `coach.py show KEY` has its text.
 - `check_up`: they did this on `last_done`. Ask whether it still holds.
 - `skip_if`: if you know it applies, say so and ask whether to skip it.
 - `sent_before` or `times_postponed`: they have seen this one. Say it differently, and offer a smaller first step.

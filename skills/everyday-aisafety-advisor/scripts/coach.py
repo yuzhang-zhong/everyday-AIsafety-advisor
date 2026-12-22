@@ -312,6 +312,9 @@ def describe(action, catalog, progress):
     }
     if "skip_if" in action:
         text["skip_if"] = action["skip_if"][lang]
+    missing = [a for a in progress.actions if a["key"] in action.get("after", ()) and not progress.is_done(a)]
+    if missing:
+        text["builds_on"] = [named(a, lang) for a in missing]
     if progress.is_done(action):
         text["check_up"] = True
         text["last_done"] = progress.finished[action["key"]].isoformat()
