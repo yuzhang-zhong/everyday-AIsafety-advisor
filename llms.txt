@@ -2,7 +2,7 @@
 
 > An open-source agent skill that turns a personal agent into a daily AI safety coach. It gives one person one small action a day out of 100, looks at the agent's own permissions, tools and memory when asked, and remembers what is done and when to check again. English and Simplified Chinese. MIT licence. Works with OpenClaw, Hermes Agent, Claude Code and any agent that reads SKILL.md. Needs Python 3.9 or later, no packages, no account and no network access.
 
-The 100 actions cover ten areas: the first ten days, what the agent can reach, what it reads and installs, accounts and sign-in, money, fake voices and messages, devices and backups, what to share with AI, trusting AI answers, and what to do when something goes wrong. 91 of them link to a source such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own documentation.
+The 100 actions cover ten areas: the first ten days, what the agent can reach, what it reads and installs, accounts and sign-in, money, fake voices and messages, devices and backups, what to share with AI, trusting what AI says and does, and what to do when something goes wrong. 91 of them link to a source such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own documentation.
 
 ## Common questions
 

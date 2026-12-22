@@ -23,7 +23,7 @@ Look for an existing job before you add one. If the person's time has already pa
 |---|---|---|
 | OpenClaw | `openclaw skills install ./skills/everyday-aisafety-advisor` from a clone of this repository | `openclaw cron add --name "AI safety" --cron "0 9 * * *" --tz Europe/Paris --session isolated --message "PROMPT" --announce --channel last` |
 | Hermes Agent | `hermes skills install yuzhang-zhong/everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` | `hermes cron create "0 9 * * *" "PROMPT" --name "AI safety" --skill everyday-aisafety-advisor --deliver telegram` (or another chat you use; the time zone is `timezone` in `config.yaml`) |
-| Claude Code | `claude plugin marketplace add yuzhang-zhong/everyday-AIsafety-advisor`, then `claude plugin install everyday-aisafety-advisor@everyday-aisafety-advisor` | A scheduled task in the desktop app. `/loop` works only while the session is open and ends after 30 days. |
+| Claude Code | `claude plugin marketplace add yuzhang-zhong/everyday-AIsafety-advisor`, then `claude plugin install everyday-aisafety-advisor@everyday-aisafety-advisor` | A local scheduled task in the desktop app. It runs only while the app is open and the computer is awake. Click **Run now** once and choose "always allow" for the command, or the next run waits for you. `/loop` works only while the session is open and ends after 30 days. |
 | Any other agent that reads `SKILL.md` | Copy `skills/everyday-aisafety-advisor/` into its skills folder | Its own scheduler, or a calendar reminder that says "ask my agent for today's safety action" |
 
 To stop: `openclaw cron list`, then `openclaw cron rm ID`; or `hermes cron list`, then `hermes cron remove ID`.
@@ -34,5 +34,5 @@ The scheduled run and the chat must read the same file. By default that is `~/.e
 
 - **In a container or on a cloud machine that is wiped**, choose a path that survives, and use it in both: `--log` in the scheduled prompt, `AI_SAFETY_LOG` or `--log` in the chat. If there is no such place, use the method for agents without Python in `SKILL.md`.
 - **If the machine is in another time zone**, run `coach.py start --timezone` with the person's own. Otherwise "today" changes at the wrong hour. Windows, and some small containers, have no list of time zones. There this option needs one package, with the person's yes: `python3 -m pip install tzdata`.
-- **If commands need approval on this host**, allow `python3 scripts/coach.py` for this skill, with the person's yes. Otherwise the reminder waits for someone to approve it.
+- **If commands need approval on this host**, allow `python3 scripts/coach.py` for this skill, with the person's yes. Otherwise the reminder waits for someone to approve it. In Claude Code an "ask" rule wins over an "allow" rule, so a rule that asks before every command stops the reminder too.
 - **To stop using the skill**, remove the job, then delete the progress file. `coach.py start` prints where it is.

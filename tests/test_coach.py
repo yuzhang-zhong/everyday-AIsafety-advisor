@@ -118,6 +118,15 @@ class DailyFlow(Person):
         self.sleep(400)
         self.assertEqual(self.current(), KEYS[1])
 
+    def test_skipping_does_not_use_up_the_day(self):
+        self.run_coach("start")
+        self.assertEqual(self.today("--scheduled")["action"]["key"], KEYS[0])
+        self.run_coach("skip", KEYS[0])
+        self.assertEqual(self.current(), KEYS[1], "the next one comes in the same message")
+        self.assertEqual(self.today("--scheduled"), {"kind": "quiet"}, "but no second reminder")
+        self.run_coach("done", KEYS[1])
+        self.assertEqual(self.today()["kind"], "handled_today")
+
     def test_undo_takes_back_a_whole_command(self):
         self.run_coach("start")
         self.run_coach("done", KEYS[0])
@@ -144,9 +153,23 @@ class DailyFlow(Person):
         self.run_coach("done", first["key"])
         self.sleep()
         self.assertEqual(self.current(), KEYS[0])
-        self.run_coach("done", KEYS[0])
-        self.sleep()
+        new = [key for key in KEYS if key not in [a["key"] for a in reviewed]]
+        for key in new[:coach.CHECK_UP_GAP]:
+            self.assertEqual(self.current(), key)
+            self.run_coach("done", key)
+            self.sleep()
         self.assertEqual(self.current(), reviewed[1]["key"])
+
+    def test_once_a_week_still_reaches_every_action(self):
+        self.run_coach("start", "--every", "7")
+        seen, weeks = set(), 0
+        while len(seen) < 100:
+            key = self.today("--scheduled")["action"]["key"]
+            self.run_coach("done", key)
+            seen.add(key)
+            weeks += 1
+            self.sleep(7)
+        self.assertLess(weeks, 140, "check-ups may not crowd out new actions")
 
     def test_postponing_a_check_up_keeps_it_done(self):
         self.run_coach("start")
@@ -157,6 +180,18 @@ class DailyFlow(Person):
         self.assertEqual(self.run_coach("status")["totals"]["done"], 1)
         self.sleep(3)
         self.assertTrue(self.today()["action"]["check_up"])
+
+    def test_an_action_names_what_it_builds_on_until_that_is_done(self):
+        self.run_coach("start")
+
+        def missing(key):
+            return [a["key"] for a in self.run_coach("show", key)["actions"][0].get("builds_on", [])]
+        self.assertEqual(missing("money-drill"), ["incident-card", "report-route"])
+        self.run_coach("done", "report-route", "--already")
+        self.run_coach("later", "incident-card")
+        self.assertEqual(missing("money-drill"), ["incident-card"], "postponed is not there yet")
+        self.run_coach("skip", "incident-card")
+        self.assertEqual(missing("money-drill"), [], "what doesn't apply can't be missing")
 
     def test_one_area(self):
         self.run_coach("start")
@@ -195,9 +230,10 @@ class DailyFlow(Person):
         self.assertEqual(seen, KEYS[:5])
         self.run_coach("done", seen[-1])
         self.assertEqual(self.today()["kind"], "handled_today")
-        money = [self.today("--area", "money", "--more")["action"]["key"] for _ in range(13)]
-        self.assertEqual(len(set(money)), 12, "every open one about money")
-        self.assertEqual(money[11:], [KEYS[2], money[0]], "the one seen before comes last, then it starts over")
+        about_money = {a["key"] for a in ACTIONS if "money" in (a["area"], a.get("topic"))} - {seen[-1]}
+        money = [self.today("--area", "money", "--more")["action"]["key"] for _ in range(len(about_money) + 1)]
+        self.assertEqual(set(money), about_money, "every open one about money")
+        self.assertEqual(money[-2:], [KEYS[2], money[0]], "the one seen before comes last, then it starts over")
 
     def test_a_postponed_action_does_not_return_as_another(self):
         self.run_coach("start")
@@ -416,6 +452,12 @@ class Catalog(unittest.TestCase):
                 self.assertNotRegex(action["do"]["zh-CN"], r"^(记住|想好|想一想|下次|不要|别)")
                 self.assertNotRegex(action["done_when"]["en"], r"^You (chose|decided)\b|\b[Yy]ou (know|remember|understand|could|can (say|name|explain|point|reach)|have (decided|chosen))\b")
                 self.assertNotRegex(action["done_when"]["zh-CN"], r"你(们)?(都|也|已经|能)*(知道|记住|清楚|明白|想好|决定|说得出)")
+
+    def test_nothing_comes_before_what_it_builds_on(self):
+        for action in ACTIONS:
+            for key in action.get("after", ()):
+                self.assertIn(key, KEYS, action["key"])
+                self.assertLess(KEYS.index(key), KEYS.index(action["key"]), "{} needs {}".format(action["key"], key))
 
     def test_sources_exist_and_are_used(self):
         used = {s for a in ACTIONS for s in a["sources"]}

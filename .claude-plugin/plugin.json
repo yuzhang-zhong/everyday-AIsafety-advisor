@@ -1,7 +1,7 @@
 {
   "name": "everyday-aisafety-advisor",
   "description": "Daily AI safety coach for your personal agent: 100 small actions, one a day, with sources you can check. Works in English and Chinese.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": {"name": "yuzhang-zhong", "url": "https://github.com/yuzhang-zhong"},
   "homepage": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
   "repository": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",

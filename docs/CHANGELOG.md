@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+The 100 actions now come in the order in which they depend on each other. Your progress stays valid, because it is kept by name and not by number.
+
+- Prepare first, use later: move keys out of the agent's files before copying its setup, back that up before changing it, sign out strangers before setting new passwords, turn on backups before resetting an old device, and fill in the emergency card before rehearsing with it.
+- The emergency card starts on day 10, with the stop switch, and grows from there.
+- An action names the ones it builds on, as long as they are open. Your agent helps with the part you need on the way. Nothing is held back.
+- Skipping something that doesn't apply no longer uses up the day. You get the next one straight away.
+- With one action a week, check-ups used to push new actions out: after three years, 12 of the 100 had still not come up. Now at most one answer in four is a check-up until you have seen them all.
+- 43 actions have clearer steps after two trial runs from day 1 to day 100 and one more reading. For example: two-step verification comes before the passkey, a new account has to work before the old one is disconnected, and there is a way through for phones, mailboxes and AI apps that lack a setting.
+- After a change to what the agent may do, it runs the reminder's own command once, so the reminder doesn't stop without anyone noticing.
+- Tests check that nothing comes before what it builds on, and that a weekly rhythm reaches all 100.
+
 ## 1.1.1 (2026-12-22)
 
 Corrections after a code review of the first version. Your progress file stays valid.
