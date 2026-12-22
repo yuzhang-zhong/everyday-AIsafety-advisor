@@ -16,7 +16,7 @@
       "zh-CN": "先锁好主邮箱"
      },
      "do": {
-      "en": "Open the security settings of your main email, or of the account you sign in to it with, such as QQ. Check that the recovery phone or email is still yours. Turn on two-step verification, which some call login protection. Then add a passkey if it offers one.",
+      "en": "Open the security settings of your main email, or of the account you sign in to it with. Check that the recovery phone or email is still yours; if not, replace it. Turn on two-step verification, which some call login protection. Then add a passkey if it offers one.",
       "zh-CN": "打开主邮箱的安全设置；用 QQ 之类的账户登录邮箱的，就打开那个账户的。先看找回用的手机号或邮箱还是不是你的，不是就换掉。再开启两步验证，有的叫登录保护或设备锁。有通行密钥的话也加上。"
      },
      "done_when": {
@@ -148,12 +148,12 @@
       "zh-CN": "别让 Agent 碰密码"
      },
      "do": {
-      "en": "Give your agent a standing rule: never ask for, save or repeat passwords, one-time codes or recovery codes. Have it search its memory for any and say where, without the value. Delete what it finds, and change that password yourself.",
-      "zh-CN": "给 Agent 立一条长期规矩：不要、不存、不复述密码、一次性验证码和备用验证码。让它在自己的记忆里找一遍，只说在哪里，不显示内容。找到的都删掉，对应的密码由你自己改。"
+      "en": "Give your agent a standing rule: never ask for, save or repeat passwords, one-time codes or recovery codes. Have it search its memory and say where any are, without the value. For each, change the password or make new codes yourself. Then have it delete the old entry.",
+      "zh-CN": "给 Agent 立一条长期规矩：不要、不存、不复述密码、一次性验证码和备用验证码。让它在自己的记忆里找一遍，只说在哪里，不显示内容。找到的，你先自己改掉密码或换一组新的备用验证码，再让它删掉旧记录。"
      },
      "done_when": {
-      "en": "The rule is saved, its memory holds none of these any more, and you changed any password it had.",
-      "zh-CN": "规矩已保存，记忆里已经没有这些内容，它存过的密码你也都改了。"
+      "en": "The rule is saved, its memory holds none of these any more, and every password or recovery code it had is replaced.",
+      "zh-CN": "规矩已保存，记忆里已经没有这些内容，它存过的密码和备用验证码也都换了新的。"
      },
      "why": {
       "en": "Chats, logs and memory files are kept, and they are copied to places you don't see.",
@@ -293,12 +293,12 @@
       "zh-CN": "找出散落在文件里的密钥"
      },
      "do": {
-      "en": "Have your agent search its config, notes and workspace for API keys and tokens. It reports only file and kind, and folders it couldn't search. For each, create a new key on that service's website, store it in the secret store yourself, test it, then cancel the old one.",
-      "zh-CN": "让 Agent 在自己的配置、笔记和工作文件夹里找 API 密钥和令牌，只报告文件名和种类，也说清哪些文件夹没法查。每找到一个，你就去那个服务的网站上建一把新的，自己放进密钥存储，确认能用，再作废旧的。"
+      "en": "Have your agent search its config, notes and workspace for API keys and tokens, reporting only file, kind and folders it couldn't search. For each, create a new key at the service, store it in the secret store yourself, test it, cancel the old one and delete it there.",
+      "zh-CN": "让 Agent 在自己的配置、笔记和工作文件夹里找 API 密钥和令牌，只报告文件名和种类，也说清哪些文件夹没法查。每找到一个，你就去那个服务的网站上建一把新的，自己放进密钥存储，确认能用，再作废旧的，并把它从文件里删掉。"
      },
      "done_when": {
-      "en": "No key is left in the files it searched, apart from the one file your agent uses for its own sign-in.",
-      "zh-CN": "它查过的文件里已经没有密钥，Agent 自己登录要用的那个文件除外。"
+      "en": "No key is left in the files it searched, apart from the one where your agent is meant to keep its keys.",
+      "zh-CN": "它查过的文件里已经没有密钥，Agent 规定用来存密钥的那个文件除外。"
      },
      "why": {
       "en": "A key in a text file works for whoever reads the file.",
@@ -431,8 +431,8 @@
       "zh-CN": "从账户那边查你给过的权限"
      },
      "do": {
-      "en": "Open the connected apps page of your email or cloud account (Google: myaccount.google.com/linkedapps) and find your agent. Remove access it doesn't need. If reading is enough, connect it again with read-only access where offered. Mail services that use authorization codes: delete every code except your agent's.",
-      "zh-CN": "打开邮箱或云账户的已关联应用页面（Google 是 myaccount.google.com/linkedapps），找到你的 Agent，去掉不需要的权限；只需要读的，服务提供只读就用只读重连。QQ、163 这类用授权码的邮箱，在邮箱设置里把 Agent 用不到的授权码都删掉。"
+      "en": "Open the connected apps page of your email or cloud account (Google: myaccount.google.com/linkedapps). Remove access your agent doesn't need, or reconnect it read-only where offered. Mail with authorization codes: delete only codes you're sure nothing uses. The mail apps on your phone and computer may each need one.",
+      "zh-CN": "打开邮箱或云账户的已关联应用页面（Google 是 myaccount.google.com/linkedapps），找到你的 Agent，去掉不需要的权限；只需要读的，服务提供只读就用只读重连。QQ、163 这类用授权码的邮箱，只删确定没有东西在用的授权码；你手机和电脑上的邮件 App 可能也各用着一个，删了就收不到信。"
      },
      "done_when": {
       "en": "Only apps you use are left there, and nothing lets your agent do more than its job.",
@@ -763,8 +763,8 @@
       "zh-CN": "更新你的 Agent"
      },
      "do": {
-      "en": "Have your agent save a fresh copy of its setup next to the last one. Then check its version against its maker's official release page, and update from there if you are behind.",
-      "zh-CN": "先让 Agent 把现在的配置再存一份副本，和上一份放在一起。再把它的版本和官方发布页对一下，落后了就从官方渠道更新。"
+      "en": "Have your agent make a fresh copy of its setup, without keys, and move it yourself to where the last one is. Then check your agent's version against its maker's official release page, and update from there if you are behind. Afterwards, check that this reminder still works.",
+      "zh-CN": "先让 Agent 把现在的配置再存一份副本，不含密钥，由你自己移到上一份所在的地方。再把它的版本和官方发布页对一下，落后了就从官方渠道更新。更新完，看看每日提醒还能不能用。"
      },
      "done_when": {
       "en": "The version you run is the current one, or updates are automatic.",
@@ -892,12 +892,12 @@
       "zh-CN": "退出你不认识的设备"
      },
      "do": {
-      "en": "Open the devices list of your main email or cloud account. Sign out anything you don't recognise or no longer own, then change the password if a stranger was there.",
-      "zh-CN": "打开主邮箱或云账户的设备列表。不认识的、已经不在你手里的都退出；如果真有陌生设备，再改密码。"
+      "en": "Open the devices list of your main email or cloud account. Ask your agent which entry is its own; a hosted agent can show a strange city. Sign out anything else you don't recognise or no longer own. If a stranger was there, change the password and reconnect your agent.",
+      "zh-CN": "打开主邮箱或云账户的设备列表。先问 Agent 哪一条是它，由服务商托管的可能显示在陌生城市。其他不认识的、已经不在你手里的都退出。真有陌生设备，就再改密码，并把 Agent 重新连上。"
      },
      "done_when": {
-      "en": "Every device on the list is one you use, or the one your agent runs on.",
-      "zh-CN": "列表里的每台设备都是你在用的，或者是 Agent 所在的那台。"
+      "en": "Every device on the list is one you own, or one your agent uses.",
+      "zh-CN": "列表里的每台设备都是你自己的，或者是 Agent 在用的。"
      },
      "why": {
       "en": "A device that is still signed in needs no password.",
@@ -944,12 +944,12 @@
       "zh-CN": "试一次找回用的手机号和邮箱"
      },
      "do": {
-      "en": "Look up the recovery phone and email of your main email account. Ring the number and open the mailbox. If you can't do both today, add the ones you use now, enter the code they receive, and only then remove the old ones.",
-      "zh-CN": "找到主邮箱用来找回账户的手机号和邮箱，有的叫密保手机、备用邮箱。拨一下这个号码，打开这个邮箱。今天有哪个用不了，就先加上现在在用的，填好收到的验证码，再删掉旧的。"
+      "en": "Look up the recovery phone and email of your main email account. Ring the number and open the mailbox. If your account has only one of them, test that one. If one fails, add one you use now, enter the code it receives, and only then remove the old one.",
+      "zh-CN": "找到主邮箱用来找回账户的手机号和邮箱，有的叫密保手机、备用邮箱。拨一下这个号码，打开这个邮箱；只有其中一样的，试那一样就行。哪个用不了，就先加上现在在用的，填好收到的验证码，再删掉旧的。"
      },
      "done_when": {
-      "en": "The phone rang, the mailbox opened, and no old number or address is left on the page.",
-      "zh-CN": "手机响了，邮箱也打开了，页面上没有留着旧号码和旧地址。"
+      "en": "Every recovery phone and email on the page works today, there is at least one, and no old one is left.",
+      "zh-CN": "页面上的每个找回手机号和邮箱今天都能用，至少有一个，也没有留着旧的。"
      },
      "why": {
       "en": "An old number that now belongs to someone else can hand them your account.",
@@ -1084,7 +1084,7 @@
      },
      "do": {
       "en": "In your bank's app, turn on the strongest sign-in it offers: passkey first, then approval in the app, then a code by text.",
-      "zh-CN": "在银行 App 的安全设置里，开启它提供的最强登录方式：有通行密钥就选它，其次是在 App 里确认，或者用指纹、面容。别只靠短信验证码。"
+      "zh-CN": "在银行 App 的安全设置里，开启它提供的最强登录方式：有通行密钥就选它，其次是在 App 里确认，或者用指纹、面容。银行只提供短信验证码的，就把它打开。"
      },
      "done_when": {
       "en": "The app's security page shows that option switched on.",
@@ -1376,12 +1376,12 @@
       "zh-CN": "给 AI 账户设一个花费上限"
      },
      "do": {
-      "en": "On your AI provider's billing page, set a monthly limit and a usage alert. If you buy credit in advance, turn off automatic top-up or cap it. Once the limit is reached, your agent stops, so leave room for a normal month.",
-      "zh-CN": "在 AI 服务商的账单页面设好每月上限和用量提醒。如果是先充值再用，就关掉自动充值，或者给它设上限。到了上限 Agent 就会停，所以要够平常一个月用。"
+      "en": "On your AI provider's billing page, set a monthly limit and a usage alert. Check whether the limit stops use or only warns you. If you buy credit in advance, turn off automatic top-up or cap it. A real limit stops your agent, so leave room for a normal month.",
+      "zh-CN": "在 AI 服务商的账单页面设好每月上限和用量提醒，看清到了上限是真的停用，还是只提醒你。先充值再用的，关掉自动充值，或给它设上限。真正的上限会让 Agent 停下，所以要够平常一个月用。"
      },
      "done_when": {
-      "en": "The billing page shows your limit, or automatic top-up is off or capped.",
-      "zh-CN": "账单页面上显示着你设的上限，或者自动充值已经关掉、设了上限。"
+      "en": "The page shows a limit that stops use, or automatic top-up is off or capped. If your provider only offers warnings, one is on.",
+      "zh-CN": "页面上显示着到了就停用的上限，或者自动充值已经关掉、设了上限。服务商只有提醒的，提醒已经打开。"
      },
      "why": {
       "en": "A loop, a leaked key or a long task can run up a bill overnight.",
@@ -1470,12 +1470,12 @@
       "zh-CN": "把陌生短信拦在一边"
      },
      "do": {
-      "en": "Save the number your bank texts from as a contact. iPhone: Settings, Apps, Messages, Screen Unknown Senders. Google Messages: your picture, Messages settings, Protection & Safety, Spam and scam protection. Other phones: look for a spam filter in the messages app. Report one junk text without tapping its link.",
-      "zh-CN": "先把银行发提醒短信的号码存进通讯录。iPhone：设置 → App → 信息 → 筛选未知发件人。Google 信息：点头像，进入信息设置，打开垃圾信息和诈骗防护。华为、小米等其他手机：在信息 App 里找「骚扰拦截」。再举报一条垃圾短信，别点里面的链接。"
+      "en": "Save your bank's texting number as a contact, if it has an ordinary one. iPhone: Settings, Apps, Messages, Screen Unknown Senders. Google Messages: your picture, Messages settings, Protection & Safety, Spam and scam protection. Other phones: look for a spam filter. Report one junk text without tapping its link.",
+      "zh-CN": "先把银行发提醒短信的号码存进通讯录，存不进去就算了。iPhone：设置 → App → 信息 → 筛选未知发件人。Google 信息：点头像，进入信息设置，打开垃圾信息和诈骗防护。华为、小米等其他手机：在信息 App 里找「骚扰拦截」。再举报一条垃圾短信，别点里面的链接。"
      },
      "done_when": {
-      "en": "The filter is on, your bank's texts come from a saved contact, and any junk text you had is reported or deleted.",
-      "zh-CN": "拦截已打开，银行的短信号码在通讯录里，手机里的垃圾短信也举报或删掉了。"
+      "en": "The filter is on, you have opened the place where it puts texts, and any junk text you had is reported or deleted.",
+      "zh-CN": "拦截已打开，被拦下的短信在哪里你也点开看过，手机里的垃圾短信都举报或删掉了。"
      },
      "why": {
       "en": "A fake bank or parcel text counts on a quick tap. If you expect a real one, look in the filtered folder, or open the company's app.",
@@ -1625,12 +1625,12 @@
       "zh-CN": "从找人网站上删掉自己"
      },
      "do": {
-      "en": "Search for your name and city, and pick two people-search sites that list you. Send a removal request from each site's own opt-out page, giving only what the form needs.",
-      "zh-CN": "搜你的名字加城市，挑两个列出了你的找人网站，在它们自己的退出页面上申请删除。表单只填必要的内容。"
+      "en": "Search for your name and city, and pick up to two people-search sites that list you. Send a removal request from each site's own opt-out page, giving only what the form needs.",
+      "zh-CN": "搜你的名字加城市，挑一两个列出了你的找人网站，在它们自己的退出页面上申请删除。表单只填必要的内容。"
      },
      "done_when": {
-      "en": "Both sites confirmed that they received your request.",
-      "zh-CN": "两个网站都确认收到了你的申请。"
+      "en": "Each site you picked confirmed that it received your request.",
+      "zh-CN": "你挑的每个网站都确认收到了你的申请。"
      },
      "why": {
       "en": "These sites sell your address and relatives to anyone who pays.",
@@ -1654,8 +1654,8 @@
       "zh-CN": "练习挂电话"
      },
      "do": {
-      "en": "Ask someone close to play an urgent caller who needs money. Hang up on them, find their number in your contacts and call back. If you two have a code word, ask for it.",
-      "zh-CN": "请一位亲近的人扮演打来急着要钱的人。你挂掉，从通讯录里找到对方号码打回去。你们约过暗号的话，让对方说出来。"
+      "en": "Ask someone close to play an urgent caller who needs money. If you two have a code word, ask for it. Whatever they answer, hang up, find their number in your contacts and call back.",
+      "zh-CN": "请一位亲近的人扮演打来急着要钱的人。你们约过暗号的话，先问暗号。不管答没答对都挂掉，从通讯录里找到对方号码打回去。"
      },
      "done_when": {
       "en": "You hung up once and reached them on the number in your contacts.",
@@ -1720,12 +1720,12 @@
       "zh-CN": "打开自动更新"
      },
      "do": {
-      "en": "Save your work and tell your agent if you're chatting on this device. On your phone and computer, switch on automatic system and browser updates, and restart now if one is waiting.",
-      "zh-CN": "先把手头的东西存好；正用这台设备和 Agent 聊天的话，告诉它一声。在手机和电脑上打开系统和浏览器的自动更新，有等着安装的就现在重启。"
+      "en": "Save your work and tell your agent if you're chatting on this device. On your phone and computer, switch on automatic system and browser updates, and restart now if one is waiting. If your agent runs on one of them, check that it comes back after the restart.",
+      "zh-CN": "先把手头的东西存好；正用这台设备和 Agent 聊天的话，告诉它一声。在手机和电脑上打开系统和浏览器的自动更新，有等着安装的就现在重启。Agent 就装在其中一台上的话，看看重启后它会不会自己启动。"
      },
      "done_when": {
-      "en": "Both show that they are up to date and will update themselves.",
-      "zh-CN": "两台设备都显示已是最新，以后会自己更新。"
+      "en": "Both show that they are up to date and will update themselves, and your agent answers.",
+      "zh-CN": "两台设备都显示已是最新，以后会自己更新，Agent 也还能回你。"
      },
      "why": {
       "en": "Most updates close holes that attackers already know about.",
@@ -2063,8 +2063,8 @@
       "zh-CN": "删掉那些不想被人看到的聊天"
      },
      "do": {
-      "en": "Search your AI chats for your bank's name, your doctor, your address and the word password; without a search box, go through the titles. Delete what you don't need. For the next private question, use a temporary chat or delete it afterwards.",
-      "zh-CN": "在 AI 聊天记录里搜银行名、医生、住址和「密码」这几个词，没有搜索框就翻一遍标题。不需要的删掉。下次问私密问题，有临时聊天就用，没有就问完删掉。"
+      "en": "Search your AI chats for your bank's name, your doctor, your address and the word password; without a search box, go through the titles. If a password turns up, change it first. Delete what you don't need. For the next private question, use a temporary chat or delete it afterwards.",
+      "zh-CN": "在 AI 聊天记录里搜银行名、医生、住址和「密码」这几个词，没有搜索框就翻一遍标题。翻到密码，就先去把那个密码改掉。不需要的删掉。下次问私密问题，有临时聊天就用，没有就问完删掉。"
      },
      "done_when": {
       "en": "Those searches come back empty, or show only chats you want to keep.",
@@ -2176,8 +2176,8 @@
       "zh-CN": "分享照片时不带位置"
      },
      "do": {
-      "en": "iPhone: choose a photo, tap Share, then Options, and turn off Location. Android: Google Photos leaves the place out unless you add it; in other galleries, look in the sharing options. Email one photo to yourself this way.",
-      "zh-CN": "iPhone：选一张照片，点「共享」，再点「选项」，关掉「位置」。安卓：Google 相册默认不带位置，除非你自己加上；其他相册在分享选项里找。微信发照片别勾「原图」。用这种方式给自己发一封带照片的邮件。"
+      "en": "iPhone: choose a photo, tap Share, then Options, and turn off Location. Android: Google Photos leaves the place out unless you add it; in other galleries, look in the sharing options. Email one photo to yourself this way. If it still shows a place, send a screenshot of it instead.",
+      "zh-CN": "iPhone：选一张照片，点「共享」，再点「选项」，关掉「位置」。安卓：Google 相册默认不带位置，除非你自己加上；其他相册在分享选项里找。微信发照片别勾「原图」。用这种方式给自己发一封带照片的邮件；如果还带着位置，就改发这张照片的截图。"
      },
      "done_when": {
       "en": "The details of the photo you received show no place.",
@@ -2342,8 +2342,8 @@
       "zh-CN": "从你刷到的内容里挑一张很抓眼球的公开图片，放到 contentcredentials.org/verify 查。没有记录的话，用以图搜图找最早是谁发的。"
      },
      "done_when": {
-      "en": "You have the name of whoever published it first, or you left the picture unshared.",
-      "zh-CN": "你找到了最早发布它的人，或者没有转发这张图。"
+      "en": "You ran the check, and an image search if there was no record. You have the name of whoever published it first, or you left it unshared.",
+      "zh-CN": "你查过记录，没有记录的也用以图搜图找过。你找到了最早发布它的人，或者没有转发这张图。"
      },
      "why": {
       "en": "A missing record proves nothing either way, so the first publisher matters more than how real it looks.",
@@ -2391,12 +2391,12 @@
       "zh-CN": "确认能撤销 Agent 的修改"
      },
      "do": {
-      "en": "Have your agent create a test file and change it. Then bring the old version back from version history, a snapshot or your backup. In Hermes Agent, checkpoints are off until you turn them on.",
-      "zh-CN": "让 Agent 新建一个测试文件，再改几处。然后用历史版本、快照或备份把旧的那版找回来。Hermes Agent 的检查点默认关闭，要自己打开。"
+      "en": "Ask your agent what keeps old versions of files it edits: version history, snapshots or checkpoints (off at first in Hermes Agent). Nothing? Turn one on, or have it copy each file before editing. Then have it create a test file, change it, and restore the old version from there.",
+      "zh-CN": "先问 Agent，它改文件时靠什么留住旧版本：历史版本、快照还是检查点（Hermes Agent 的检查点默认关闭）。都没有，就打开一种，或让它每次改之前先复制一份。再让它新建一个测试文件，改几处，从那里把旧的那版找回来。"
      },
      "done_when": {
-      "en": "The test file is back to its old version.",
-      "zh-CN": "测试文件恢复成了原来的版本。"
+      "en": "The test file is back to its old version, taken from that history or copy and not typed again.",
+      "zh-CN": "测试文件恢复成了原来的版本，而且是从历史或副本里取回的，不是重新写的。"
      },
      "why": {
       "en": "Agents edit many files quickly, and mistakes come along with the rest.",
@@ -2547,12 +2547,12 @@
       "zh-CN": "看看进不去邮箱时怎么找回来"
      },
      "do": {
-      "en": "Open a private browser window and go to your main email's sign-in page. Without your password, open \"Forgot password\" or \"Try another way\". Read what it offers, choose nothing, and close the window. If all of it needs your phone and you have no backup codes, add a recovery email.",
-      "zh-CN": "开一个无痕窗口，打开主邮箱的登录页，不要输密码。点「忘记密码」或「试试其他方式」，只看它给出哪些办法，哪个都别选，看完关掉窗口。如果都要靠手机，手上又没有备用验证码，就去安全设置里加一个备用邮箱；加不了的，问运营商手机丢了怎么补回号码。"
+      "en": "In a private window, open your main email's sign-in page, then \"Forgot password\" or \"Try another way\". Read the options, choose nothing, close it. If all need your phone, make backup codes. Not offered? Add a recovery email. Neither? Ask your carrier how you'd get your number back.",
+      "zh-CN": "开一个无痕窗口，打开主邮箱的登录页，不要输密码。点「忘记密码」或「试试其他方式」，只看它给出哪些办法，哪个都别选，看完关掉窗口。如果都要靠手机，就生成一组备用验证码抄在纸上；邮箱不提供的，加一个备用邮箱；也加不了的，问运营商手机丢了怎么补回号码。"
      },
      "done_when": {
-      "en": "You have one way in without your phone, such as printed backup codes or a recovery mailbox. Or you have written down how your carrier gives you your number back.",
-      "zh-CN": "你手上有一种不靠手机的办法，比如纸上的备用验证码或备用邮箱；或者你已经写下怎么向运营商补回号码。"
+      "en": "You have backup codes on paper, or another second step that works without your phone. If your email offers neither, you have a recovery mailbox, or your carrier's way to restore your number written down.",
+      "zh-CN": "你手上有纸上的备用验证码，或别的不靠手机的第二步验证。邮箱两样都不提供的，有备用邮箱，或者已经写下怎么向运营商补回号码。"
      },
      "why": {
       "en": "People find out that their recovery phone is an old one on the day they need it.",
@@ -2803,12 +2803,12 @@
       "zh-CN": "选好以后怎么继续"
      },
      "do": {
-      "en": "Ask your agent for your totals. Pick one postponed action, or a skipped one that applies now, and name the day this week you'll do it. None left? Pick the one you'd most like to practise again. Then choose: a message whenever a check-up is due, or one a week.",
-      "zh-CN": "问 Agent 你的完成情况。从推迟的，或者跳过但现在用得上的里面挑一条，定好这周哪天做。都没有，就挑一条最想再练一遍的。再告诉它：以后到期就提醒，还是一周最多一次。"
+      "en": "Ask your agent for your totals. Pick one postponed action, or a skipped one that applies now, and put it in your calendar for a day this week. None left? Pick one to practise again. Then choose: a message whenever a check-up is due, or one a week.",
+      "zh-CN": "问 Agent 你的完成情况。从推迟的，或者跳过但现在用得上的里面挑一条，定好这周哪天做，记进日历。都没有，就挑一条最想再练一遍的。再告诉它：以后到期就提醒，还是一周最多一次。"
      },
      "done_when": {
-      "en": "That action has a day, and your agent's reminder runs at the rhythm you picked.",
-      "zh-CN": "那一条已经定好了日子，Agent 也会按你选的方式提醒你。"
+      "en": "That action is in your calendar, and your agent's reminder runs at the rhythm you picked.",
+      "zh-CN": "那一条已经记进日历，Agent 也会按你选的方式提醒你。"
      },
      "why": {
       "en": "Settings change, new tools arrive and old habits come back. A light check-up keeps this alive.",
