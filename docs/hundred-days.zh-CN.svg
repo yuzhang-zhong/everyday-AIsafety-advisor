@@ -11,7 +11,7 @@
 <g><title>4. 和亲近的人约一个暗号</title><circle cx="614" cy="132" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="614" cy="132" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>5. 每笔支出都收到提醒</title><circle cx="660" cy="132" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>6. 别让 Agent 碰密码</title><circle cx="706" cy="132" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 123a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="706" cy="132" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>7. 有人急着要钱时，先按规矩来</title><circle cx="752" cy="132" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>7. 和身边的人定一条规矩：越急越要先核实</title><circle cx="752" cy="132" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 123a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <g><title>8. 让 Agent 花钱前先问你</title><circle cx="798" cy="132" r="9" fill="#b4532a"/><circle cx="798" cy="132" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>9. 防住看到你锁屏密码的小偷</title><circle cx="844" cy="132" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>10. 学会让 Agent 停下来</title><circle cx="890" cy="132" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M890 123a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="890" cy="132" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
@@ -61,10 +61,10 @@
 <g><title>42. 把转账限额调低</title><circle cx="522" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>43. 找到冻结银行卡的按钮</title><circle cx="568" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>44. 给支付 App 上锁</title><circle cx="614" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>45. 拒绝骗子最爱的付款方式</title><circle cx="660" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>46. 记住真正的退款是什么样</title><circle cx="706" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>47. 收款账号变了，先打电话再付款</title><circle cx="752" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>48. 取消认不出的自动扣款</title><circle cx="798" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="798" cy="304" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>45. 关掉你从来不用的付款方式</title><circle cx="660" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>46. 让 Agent 认出骗钱的付款要求</title><circle cx="706" cy="304" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 295a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>47. 收款账号变了，先打电话再付款</title><circle cx="752" cy="304" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 295a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>48. 取消用不着的自动扣款</title><circle cx="798" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="798" cy="304" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>49. 把银行卡从旧店铺里删掉</title><circle cx="844" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>50. 冻结你的信用档案</title><circle cx="890" cy="304" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <path d="M48 325.5H912" stroke="#e2dbcd"/>
@@ -74,12 +74,12 @@
 <g><title>52. 限制谁能听到和看到你</title><circle cx="522" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>53. 搜一搜你自己</title><circle cx="568" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="568" cy="347" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>54. 从找人网站上删掉自己</title><circle cx="614" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="614" cy="347" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>55. 别点意外消息里的链接</title><circle cx="660" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>55. 把陌生短信拦在一边</title><circle cx="660" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>56. 把二维码当成链接来看</title><circle cx="706" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>57. 别为了证明你是真人去粘贴命令</title><circle cx="752" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>58. 谁要看你的屏幕都拒绝</title><circle cx="798" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>59. 回复工作邀请之前先查一查</title><circle cx="844" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>60. 教会一个人</title><circle cx="890" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>57. 网页让你粘贴命令来「证明是真人」，别照做</title><circle cx="752" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>58. 删掉用不到的远程控制软件</title><circle cx="798" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>59. 拿一条可疑消息来查一查</title><circle cx="844" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>60. 帮一个你在意的人做好准备</title><circle cx="890" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <path d="M48 368.5H912" stroke="#e2dbcd"/>
 <text x="48" y="395" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">61–70</text>
 <text x="106" y="396" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">设备与备份</text>
@@ -100,17 +100,17 @@
 <g><title>72. 决定要不要让 AI 公司拿你的聊天去训练</title><circle cx="522" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="522" cy="433" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>73. 删掉那些不想被人看到的聊天</title><circle cx="568" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="568" cy="433" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>74. 收回分享出去的聊天链接</title><circle cx="614" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="614" cy="433" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>75. 分享别人的事之前先问一声</title><circle cx="660" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>76. 给 AI 看之前先处理一份文件</title><circle cx="706" cy="433" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 424a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>75. 清掉你发给 AI 的别人的隐私</title><circle cx="660" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>76. 给 AI 看之前先处理一份文件</title><circle cx="706" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>77. 分享照片时不带位置</title><circle cx="752" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>78. 弄清单位对 AI 的规定</title><circle cx="798" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>78. 找到单位对 AI 的规定</title><circle cx="798" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>79. 看看哪些 AI 会进你的会议</title><circle cx="844" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="844" cy="433" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>80. 清掉语音助手的录音</title><circle cx="890" cy="433" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="890" cy="433" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <path d="M48 454.5H912" stroke="#e2dbcd"/>
 <text x="48" y="481" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">81–90</text>
 <text x="106" y="482" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">AI 说的话能信多少</text>
 <g><title>81. 核实 AI 告诉你的一件事</title><circle cx="476" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>82. 想好大事该问谁</title><circle cx="522" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>82. 存好大事该问谁</title><circle cx="522" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>83. 客服电话要从公司自己那里拿</title><circle cx="568" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>84. 安装软件包之前先核对</title><circle cx="614" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M614 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <g><title>85. 批准命令前先问它做什么</title><circle cx="660" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M660 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
@@ -124,13 +124,13 @@
 <text x="106" y="525" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">出事的时候</text>
 <g><title>91. 写一张应急卡</title><circle cx="476" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 510a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="476" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>92. 查清你所在国家去哪里报诈骗</title><circle cx="522" cy="519" r="9" fill="#b4532a"/><circle cx="522" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>93. 记住顺序：先保住钱</title><circle cx="568" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>94. 演练一次邮箱被盗</title><circle cx="614" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>93. 演练刚被骗之后的几分钟</title><circle cx="568" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M568 510a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>94. 看看进不去邮箱时怎么找回来</title><circle cx="614" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>95. 演练一次 Agent 被劫持</title><circle cx="660" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M660 510a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="660" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>96. 选好一台干净的备用设备</title><circle cx="706" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>97. 列出要提醒的人</title><circle cx="752" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>98. 从别处锁住你的手机</title><circle cx="798" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>99. 想好要保留哪些证据</title><circle cx="844" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 510a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>98. 手机丢了，从另一台设备锁住它</title><circle cx="798" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>99. 练习留证据</title><circle cx="844" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 510a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <g><title>100. 选好以后怎么继续</title><circle cx="890" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M890 510a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <path d="M48 540.5H912" stroke="#e2dbcd"/>
 <circle cx="58" cy="582" r="9" fill="#b4532a"/>

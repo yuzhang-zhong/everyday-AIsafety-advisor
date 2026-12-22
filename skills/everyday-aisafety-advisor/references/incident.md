@@ -6,6 +6,7 @@ If they already told you what happened, start with the first step. If not, ask "
 
 - If a step will cut them off from you (they are chatting on the device that must go offline, or you are the agent to stop), send all the steps in one message, ask for a screenshot, and tell them to start.
 - Don't ask how they fell for it, and don't promise that money will come back.
+- If they say it is practice, walk through the steps, but call, change, send and pause nothing.
 - If anyone is in physical danger, the local emergency number comes first.
 - If they get the daily reminder, run `python3 scripts/coach.py pause 7`, so that no cheerful tip arrives tomorrow. Offer a reminder to check how it went.
 

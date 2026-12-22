@@ -312,6 +312,15 @@ class Catalog(unittest.TestCase):
         for action in ACTIONS:
             self.assertLessEqual(len(action["do"]["en"].split()), 50, action["key"])
 
+    def test_actions_are_something_to_do_and_to_see(self):
+        """Knowing, deciding or remembering is not an action, and nobody can see that it is done."""
+        for action in ACTIONS:
+            with self.subTest(action["key"]):
+                self.assertNotRegex(action["do"]["en"], r"^(Remember|Know|Decide|Think|Imagine|Don't|Never|Next time|When|If|Before)\b")
+                self.assertNotRegex(action["do"]["zh-CN"], r"^(记住|想好|想一想|下次|不要|别)")
+                self.assertNotRegex(action["done_when"]["en"], r"^You (chose|decided)\b|\b[Yy]ou (know|remember|understand|could|can (say|name|explain|point|reach)|have (decided|chosen))\b")
+                self.assertNotRegex(action["done_when"]["zh-CN"], r"你(们)?(都|也|已经|能)*(知道|记住|清楚|明白|想好|决定|说得出)")
+
     def test_sources_exist_and_are_used(self):
         used = {s for a in ACTIONS for s in a["sources"]}
         self.assertEqual(used, set(CATALOG["sources"]))
@@ -336,6 +345,25 @@ class Documents(unittest.TestCase):
                  for name in re.findall(r'(?:src|srcset)="docs/([^"]+)"', (ROOT / page).read_text(encoding="utf-8"))}
         self.assertEqual(shown, {path.name for path in build.outputs() if path.suffix == ".svg"})
         self.assertEqual(shown, {path.name for path in (ROOT / "docs").glob("*.svg")})
+
+    def test_pages_agree_with_the_catalog(self):
+        def count(test):
+            return sum(map(bool, map(test, ACTIONS)))
+        agent, together = (count(lambda a: a["who"] == who) for who in ("agent", "together"))
+        again, sourced = count(lambda a: "review_days" in a), count(lambda a: a["sources"])
+        claims = {
+            "README.md": ("en", ["For {} actions".format(agent), "another {} together".format(together),
+                                 "{} actions return".format(again), "{} of the 100 actions link".format(sourced)]),
+            "README.zh-CN.md": ("zh-CN", ["有 {} 条 Agent".format(agent), "另有 {} 条和你一起做".format(together),
+                                          "有 {} 条会定期回来".format(again), "有 {} 条附了来源".format(sourced)]),
+            "llms.txt": (None, ["{} of them link to a source".format(sourced)]),
+        }
+        for page, (lang, phrases) in claims.items():
+            text = (ROOT / page).read_text(encoding="utf-8")
+            if lang:
+                phrases.append("\n".join("{}. {}".format(a["number"], a["title"][lang]) for a in ACTIONS[:10]))
+            for phrase in phrases:
+                self.assertIn(phrase, text, page)
 
     def test_english_page_is_in_english(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8").replace("[简体中文](README.zh-CN.md)", "")

@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-22)
 
+All 100 actions were read again with one question: can a person do this today, and see that it is done?
+
+- Seven actions became different ones, under a new name: `payment-switches`, `payment-scam-check`, `message-filter`, `check-one-message`, `help-one-person`, `others-in-chats` and `money-drill`. Most of the old ones only asked people to know or decide something. If you had finished the old one, the new one comes up as open.
+- 81 more have clearer steps or a clearer "done when". Your progress on them stays.
+- A few steps were made safer: move authenticator codes and chats before you reset an old phone, add a new recovery phone before you remove the old one, test a new key before you cancel the old one, and leave the reminder its files when you limit your agent.
+- A test now refuses an action that is "done" once you merely know something, and compares the numbers in the README with the catalog.
 - The picture of the 100 days has a second version for narrow screens.
 - Two new answers in the README: how to see what your agent can do without asking, on each host, and what to do first during a scam.
-- The skill itself is unchanged.
 
 ## 1.0.0 (2026-12-22)
 
