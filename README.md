@@ -31,7 +31,7 @@ One small action a day, 100 in total. It checks its own permissions, tools and m
 >
 > I'd change the last two. Should I?
 
-Say "done", "not now", "skip it" or "another one". If you go quiet, so does your agent: it stops repeating itself and drops to one message a week.
+Say "done", "not now", "skip it", "another one" or "weekly is enough". If you go quiet, so does your agent: it drops to one message a week and then stops until you write.
 
 ## Install
 
@@ -76,7 +76,7 @@ It depends on what it can reach and what it may do without asking. An agent that
 
 ### What does it need, and what does it store?
 
-Python 3.9 or later, and nothing else: no packages, no account, no API key. The script makes no network connections. It keeps one file on your machine, `~/.everyday-ai-safety/progress.jsonl`, with your language, your time zone and which action was sent, done, postponed or skipped on which day. No command accepts free text, so a password can't end up in there. Delete the file and the record is gone. Your chat history is separate and belongs to the app you chat in.
+Python 3.9 or later, and nothing else: no packages, no account, no API key. The script makes no network connections. It keeps one file on your machine, `~/.everyday-ai-safety/progress.jsonl`, with your language, your time zone, your rhythm and which action was sent, done, postponed or skipped on which day. No command accepts free text, so a password can't end up in there. Delete the file and the record is gone. Your chat history is separate and belongs to the app you chat in.
 
 ### Which agents does it work with, and was it tested?
 

@@ -10,7 +10,7 @@
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-b4532a?style=flat-square)](#它需要什么会存什么)
 [![MIT 许可](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
 
-[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [现在就出事了](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题)
+[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题)
 
 [English](README.md) · **简体中文**
 
@@ -31,7 +31,7 @@
 >
 > 我建议改掉后两项，要改吗？
 
-你可以回「做完了」「先不做」「跳过」或「换一条」。你不回，它也会安静下来：不再重复同一条，改成一周只发一次。
+你可以回「做完了」「先不做」「跳过」「换一条」或「一周一次就够」。你一直不回，它也会安静下来：先改成一周一次，然后就不发了，等你来找它。
 
 ## 安装
 
@@ -76,7 +76,7 @@
 
 ### 它需要什么，会存什么？
 
-只需要 Python 3.9 或更新版本，不用装别的包，不用账户，也不用 API 密钥。脚本不联网。它只在你的机器上存一个文件 `~/.everyday-ai-safety/progress.jsonl`，里面有语言、时区，以及哪条行动在哪天发送、完成、推迟或跳过。没有任何命令接受自由文字，所以密码不可能被存进去。删掉文件，记录就没了。聊天记录是另一回事，由你用的聊天软件保存。
+只需要 Python 3.9 或更新版本，不用装别的包，不用账户，也不用 API 密钥。脚本不联网。它只在你的机器上存一个文件 `~/.everyday-ai-safety/progress.jsonl`，里面有语言、时区、提醒频率，以及哪条行动在哪天发送、完成、推迟或跳过。没有任何命令接受自由文字，所以密码不可能被存进去。删掉文件，记录就没了。聊天记录是另一回事，由你用的聊天软件保存。
 
 ### 支持哪些 Agent，测过吗？
 

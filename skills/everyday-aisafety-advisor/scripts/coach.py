@@ -23,9 +23,10 @@ LANGUAGES = ("en", "zh-CN")
 OUTCOMES = ("done", "skip", "later")
 # Days until a postponed action comes back: first time, second time, then monthly.
 BACKOFF = (3, 7, 30)
-# An action sent on this many days without an answer rests for a week, and after
-# this many unanswered messages in a row the daily run goes down to one a week.
-SENT_TWICE, SILENT, REST = 2, 3, timedelta(days=7)
+WEEK = timedelta(days=7)
+REPEATS = 2    # an action sent this often without an answer rests for a week
+SLOW_DOWN = 3  # unanswered messages in a row before the reminder goes weekly
+GIVE_UP = 6    # ... and before it stops until the person writes again
 
 
 class CoachError(Exception):
@@ -69,10 +70,12 @@ def read_log(path):
             event["day"] = date.fromisoformat(event["day"])
             if event["event"] == "later":
                 event["until"] = date.fromisoformat(event["until"])
+            if event["event"] == "pause":
+                event["until"] = date.fromisoformat(event["until"])
             if event["event"] in OUTCOMES + ("sent", "undo") and not isinstance(event["actions"], list):
                 raise TypeError("actions")
             if event["event"] == "start":
-                event["language"], event["timezone"]
+                event["language"], event["timezone"], event["every"]
         except (ValueError, KeyError, TypeError) as exc:
             raise CoachError("Line {} of {} can't be read. Fix or remove that line; nothing was changed.".format(number, path)) from exc
         events.append(event)
@@ -94,21 +97,27 @@ def append(path, day, event, **fields):
 class Progress:
     def __init__(self, events, actions):
         self.actions = actions
-        self.started, self.language, self.timezone = None, "en", None
-        self.outcomes, sent = [], []
+        self.started, self.language, self.timezone, self.every = None, "en", None, 1
+        self.outcomes, self.unanswered, self.sent = [], [], {}
+        self.paused_until = date.min
         for event in events:
             kind = event["event"]
             if kind == "start":
                 self.started = self.started or event["day"]
-                self.language, self.timezone = event["language"], event["timezone"]
+                self.language, self.timezone, self.every = event["language"], event["timezone"], event["every"]
             elif kind in OUTCOMES:
                 self.outcomes.append(event)
-                sent = []
+                self.unanswered = []
+                for key in event["actions"]:
+                    self.sent.pop(key, None)
             elif kind == "sent":
-                sent.append(event)
+                self.unanswered.append(event)
+                for key in event["actions"]:
+                    self.sent.setdefault(key, []).append(event["day"])
+            elif kind == "pause":
+                self.paused_until = event["until"]
             elif kind == "undo":
                 self.take_back(event["actions"])
-        self.unanswered = sent  # messages sent since the person last answered anything
         self.last, self.finished, self.times_postponed = {}, {}, {}
         for event in self.outcomes:
             for key in event["actions"]:
@@ -150,35 +159,40 @@ class Progress:
             due = event["day"] + timedelta(days=action["review_days"])
         else:
             return None
-        sent = [message["day"] for message in self.unanswered if action["key"] in message["actions"]]
-        return max(due, sent[-1] + REST) if len(sent) >= SENT_TWICE else due
+        sent = self.sent.get(action["key"], [])
+        return max(due, sent[-1] + WEEK) if len(sent) >= REPEATS else due
 
     def stay_quiet(self, day):
-        """Whether the daily run should leave the person alone today."""
-        if self.handled(day):
+        """Whether the scheduled run should leave the person alone today."""
+        if day < self.paused_until or len(self.unanswered) >= GIVE_UP:
             return True
-        if not self.unanswered:
-            return False
-        rest = REST if len(self.unanswered) >= SILENT else timedelta(days=1)
-        return day < self.unanswered[-1]["day"] + rest
+        contacts = [e["day"] for e in self.outcomes if not e.get("already")] + [e["day"] for e in self.unanswered]
+        gap = WEEK if len(self.unanswered) >= SLOW_DOWN else timedelta(days=self.every)
+        return bool(contacts) and day < max(contacts) + gap
+
+    def open_action(self):
+        """The action the person was last sent and hasn't answered."""
+        keys = self.unanswered[-1]["actions"] if self.unanswered else []
+        return next((a for a in self.actions if a["key"] in keys), None)
 
     def handled(self, day):
         """Whether this day's action is dealt with. Things already in place don't count."""
         return any(e["day"] == day and not e.get("already") for e in self.outcomes)
 
-    def next_action(self, day, area=None):
+    def next_action(self, day, area=None, unseen_first=False):
         """Postponed actions that are back, then new ones in catalog order, with
         check-ups in between: never two in a row while new actions remain."""
         ready = {"later": [], "done": [], None: []}
         for action in self.actions:
             due = self.due_on(action)
             if area in (None, action["area"], action.get("topic")) and due is not None and due <= day:
-                ready[self.outcome(action)].append((due, action["number"], action))
-        postponed, reviews, new = (sorted(ready[kind], key=lambda item: item[:2]) for kind in ("later", "done", None))
+                seen = unseen_first and action["key"] in self.sent
+                ready[self.outcome(action)].append((seen, due, action["number"], action))
+        postponed, reviews, new = (sorted(ready[kind], key=lambda item: item[:3]) for kind in ("later", "done", None))
         review_was_last = bool(self.outcomes) and self.outcomes[-1].get("review", False)
         for queue in (postponed, [] if new and review_was_last else reviews, new):
             if queue:
-                return queue[0][2]
+                return queue[0][3]
         return None
 
     def next_date(self, day, area=None):
@@ -228,6 +242,8 @@ def describe(action, catalog, progress):
     if progress.is_done(action):
         text["check_up"] = True
         text["last_done"] = progress.finished[action["key"]].isoformat()
+    if action["key"] in progress.sent:
+        text["sent_before"] = [day.isoformat() for day in progress.sent[action["key"]]]
     if action["key"] in progress.times_postponed:
         text["times_postponed"] = progress.times_postponed[action["key"]]
     return text
@@ -245,13 +261,14 @@ def record(event):
     return shown
 
 
-def today(progress, catalog, day, more, area):
+def today(progress, catalog, day, more=False, area=None, scheduled=False):
     base = {"language": progress.language, "day": (day - progress.started).days + 1, "totals": progress.totals()}
     if progress.handled(day) and not more and not area:
         upcoming = progress.next_action(day + timedelta(days=1))
         base.update(kind="handled_today", next=named(upcoming, progress.language) if upcoming else None)
         return base
-    action = progress.next_action(day, area)
+    waiting = None if more or area or scheduled else progress.open_action()
+    action = waiting or progress.next_action(day, area, unseen_first=more)
     if action:
         base.update(kind="action", action=describe(action, catalog, progress))
         if progress.unanswered:
@@ -276,16 +293,19 @@ def status(progress, day):
         "totals": progress.totals(),
         "last_7_days": [record(e) for e in progress.outcomes if e["day"] > day - timedelta(days=7)],
         "last_entry": record(progress.outcomes[-1]) if progress.outcomes else None,
+        "waiting_for_answer": dict(named(progress.open_action(), lang), sent=progress.unanswered[-1]["day"].isoformat()) if progress.open_action() else None,
         "postponed": [dict(named(a, lang), back_on=progress.due_on(a).isoformat()) for a in having("later")],
         "skipped": [named(a, lang) for a in having("skip")],
     }
 
 
-def listing(progress, area):
+def listing(progress, area, answered):
     rows = []
     for action in progress.actions:
         if area in (None, action["area"], action.get("topic")):
             event = progress.last.get(action["key"])
+            if answered and not event:
+                continue
             row = dict(number=action["number"], **named(action, progress.language))
             if event:
                 row.update({k: v for k, v in record(event).items() if k != "actions"})
@@ -300,12 +320,13 @@ def build_parser(areas):
     parser.add_argument("--log", help="progress file (default ~/.everyday-ai-safety/progress.jsonl, or $AI_SAFETY_LOG)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    start = sub.add_parser("start", help="begin, or change language or time zone")
+    start = sub.add_parser("start", help="begin, or change language, time zone or rhythm")
     start.add_argument("--lang", choices=LANGUAGES)
+    start.add_argument("--every", type=int, choices=range(1, 31), metavar="DAYS", help="days between reminders: 1 is daily, 7 weekly")
     start.add_argument("--timezone", help="the person's time zone, e.g. America/New_York, when this machine is elsewhere")
 
     now = sub.add_parser("today", help="show today's action")
-    now.add_argument("--scheduled", action="store_true", help="for the daily run: notes that it was sent, and says when to stay quiet")
+    now.add_argument("--scheduled", action="store_true", help="for the reminder: notes that it was sent, and says when to stay quiet")
     now.add_argument("--more", action="store_true", help="another one, though today's is handled")
     now.add_argument("--area", choices=areas, help="pick from one area")
 
@@ -326,6 +347,14 @@ def build_parser(areas):
     sub.add_parser("status", help="totals, last 7 days, last entry, postponed and skipped")
     names = sub.add_parser("list", help="every action, with its outcome, date and who checked it")
     names.add_argument("--area", choices=areas)
+    names.add_argument("--answered", action="store_true", help="only actions with an outcome")
+
+    show = sub.add_parser("show", help="the full text of an action, also before start")
+    show.add_argument("action", nargs="+", help="action name or number")
+    show.add_argument("--lang", choices=LANGUAGES)
+
+    pause = sub.add_parser("pause", help="no reminders for some days")
+    pause.add_argument("days", type=int, help="1 to 365; 0 ends a pause")
     return parser
 
 
@@ -336,24 +365,31 @@ def run(args, day=None):
     day = day or local_day(progress.timezone)
 
     if args.command == "list":
-        return listing(progress, args.area)
+        return listing(progress, args.area, args.answered)
+
+    if args.command == "show":
+        progress.language = args.lang or progress.language
+        return {"kind": "actions", "actions": [describe(find_action(actions, name), catalog, progress) for name in args.action]}
 
     if args.command == "start":
         if args.timezone:
             check_timezone(args.timezone)
         first = progress.started is None
-        settings = {"language": args.lang or progress.language, "timezone": args.timezone or progress.timezone}
-        if first or (settings["language"], settings["timezone"]) != (progress.language, progress.timezone):
+        before = {"language": progress.language, "timezone": progress.timezone, "every": progress.every}
+        settings = {"language": args.lang or progress.language, "timezone": args.timezone or progress.timezone, "every": args.every or progress.every}
+        if first or settings != before:
             append(path, day, "start", **settings)
         return {"kind": "started" if first else "settings", "log": str(path), **settings}
 
     if progress.started is None:
-        return {"kind": "not_started", "log": str(path)}
+        if args.command in ("today", "status"):
+            return {"kind": "not_started", "log": str(path)}
+        raise CoachError("Nothing was saved, because there is no progress file at {}. Run `start` first.".format(path))
 
     if args.command == "today" and args.scheduled:
         if progress.stay_quiet(day):
             return {"kind": "quiet"}
-        result = today(progress, catalog, day, False, None)
+        result = today(progress, catalog, day, scheduled=True)
         if result["kind"] == "action":
             append(path, day, "sent", actions=[result["action"]["key"]])
         return result
@@ -361,6 +397,13 @@ def run(args, day=None):
         return today(progress, catalog, day, args.more, args.area)
     if args.command == "status":
         return status(progress, day)
+
+    if args.command == "pause":
+        if not 0 <= args.days <= 365:
+            raise CoachError("Pause for 0 to 365 days.")
+        until = day + timedelta(days=args.days)
+        append(path, day, "pause", until=until.isoformat())
+        return {"kind": "paused" if args.days else "resumed", "until": until.isoformat()}
 
     if args.command == "undo":
         wanted = find_action(actions, args.action)["key"] if args.action else None

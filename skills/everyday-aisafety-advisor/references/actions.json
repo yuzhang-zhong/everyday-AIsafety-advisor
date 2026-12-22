@@ -20,8 +20,8 @@
       "zh-CN": "打开主邮箱的安全设置，添加通行密钥或实体安全密钥。两种都没有的话，用验证器 App 开启两步验证。"
      },
      "done_when": {
-      "en": "The security page lists a passkey, a security key or an authenticator app.",
-      "zh-CN": "安全页面上能看到通行密钥、安全密钥或验证器 App。"
+      "en": "The security page of your own main email lists a passkey, a security key or an authenticator app.",
+      "zh-CN": "你自己主邮箱的安全页面上，能看到通行密钥、安全密钥或验证器 App。"
      },
      "why": {
       "en": "Whoever gets into your email can reset the password on most of your other accounts.",
@@ -892,7 +892,7 @@
      },
      "why": {
       "en": "When one site leaks, thieves try the same password everywhere.",
-      "zh-CN": "一个网站泄露后，小偷会拿同一个密码到处去试。"
+      "zh-CN": "一个网站泄露后，盗号的人会拿同一个密码到处去试。"
      },
      "who": "you",
      "minutes": 15,
@@ -1488,8 +1488,8 @@
       "zh-CN": "你已经这样处理或删除过一条真实消息。"
      },
      "why": {
-      "en": "The link is the trap. The company's own app shows you the truth.",
-      "zh-CN": "链接就是陷阱，公司自己的 App 里才有真相。"
+      "en": "The link may be fake. The company's own app shows you what is true.",
+      "zh-CN": "链接可能是假的，去公司自己的 App 里看才准。"
      },
      "who": "you",
      "minutes": 3,
@@ -1740,7 +1740,7 @@
      },
      "why": {
       "en": "An unlocked screen skips every other protection you set up.",
-      "zh-CN": "没锁的屏幕会绕过你做的其他所有保护。"
+      "zh-CN": "屏幕不锁，其他保护都白做。"
      },
      "who": "you",
      "minutes": 3,
@@ -1764,7 +1764,7 @@
      },
      "why": {
       "en": "A phone in a drawer can still be signed in to your life.",
-      "zh-CN": "抽屉里的旧手机，可能还登录着你的生活。"
+      "zh-CN": "抽屉里的旧手机，可能还登录着你的各种账户。"
      },
      "who": "you",
      "minutes": 20,
@@ -2482,8 +2482,8 @@
       "zh-CN": "记住顺序：先保住钱"
      },
      "do": {
-      "en": "Say out loud what you would do if you had just sent money to a scammer: call the bank or payment app first, ask them to stop or reverse it, then change passwords, then report.",
-      "zh-CN": "说一遍：如果刚把钱转给了骗子，你会怎么做。先联系银行或支付 App，要求拦截或撤回，再改密码，再报案。"
+      "en": "Say out loud what you would do if you had just sent money to a scammer: hang up, call the bank or payment app to stop it, call the fraud line or police, then change passwords from another device.",
+      "zh-CN": "说一遍：如果刚把钱转给了骗子，你会怎么做。先挂断，打给银行或支付平台拦截，再打反诈热线或报警，最后用另一台设备改密码。"
      },
      "done_when": {
       "en": "You can say the four steps without looking.",
@@ -2566,7 +2566,7 @@
      },
      "why": {
       "en": "Changing passwords on an infected computer gives the thief the new ones.",
-      "zh-CN": "在中毒的电脑上改密码，等于把新密码也交给小偷。"
+      "zh-CN": "在中毒的电脑上改密码，等于把新密码也交了出去。"
      },
      "who": "you",
      "minutes": 3,
@@ -2582,7 +2582,7 @@
      },
      "do": {
       "en": "Write down three people a thief would message first if they had your account, and how to reach each one another way.",
-      "zh-CN": "写下三个人：如果小偷拿到你的账户，会最先联系他们。再写上每个人的另一种联系方式。"
+      "zh-CN": "写下三个人：有人盗了你的号，最可能先去找他们。再写上每个人的另一种联系方式。"
      },
      "done_when": {
       "en": "Three names are on your card, each with a second way to reach them.",

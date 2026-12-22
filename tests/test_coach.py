@@ -56,13 +56,15 @@ class Person(unittest.TestCase):
 class DailyFlow(Person):
     def test_nothing_starts_without_a_yes(self):
         self.assertEqual(self.today()["kind"], "not_started")
-        self.assertEqual(self.run_coach("done", KEYS[0])["kind"], "not_started")
+        self.assertIn("Nothing was saved", self.run_coach("done", KEYS[0], code=1))
+        shown = self.run_coach("show", KEYS[1], "11", "--lang", "zh-CN")["actions"]
+        self.assertEqual(shown[0]["title"], ACTIONS[1]["title"]["zh-CN"])
         self.assertFalse(self.log.exists())
 
     def test_looking_changes_nothing(self):
         self.run_coach("start")
         before = self.log.read_bytes()
-        for command in (["today"], ["today", "--more"], ["status"], ["list"], ["start"]):
+        for command in (["today"], ["today", "--more"], ["status"], ["list"], ["show", "1"], ["start"]):
             self.run_coach(*command)
         self.assertEqual(self.log.read_bytes(), before)
 
@@ -161,19 +163,41 @@ class DailyFlow(Person):
     def test_daily_run_does_not_nag(self):
         self.run_coach("start")
         sent = []
-        for _ in range(24):
+        for _ in range(40):
             result = self.today("--scheduled")
             self.assertEqual(self.today("--scheduled")["kind"], "quiet", "one message a day at most")
             sent.append(result["action"]["key"] if result["kind"] == "action" else None)
             self.sleep()
-        # Twice the same, then another, then one a week.
+        # Twice the same, then another, then one a week, then silence.
         self.assertEqual(sent[:3], [KEYS[0], KEYS[0], KEYS[1]])
         self.assertEqual([day for day, key in enumerate(sent) if key], [0, 1, 2, 9, 16, 23])
+        waiting = self.run_coach("status")["waiting_for_answer"]
+        self.assertEqual(self.today()["action"]["key"], waiting["key"], "an answer is about the last one sent")
         self.assertEqual(self.today()["unanswered"], 6)
-        self.run_coach("done", KEYS[1])
+        self.run_coach("later", waiting["key"], "--days", "30")
+        fresh = self.today("--more")["action"]
+        self.assertNotIn("sent_before", fresh, "something else means something new")
         self.sleep()
         self.assertEqual(self.today("--scheduled")["kind"], "action")
         self.assertNotIn("unanswered", self.today("--scheduled"))
+
+    def test_weekly_and_pause(self):
+        self.run_coach("start", "--every", "7")
+        days = []
+        for number in range(22):
+            result = self.today("--scheduled")
+            if result["kind"] == "action":
+                days.append(number)
+                self.run_coach("done", result["action"]["key"])
+            self.sleep()
+        self.assertEqual(days, [0, 7, 14, 21])
+        self.run_coach("start", "--every", "1")
+        self.run_coach("pause", "5")
+        self.sleep(4)
+        self.assertEqual(self.today("--scheduled")["kind"], "quiet")
+        self.assertEqual(self.today()["kind"], "action", "asking still works")
+        self.run_coach("pause", "0")
+        self.assertEqual(self.today("--scheduled")["kind"], "action")
 
     def test_daily_run_is_quiet_after_an_answer(self):
         self.assertEqual(self.today("--scheduled")["kind"], "not_started")
@@ -186,7 +210,7 @@ class DailyFlow(Person):
         self.run_coach("done", KEYS[1], "--checked-by", "agent")
         entry = {"outcome": "done", "day": DAY.isoformat(), "checked_by": "agent"}
         self.assertEqual(self.run_coach("status")["last_entry"], dict(entry, actions=[KEYS[1]]))
-        row = self.run_coach("list")["actions"][1]
+        row, = self.run_coach("list", "--answered")["actions"]
         self.assertEqual({k: row[k] for k in entry}, entry)
 
     def test_all_hundred_then_only_check_ups(self):
@@ -238,7 +262,7 @@ class SettingsAndLog(Person):
         fields = set()
         for line in self.log.read_text(encoding="utf-8").splitlines():
             fields |= set(json.loads(line))
-        self.assertEqual(fields, {"day", "event", "language", "timezone", "actions", "checked_by", "until"})
+        self.assertEqual(fields, {"day", "event", "language", "timezone", "every", "actions", "checked_by", "until"})
         self.assertNotIn("hunter2", self.log.read_text(encoding="utf-8"))
 
     def test_damaged_log_is_reported_and_left_alone(self):
@@ -316,7 +340,8 @@ class Documents(unittest.TestCase):
     def test_commands_in_the_skill_parse(self):
         parser = coach.build_parser([a["key"] for a in CATALOG["areas"]])
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        commands = re.findall(r"`coach\.py ([a-z][^`\n]*)`", text)
+        text = text.replace(" KEY", " bank-number").replace("--days N", "--days 5")
+        commands = re.findall(r"`(?:python3 scripts/)?coach\.py ([a-z][^`\n]*)`", text)
         self.assertGreater(len(commands), 15)
         for command in commands:
             with self.subTest(command):
