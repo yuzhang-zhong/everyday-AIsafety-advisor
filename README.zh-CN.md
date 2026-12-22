@@ -1,24 +1,23 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/hero.zh-CN.phone.svg">
+  <img src="docs/hero.zh-CN.svg" width="100%" alt="一只喜鹊叼着你的钥匙，站在三张卡片上：运行命令、发消息、买东西。其中两张写着「不会问」，等你说「先问我」才改过来。">
+</picture>
 
 # 每日 AI 安全教练
 
-**让你的个人 Agent 每天陪你做一件安全小事。**<br>
-一共 100 条，一天一条。你同意后，它会检查自己的权限、工具和记忆，也会帮你打理账户、防骗和备份，并记得上次做到哪里。
+一个开源 Skill，让你正在用的个人 Agent 每天陪你做一件安全小事，一共 100 件。你点头后，它会查看自己的权限、工具和记忆，把结果给你看。其余的和你有关：账户、钱、用假声音行骗的电话，还有备份。
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-1f1d1a?style=flat-square)](skills/everyday-aisafety-advisor/SKILL.md)
+支持 OpenClaw、Hermes Agent、Claude Code，以及其他能读 `SKILL.md` 的 Agent。
+
 [![测试](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-b4532a?style=flat-square)](#它需要什么会存什么)
-[![MIT 许可](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-17162b)](#它需要什么会存什么)
+[![MIT 许可](https://img.shields.io/badge/License-MIT-17162b)](LICENSE)
 
-[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题)
-
-[English](README.md) · **简体中文**
-
-</div>
-
-<p align="center"><img src="docs/hundred-days.zh-CN.svg" width="100%" alt="100 条行动排成十行十列，每行一个主题。实心是 Agent 可以替你查的，半实心是一起做的，空心是只有你能做的，虚线圈表示过一阵会回来复查。"></p>
+[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题) · [English](README.md)
 
 ## 一天是什么样的
+
+这是第 2 天。
 
 > **Agent：** 今天五分钟，这条是关于我的。我可以看一遍自己的设置，列出我不用问你就能做的事，比如发消息、删文件。万一我理解错了，要先问你的事就闯不了大祸。要我查一下吗？
 >
@@ -27,7 +26,7 @@
 > **Agent：** 查完了，什么都没改：
 > - 运行命令：会先问你
 > - 用你的名义发消息：**不会问**
-> - Telegram：**谁都能给我发消息**
+> - 买东西：**不会问**
 >
 > 我建议改掉后两项，要改吗？
 
@@ -59,7 +58,12 @@
 9. 防住看到你锁屏密码的小偷
 10. 学会让 Agent 停下来
 
-之后是九个主题，每个十条：Agent 能碰到什么、Agent 读什么和装什么、账户、钱、假的声音和消息、设备与备份、分享给 AI 的东西、AI 的话能信多少、出事的时候。[看全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md)，每条都写了怎么做、怎样算完成、为什么，以及依据来自哪里。
+之后是九个主题，每个十条。[看全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md)，每条都写了怎么做、怎样算完成、为什么，以及依据来自哪里。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/hundred-days.zh-CN.phone.svg">
+  <img src="docs/hundred-days.zh-CN.svg" width="100%" alt="100 条行动排成十行，每行一个主题、十个带数字的方块。颜色表示 Agent 可以替你查、一起做，还是只有你能做；带圆点的过一阵会回来复查。">
+</picture>
 
 ## 它是怎么工作的
 
@@ -69,6 +73,16 @@
 - **出事时有步骤可照。** 钱转出去了、账户被盗、Agent 自己乱动：[应急指南](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)按先后顺序写好每一步，还列了 14 个地区的报案渠道。
 
 ## 常见问题
+
+### 怎么查 Agent 有哪些事不问我就能做？
+
+直接问它：「把你不用我点头就能做的事都列出来：运行命令、改文件、删文件、发消息、买东西。」再拿它的回答和设置对一遍，因为 Agent 说自己的事也会说错。
+
+- **Claude Code：** `/permissions` 会列出规则。也看一眼当前的权限模式：在 auto 模式下，由另一个模型替你批准操作（[安全说明](https://code.claude.com/docs/en/security)，英文）。
+- **OpenClaw：** `openclaw approvals get` 会显示命令实际生效的规则（[命令审批](https://docs.openclaw.ai/tools/exec-approvals)，英文）。
+- **Hermes Agent：** 看 `~/.hermes/config.yaml` 里的 `approvals.mode`。默认的 `smart` 会让模型批准它认为风险低的命令，`manual` 则是每条危险命令都问你（[安全说明](https://hermesagent.com/docs/user-guide/security)，英文）。
+
+这些设置主要管命令。它能不能发邮件、买东西，要看你连接了哪些账户和工具，第 11 到 20 条就是带你查这些。
 
 ### 我的个人 Agent 安全吗？
 
@@ -81,6 +95,10 @@
 ### 支持哪些 Agent，测过吗？
 
 在 OpenClaw 2026.12.17、Hermes Agent 0.19.0 和 Claude Code 2.1.354 上能安装并加载。之后又让只拿到这个技能文件夹的全新 Agent 处理了几天的对话，里面有把密码贴进聊天的、笔记里藏了指令的，也有正在被骗的。出了哪些问题、改了什么，都写在[实测记录](docs/field-test.md)（英文）里。真实定时器连续多天的推送还没有测过。
+
+### 我好像正在被骗，先做什么？
+
+先挂断。如果对方让你装过应用或共享过屏幕，马上关掉那台设备的 Wi-Fi 和移动数据。然后打银行卡背面印的电话，请银行拦下付款、锁住银行卡。后面的步骤在[应急指南](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)里，账户被盗、Agent 自己乱动也写在那里。
 
 ### 没有 Agent 也能用吗？
 
@@ -95,12 +113,14 @@
 发现菜单位置变了、链接失效，或者有更好的来源？欢迎提 issue 或 pull request。行动内容在 [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json)，改完后运行：
 
 ```bash
-python tools/build.py                        # 生成两份清单和图
+python tools/build.py                        # 生成两份清单和所有图
 python -m unittest discover -s tests
 ```
 
-请不要把自己的进度和私人信息写进 issue。这个技能本身的安全问题，请[私下报告](SECURITY.md)（英文）。
+请不要把自己的进度和私人信息写进 issue。这个技能本身的安全问题，请[私下报告](.github/SECURITY.md)（英文）。
 
 ## 许可
 
-[MIT](LICENSE)。给机器读的摘要：[llms.txt](llms.txt)。
+[MIT](LICENSE)。图里的字形取自两款 [SIL 开放字体许可](tools/lettering-license.txt)的字体。
+
+[更新记录](docs/CHANGELOG.md)（英文） · [给语言模型看的摘要](llms.txt)（英文）
