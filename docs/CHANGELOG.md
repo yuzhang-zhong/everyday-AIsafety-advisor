@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.1 (2026-12-22)
+
+Corrections after a code review of the first version. Your progress file stays valid.
+
+- The tracker now keeps three things apart that used to share one list: which action is waiting for an answer, how many reminders in a row got none, and when you were last in touch. So "another one" is never the one you just got, an answer about something else leaves today's question open, taking an answer back doesn't bring a second message the same day, and a reminder that had stopped starts again as soon as you ask for an action.
+- What you are shown in a chat is written down too, as `shown`. A reminder doesn't repeat it the same day.
+- Two agents that share one progress file can't both send the day's action.
+- Day one follows your time zone, not the machine's. Where a computer has no list of time zones, the message says what to do.
+- Someone who chose a rhythm slower than weekly no longer gets reminders more often after not answering.
+- The code word action no longer says that a word is enough. Always hang up and call back.
+- The scam guide covers a card payment without any call, and accounts that have no card.
+- Setup notes: how to stay quiet on Claude Code and on hosts without a silent word, and what to do when a message doesn't arrive.
+
 ## 1.1.0 (2026-12-22)
 
 All 100 actions were read again with one question: can a person do this today, and see that it is done?

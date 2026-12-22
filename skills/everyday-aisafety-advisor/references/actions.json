@@ -1,5 +1,5 @@
 {
- "version": "1.1.0",
+ "version": "1.1.1",
  "checked": "2026-12-22",
  "areas": [
   {
@@ -97,16 +97,16 @@
       "zh-CN": "和亲近的人约一个暗号"
      },
      "do": {
-      "en": "Pick a word with a relative or a close friend, in person or on a call you placed. If someone calls in trouble and can't say it, hang up and call that person back on the number you already have.",
-      "zh-CN": "当面或在你主动打出的电话里，和家人或好朋友约定一个词。有人打来说有急事，却答不上这个词，就挂掉，再打对方平时的号码问清楚。"
+      "en": "Pick a word with a relative or a close friend, in person or on a call you placed. If someone calls in trouble, ask for it. Whatever they answer, hang up and call that person back on the number you already have before you send anything.",
+      "zh-CN": "当面或在你主动打出的电话里，和家人或好朋友约定一个词。有人打来说有急事，先问这个词。不管答没答对，都先挂掉，打对方平时的号码问清楚，再决定要不要帮忙。"
      },
      "done_when": {
       "en": "One other person has said the word back to you, and it isn't written in any chat.",
       "zh-CN": "有一个人当面或在电话里把这个词说给你听过，而且它没写在任何聊天里。"
      },
      "why": {
-      "en": "A short clip of someone's voice can be enough to imitate it. A word you agreed on can't be cloned.",
-      "zh-CN": "一小段录音就可能被用来模仿一个人的声音，你们约好的词却克隆不了。"
+      "en": "A short clip of someone's voice can be enough to imitate it. A code word is a quick first test, but it can be overheard. Calling back settles it.",
+      "zh-CN": "一小段录音就可能被用来模仿一个人的声音。暗号能先挡一道，但也可能被人听去，打回去问过才算数。"
      },
      "who": "you",
      "minutes": 5,

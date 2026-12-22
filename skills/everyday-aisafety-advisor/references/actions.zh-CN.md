@@ -2,7 +2,7 @@
 
 [English](actions.en.md)
 
-按这个顺序，每天一条。来源于 2026-12-22 逐一打开核对。没有列出来源的，是通用的良好习惯。
+按这个顺序，每天一条。每个来源都在 2026-12-22 打开核对过。没有列出来源的，是通用的良好习惯。
 
 ## 前十天
 
@@ -11,7 +11,7 @@
 | 1 | **先锁好主邮箱** `email-sign-in` | 打开主邮箱的安全设置，先看找回用的手机号或邮箱是不是还在用，再添加通行密钥或实体安全密钥。两种都没有，就开启两步验证。用 QQ 之类的账户登录邮箱的，就去那个账户的安全设置里做。 | 安全页面上，通行密钥、安全密钥或两步验证显示已开启，找回用的手机号或邮箱也是现在在用的。 | 谁进了你的邮箱，谁就能重置你大部分其他账户的密码。 | 你来做 |  | [NIST](https://pages.nist.gov/800-63-4/sp800-63b/authenticators), [CISA](https://www.cisa.gov/MFA) |
 | 2 | **看看哪些事 Agent 不用问你就能做** `agent-approvals` | 让 Agent 读一遍自己的设置，列出它不用你点头就能做的事：运行命令、改文件、删文件、发消息、买东西。你挑出哪些必须先问，让它照着改。 | 你挑出来的每一类，设置里都改成了先问你；没有这种设置的，已经写进 Agent 的长期指令。 | Agent 难免会理解错。重要的事要先问你，错了也能早点拦住。 | Agent 来查 | 90 天 | [OWASP](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), [OpenClaw](https://docs.openclaw.ai/tools/exec-approvals), [Hermes Agent](https://hermesagent.com/docs/user-guide/security), [Anthropic](https://code.claude.com/docs/en/security) |
 | 3 | **存下银行真正的电话** `bank-number` | 从银行卡背面或银行 App 里找到客服电话，存进通讯录。 | 通讯录里有这个号码，名字你一眼能认出来。 | 诈骗信息会自带一个电话号码，你手里要有一个不是它给的。 | 你来做 |  | [FBI IC3](https://www.ic3.gov/PSA/2024/PSA241203), [FTC](https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam) |
-| 4 | **和亲近的人约一个暗号** `family-word` | 当面或在你主动打出的电话里，和家人或好朋友约定一个词。有人打来说有急事，却答不上这个词，就挂掉，再打对方平时的号码问清楚。 | 有一个人当面或在电话里把这个词说给你听过，而且它没写在任何聊天里。 | 一小段录音就可能被用来模仿一个人的声音，你们约好的词却克隆不了。 | 你来做 | 365 天 | [FBI IC3](https://www.ic3.gov/PSA/2024/PSA241203) |
+| 4 | **和亲近的人约一个暗号** `family-word` | 当面或在你主动打出的电话里，和家人或好朋友约定一个词。有人打来说有急事，先问这个词。不管答没答对，都先挂掉，打对方平时的号码问清楚，再决定要不要帮忙。 | 有一个人当面或在电话里把这个词说给你听过，而且它没写在任何聊天里。 | 一小段录音就可能被用来模仿一个人的声音。暗号能先挡一道，但也可能被人听去，打回去问过才算数。 | 你来做 | 365 天 | [FBI IC3](https://www.ic3.gov/PSA/2024/PSA241203) |
 | 5 | **每笔支出都收到提醒** `money-alerts` | 在银行和支付 App 里打开消费、转账和登录提醒，金额门槛设到最低。 | 每个 App 里，它提供的消费、转账和登录提醒都是打开的。 | 被盗刷后越早联系银行，追回来的机会越大。 | 你来做 |  | [FTC](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed) |
 | 6 | **别让 Agent 碰密码** `no-secrets-in-chat` | 给 Agent 立一条长期规矩：不要、不存、不复述密码、一次性验证码和备用验证码。让它在自己的记忆里找一遍，只说在哪里，不显示内容。找到的都删掉，对应的密码由你自己改。 | 规矩已保存，记忆里已经没有这些内容，它存过的密码你也都改了。 | 聊天、日志和记忆文件都会留存，还会被复制到你看不到的地方。 | 一起做 | 180 天 | [OWASP](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) |
 | 7 | **和身边的人定一条规矩：越急越要先核实** `call-back-rule` | 把这段话发给最亲近的人：「不管是打电话还是发消息，有人急着要钱、要验证码，哪怕声音和脸都是我，也先停下，打我平时的号码核实。我也会这样对你。」措辞可以让 Agent 帮你改。 | 消息已经发出，至少有一个人回了你。 | 熟悉的声音和脸已经证明不了对方是谁，你自己打回去的电话更可靠。 | 一起做 |  | [FBI IC3](https://www.ic3.gov/PSA/2024/PSA241203), [FTC](https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes) |

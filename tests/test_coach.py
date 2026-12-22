@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 from datetime import date, timedelta
 import importlib.util
@@ -6,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -63,10 +65,13 @@ class DailyFlow(Person):
 
     def test_looking_changes_nothing(self):
         self.run_coach("start")
-        before = self.log.read_bytes()
-        for command in (["today"], ["today", "--more"], ["status"], ["list"], ["show", "1"], ["start"]):
+        for command in (["status"], ["list"], ["show", "1"], ["start"], ["today"]):
+            before = self.log.read_bytes()
             self.run_coach(*command)
-        self.assertEqual(self.log.read_bytes(), before)
+        self.assertNotEqual(self.log.read_bytes(), before, "what the person was shown is written down")
+        before = self.log.read_bytes()
+        self.today()
+        self.assertEqual(self.log.read_bytes(), before, "once is enough")
 
     def test_one_action_a_day_and_more_on_request(self):
         self.run_coach("start")
@@ -97,9 +102,9 @@ class DailyFlow(Person):
             back = self.run_coach("later", KEYS[0])["back_on"]
             self.assertEqual(back, (self.day + timedelta(days=expected)).isoformat())
             self.sleep()
-            self.assertEqual(self.current(), KEYS[1])
+            self.assertNotEqual(self.today("--scheduled")["action"]["key"], KEYS[0])
             self.sleep(expected - 1)
-            self.assertEqual(self.current(), KEYS[0])
+            self.assertEqual(self.today("--scheduled")["action"]["key"], KEYS[0])
         self.assertEqual(self.today()["action"]["times_postponed"], 4)
         self.run_coach("later", KEYS[0], "--days", "2")
         self.sleep(2)
@@ -173,13 +178,86 @@ class DailyFlow(Person):
         self.assertEqual([day for day, key in enumerate(sent) if key], [0, 1, 2, 9, 16, 23])
         waiting = self.run_coach("status")["waiting_for_answer"]
         self.assertEqual(self.today()["action"]["key"], waiting["key"], "an answer is about the last one sent")
-        self.assertEqual(self.today()["unanswered"], 6)
         self.run_coach("later", waiting["key"], "--days", "30")
         fresh = self.today("--more")["action"]
         self.assertNotIn("sent_before", fresh, "something else means something new")
         self.sleep()
-        self.assertEqual(self.today("--scheduled")["kind"], "action")
-        self.assertNotIn("unanswered", self.today("--scheduled"))
+        reminder = self.today("--scheduled")
+        self.assertEqual(reminder["kind"], "action")
+        self.assertNotIn("unanswered", reminder)
+
+    def test_another_one_is_always_another(self):
+        self.run_coach("start")
+        seen = [self.current()]
+        for _ in range(4):
+            seen.append(self.today("--more")["action"]["key"])
+            self.assertEqual(self.current(), seen[-1], "an answer is about the last one shown")
+        self.assertEqual(seen, KEYS[:5])
+        self.run_coach("done", seen[-1])
+        self.assertEqual(self.today()["kind"], "handled_today")
+        money = [self.today("--area", "money", "--more")["action"]["key"] for _ in range(13)]
+        self.assertEqual(len(set(money)), 12, "every open one about money")
+        self.assertEqual(money[11:], [KEYS[2], money[0]], "the one seen before comes last, then it starts over")
+
+    def test_a_postponed_action_does_not_return_as_another(self):
+        self.run_coach("start")
+        self.run_coach("later", KEYS[0])
+        self.sleep(3)
+        self.assertEqual([self.current()] + [self.today("--more")["action"]["key"] for _ in range(2)], KEYS[:3])
+
+    def test_an_answer_about_something_else_leaves_the_question_open(self):
+        self.run_coach("start")
+        self.today("--scheduled")
+        self.sleep()
+        last = self.today("--scheduled")["action"]["key"]  # sent twice, so the reminder moves on after this
+        self.run_coach("done", "money-alerts", "--already")
+        self.assertEqual(self.current(), last)
+
+    def test_undo_brings_back_what_was_waiting(self):
+        self.run_coach("start")
+        key = self.today("--scheduled")["action"]["key"]
+        self.run_coach("done", key)
+        self.run_coach("undo")
+        self.assertEqual(self.run_coach("status")["waiting_for_answer"]["key"], key)
+        self.assertEqual(self.today("--scheduled")["kind"], "quiet", "today's was already sent")
+        self.sleep()
+        self.assertEqual(self.today("--scheduled")["action"]["sent_before"], [DAY.isoformat()])
+
+    def test_reminders_resume_when_the_person_is_back(self):
+        for back in (["today"], ["start"], ["start", "--every", "2"], ["pause", "0"], ["done", KEYS[50], "--already"]):
+            with self.subTest(back):
+                self.log.unlink(missing_ok=True)
+                self.run_coach("start")
+                for _ in range(40):
+                    self.today("--scheduled")
+                    self.sleep()
+                self.assertEqual(self.today("--scheduled")["kind"], "quiet")
+                self.run_coach(*back)
+                self.sleep(2)
+                self.assertEqual(self.today("--scheduled")["kind"], "action")
+
+    def test_silence_never_makes_a_slow_rhythm_faster(self):
+        self.run_coach("start", "--every", "14")
+        days = []
+        for number in range(60):
+            if self.today("--scheduled")["kind"] == "action":
+                days.append(number)
+            self.sleep()
+        self.assertEqual(days, [0, 14, 28, 42, 56])
+
+    def test_two_reminders_at_once_send_one_message(self):
+        self.run_coach("start")
+        read_log = coach.read_log
+
+        def slowly(path):
+            events = read_log(path)
+            time.sleep(0.2)
+            return events
+
+        arguments = coach.build_parser([]).parse_args(["--log", str(self.log), "today", "--scheduled"])
+        with mock.patch.object(coach, "read_log", slowly), ThreadPoolExecutor(4) as pool:
+            kinds = [result["kind"] for result in pool.map(lambda _: coach.run(arguments, self.day), range(4))]
+        self.assertEqual(sorted(kinds), ["action", "quiet", "quiet", "quiet"])
 
     def test_weekly_and_pause(self):
         self.run_coach("start", "--every", "7")
@@ -197,6 +275,8 @@ class DailyFlow(Person):
         self.assertEqual(self.today("--scheduled")["kind"], "quiet")
         self.assertEqual(self.today()["kind"], "action", "asking still works")
         self.run_coach("pause", "0")
+        self.assertEqual(self.today("--scheduled")["kind"], "quiet", "they have today's already")
+        self.sleep()
         self.assertEqual(self.today("--scheduled")["kind"], "action")
 
     def test_daily_run_is_quiet_after_an_answer(self):
@@ -242,14 +322,30 @@ class SettingsAndLog(Person):
         self.assertEqual(self.run_coach("start")["language"], "en")
         self.run_coach("done", KEYS[0], "--already")
         self.assertEqual(self.run_coach("start", "--lang", "zh-CN", "--timezone", "Asia/Tokyo")["kind"], "settings")
-        self.run_coach("start", "--lang", "zh-CN")
+        self.assertEqual(self.run_coach("start", "--lang", "zh-CN")["timezone"], "Asia/Tokyo")
         self.assertEqual(self.today()["action"]["title"], ACTIONS[1]["title"]["zh-CN"])
+
+    def test_a_wrong_time_zone_changes_nothing(self):
         self.assertIn("Unknown time zone", self.run_coach("start", "--timezone", "Mars/Base", code=1))
-        self.assertIn('"timezone": "Asia/Tokyo"', self.log.read_text(encoding="utf-8").splitlines()[-1])
+        self.assertFalse(self.log.exists())
+
+    def test_a_computer_without_time_zones(self):
+        with mock.patch.object(coach, "ZoneInfo", side_effect=coach.ZoneInfoNotFoundError), \
+                mock.patch.object(coach, "available_timezones", return_value=set()):
+            self.assertIn("tzdata", self.run_coach("start", "--timezone", "Europe/Paris", code=1))
+            self.assertEqual(self.run_coach("start")["kind"], "started")
+            self.day = None
+            self.assertEqual(self.today()["kind"], "action", "the machine's own clock needs no list")
 
     def test_day_follows_the_persons_time_zone(self):
         days = {coach.local_day(zone) for zone in ("Pacific/Kiritimati", "Pacific/Pago_Pago")}
         self.assertEqual(len(days), 2)
+
+    def test_day_one_is_the_persons_day(self):
+        self.day = None
+        with mock.patch.object(coach, "local_day", lambda zone: DAY if zone == "Asia/Tokyo" else DAY - timedelta(days=1)):
+            self.run_coach("start", "--timezone", "Asia/Tokyo")
+            self.assertEqual(self.today()["day"], 1)
 
     def test_log_holds_only_known_words(self):
         """No command takes free text, so nothing private can end up on disk."""
