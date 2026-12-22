@@ -1,0 +1,11 @@
+{
+  "name": "everyday-aisafety-advisor",
+  "description": "Daily AI safety coach for your personal agent: 100 small actions, one a day, with official sources and check-ups. Works in English and Chinese.",
+  "version": "1.0.0",
+  "author": {"name": "yuzhang-zhong", "url": "https://github.com/yuzhang-zhong"},
+  "homepage": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+  "repository": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+  "license": "MIT",
+  "keywords": ["agent-skills", "personal-agent", "ai-safety", "agent-security", "prompt-injection", "online-safety", "scam-prevention"],
+  "skills": ["./skills"]
+}

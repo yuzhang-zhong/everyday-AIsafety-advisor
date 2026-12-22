@@ -1,0 +1,352 @@
+import contextlib
+from datetime import date, timedelta
+import importlib.util
+import io
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills" / "everyday-aisafety-advisor"
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+coach = load("coach", SKILL / "scripts" / "coach.py")
+build = load("build", ROOT / "tools" / "build.py")
+CATALOG, ACTIONS = coach.load_catalog()
+KEYS = [action["key"] for action in ACTIONS]
+DAY = date(2027, 1, 1)
+
+
+class Person(unittest.TestCase):
+    """Runs the commands as an agent would, on days we choose."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.log = Path(folder.name) / "private" / "progress.jsonl"
+        self.day = DAY
+
+    def run_coach(self, *args, code=0):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            result = coach.main(["--log", str(self.log), *args], day=self.day)
+        self.assertEqual(result, code, err.getvalue())
+        return json.loads(out.getvalue()) if code == 0 else err.getvalue()
+
+    def sleep(self, days=1):
+        self.day += timedelta(days=days)
+
+    def today(self, *args):
+        return self.run_coach("today", *args)
+
+    def current(self):
+        return self.today()["action"]["key"]
+
+
+class DailyFlow(Person):
+    def test_nothing_starts_without_a_yes(self):
+        self.assertEqual(self.today()["kind"], "not_started")
+        self.assertIn("Nothing was saved", self.run_coach("done", KEYS[0], code=1))
+        shown = self.run_coach("show", KEYS[1], "11", "--lang", "zh-CN")["actions"]
+        self.assertEqual(shown[0]["title"], ACTIONS[1]["title"]["zh-CN"])
+        self.assertFalse(self.log.exists())
+
+    def test_looking_changes_nothing(self):
+        self.run_coach("start")
+        before = self.log.read_bytes()
+        for command in (["today"], ["today", "--more"], ["status"], ["list"], ["show", "1"], ["start"]):
+            self.run_coach(*command)
+        self.assertEqual(self.log.read_bytes(), before)
+
+    def test_one_action_a_day_and_more_on_request(self):
+        self.run_coach("start")
+        self.assertEqual(self.current(), KEYS[0])
+        self.assertEqual(self.current(), KEYS[0])
+        self.run_coach("done", KEYS[0])
+        self.assertEqual(self.today()["kind"], "handled_today")
+        self.assertEqual(self.today()["next"], {"key": KEYS[1], "title": ACTIONS[1]["title"]["en"]})
+        self.assertEqual(self.today("--more")["action"]["key"], KEYS[1])
+        self.sleep()
+        self.assertEqual(self.current(), KEYS[1])
+
+    def test_missed_days_do_not_pile_up(self):
+        self.run_coach("start")
+        self.sleep(40)
+        result = self.today()
+        self.assertEqual((result["day"], result["action"]["key"]), (41, KEYS[0]))
+
+    def test_already_in_place_leaves_today_open(self):
+        self.run_coach("start")
+        self.run_coach("done", KEYS[0], KEYS[2], "3", "--already")
+        self.assertEqual(self.run_coach("status")["totals"]["done"], 2)
+        self.assertEqual(self.current(), KEYS[1])
+
+    def test_postponing_backs_off_and_never_blocks(self):
+        self.run_coach("start")
+        for expected in (3, 7, 30, 30):
+            back = self.run_coach("later", KEYS[0])["back_on"]
+            self.assertEqual(back, (self.day + timedelta(days=expected)).isoformat())
+            self.sleep()
+            self.assertEqual(self.current(), KEYS[1])
+            self.sleep(expected - 1)
+            self.assertEqual(self.current(), KEYS[0])
+        self.assertEqual(self.today()["action"]["times_postponed"], 4)
+        self.run_coach("later", KEYS[0], "--days", "2")
+        self.sleep(2)
+        self.assertEqual(self.current(), KEYS[0])
+
+    def test_skipping_is_not_counted_as_done(self):
+        self.run_coach("start")
+        self.run_coach("skip", KEYS[0])
+        totals = self.run_coach("status")["totals"]
+        self.assertEqual((totals["done"], totals["skipped"]), (0, 1))
+        self.sleep(400)
+        self.assertEqual(self.current(), KEYS[1])
+
+    def test_undo_takes_back_a_whole_command(self):
+        self.run_coach("start")
+        self.run_coach("done", KEYS[0])
+        self.run_coach("done", *KEYS[1:4], "--already")
+        self.assertEqual(self.run_coach("undo")["actions"], KEYS[1:4])
+        self.assertEqual(self.run_coach("status")["totals"]["done"], 1)
+        self.run_coach("done", *KEYS[1:4], "--already")
+        self.run_coach("undo", KEYS[2])
+        self.run_coach("undo", KEYS[0])
+        self.assertEqual([a["key"] for a in self.run_coach("list")["actions"] if "outcome" in a], [KEYS[1], KEYS[3]])
+        self.assertIn("nothing to take back", self.run_coach("undo", KEYS[0], code=1))
+        self.run_coach("undo")
+        self.assertEqual(self.current(), KEYS[0])
+        self.assertIn("nothing to take back", self.run_coach("undo", code=1))
+
+    def test_check_ups_return_and_leave_room_for_new_actions(self):
+        self.run_coach("start")
+        reviewed = [a for a in ACTIONS if a.get("review_days") == 90][:2]
+        self.run_coach("done", *[a["key"] for a in reviewed], "--already")
+        self.sleep(90)
+        first = self.today()["action"]
+        self.assertTrue(first["check_up"])
+        self.assertEqual(first["last_done"], DAY.isoformat())
+        self.run_coach("done", first["key"])
+        self.sleep()
+        self.assertEqual(self.current(), KEYS[0])
+        self.run_coach("done", KEYS[0])
+        self.sleep()
+        self.assertEqual(self.current(), reviewed[1]["key"])
+
+    def test_postponing_a_check_up_keeps_it_done(self):
+        self.run_coach("start")
+        action = next(a for a in ACTIONS if "review_days" in a)
+        self.run_coach("done", action["key"], "--already")
+        self.sleep(action["review_days"])
+        self.run_coach("later", action["key"])
+        self.assertEqual(self.run_coach("status")["totals"]["done"], 1)
+        self.sleep(3)
+        self.assertTrue(self.today()["action"]["check_up"])
+
+    def test_one_area(self):
+        self.run_coach("start")
+        self.assertEqual(self.today("--area", "money")["action"]["key"], "bank-number")
+        for key in ("bank-number", "money-alerts", "agent-money"):
+            self.run_coach("done", key, "--already")
+        self.assertEqual(self.today("--area", "money")["action"]["area"], "Money")
+
+    def test_daily_run_does_not_nag(self):
+        self.run_coach("start")
+        sent = []
+        for _ in range(40):
+            result = self.today("--scheduled")
+            self.assertEqual(self.today("--scheduled")["kind"], "quiet", "one message a day at most")
+            sent.append(result["action"]["key"] if result["kind"] == "action" else None)
+            self.sleep()
+        # Twice the same, then another, then one a week, then silence.
+        self.assertEqual(sent[:3], [KEYS[0], KEYS[0], KEYS[1]])
+        self.assertEqual([day for day, key in enumerate(sent) if key], [0, 1, 2, 9, 16, 23])
+        waiting = self.run_coach("status")["waiting_for_answer"]
+        self.assertEqual(self.today()["action"]["key"], waiting["key"], "an answer is about the last one sent")
+        self.assertEqual(self.today()["unanswered"], 6)
+        self.run_coach("later", waiting["key"], "--days", "30")
+        fresh = self.today("--more")["action"]
+        self.assertNotIn("sent_before", fresh, "something else means something new")
+        self.sleep()
+        self.assertEqual(self.today("--scheduled")["kind"], "action")
+        self.assertNotIn("unanswered", self.today("--scheduled"))
+
+    def test_weekly_and_pause(self):
+        self.run_coach("start", "--every", "7")
+        days = []
+        for number in range(22):
+            result = self.today("--scheduled")
+            if result["kind"] == "action":
+                days.append(number)
+                self.run_coach("done", result["action"]["key"])
+            self.sleep()
+        self.assertEqual(days, [0, 7, 14, 21])
+        self.run_coach("start", "--every", "1")
+        self.run_coach("pause", "5")
+        self.sleep(4)
+        self.assertEqual(self.today("--scheduled")["kind"], "quiet")
+        self.assertEqual(self.today()["kind"], "action", "asking still works")
+        self.run_coach("pause", "0")
+        self.assertEqual(self.today("--scheduled")["kind"], "action")
+
+    def test_daily_run_is_quiet_after_an_answer(self):
+        self.assertEqual(self.today("--scheduled")["kind"], "not_started")
+        self.run_coach("start")
+        self.run_coach("skip", KEYS[0])
+        self.assertEqual(self.today("--scheduled"), {"kind": "quiet"})
+
+    def test_what_was_checked_by_whom_and_when(self):
+        self.run_coach("start")
+        self.run_coach("done", KEYS[1], "--checked-by", "agent")
+        entry = {"outcome": "done", "day": DAY.isoformat(), "checked_by": "agent"}
+        self.assertEqual(self.run_coach("status")["last_entry"], dict(entry, actions=[KEYS[1]]))
+        row, = self.run_coach("list", "--answered")["actions"]
+        self.assertEqual({k: row[k] for k in entry}, entry)
+
+    def test_all_hundred_then_only_check_ups(self):
+        self.run_coach("start")
+        seen, days = set(), 0
+        while len(seen) < 100:
+            result = self.today()
+            self.assertEqual(result["kind"], "action")
+            seen.add(result["action"]["key"])
+            self.run_coach("done", result["action"]["key"])
+            self.sleep()
+            days += 1
+            self.assertLess(days, 200)
+        self.assertEqual(seen, set(KEYS))
+        self.assertEqual(self.run_coach("status")["totals"]["done"], 100)
+        kinds = set()
+        for _ in range(400):
+            result = self.today()
+            kinds.add(result["kind"])
+            if result["kind"] == "action":
+                self.assertTrue(result["action"]["check_up"])
+                self.run_coach("done", result["action"]["key"])
+            self.sleep()
+        self.assertEqual(kinds, {"action", "nothing_due"})
+
+
+class SettingsAndLog(Person):
+    def test_language_and_time_zone_change_without_losing_progress(self):
+        self.assertEqual(self.run_coach("start")["language"], "en")
+        self.run_coach("done", KEYS[0], "--already")
+        self.assertEqual(self.run_coach("start", "--lang", "zh-CN", "--timezone", "Asia/Tokyo")["kind"], "settings")
+        self.run_coach("start", "--lang", "zh-CN")
+        self.assertEqual(self.today()["action"]["title"], ACTIONS[1]["title"]["zh-CN"])
+        self.assertIn("Unknown time zone", self.run_coach("start", "--timezone", "Mars/Base", code=1))
+        self.assertIn('"timezone": "Asia/Tokyo"', self.log.read_text(encoding="utf-8").splitlines()[-1])
+
+    def test_day_follows_the_persons_time_zone(self):
+        days = {coach.local_day(zone) for zone in ("Pacific/Kiritimati", "Pacific/Pago_Pago")}
+        self.assertEqual(len(days), 2)
+
+    def test_log_holds_only_known_words(self):
+        """No command takes free text, so nothing private can end up on disk."""
+        self.run_coach("start", "--lang", "zh-CN")
+        self.run_coach("done", KEYS[0], "--checked-by", "agent")
+        self.run_coach("later", KEYS[1])
+        self.run_coach("skip", KEYS[2])
+        self.run_coach("undo", KEYS[2])
+        self.assertIn("No action called", self.run_coach("done", "my password is hunter2", code=1))
+        fields = set()
+        for line in self.log.read_text(encoding="utf-8").splitlines():
+            fields |= set(json.loads(line))
+        self.assertEqual(fields, {"day", "event", "language", "timezone", "every", "actions", "checked_by", "until"})
+        self.assertNotIn("hunter2", self.log.read_text(encoding="utf-8"))
+
+    def test_damaged_log_is_reported_and_left_alone(self):
+        self.run_coach("start")
+        for broken in ("{oops", '{"day": "2027-01-01", "event": "done"}', '{"day": "soon", "event": "undo"}', "[]"):
+            text = self.log.read_text(encoding="utf-8")
+            damaged = text + broken + "\n"
+            self.log.write_text(damaged, encoding="utf-8")
+            self.assertIn("Line 2", self.run_coach("today", code=1))
+            self.assertIn("Line 2", self.run_coach("done", KEYS[0], code=1))
+            self.assertEqual(self.log.read_text(encoding="utf-8"), damaged)
+            self.log.write_text(text, encoding="utf-8")
+
+    def test_an_action_dropped_from_a_later_catalog_is_ignored(self):
+        self.run_coach("start")
+        coach.append(self.log, DAY, "done", actions=["retired-action"], checked_by="person", already=True)
+        self.assertEqual(self.run_coach("status")["totals"]["done"], 0)
+        self.assertEqual(self.current(), KEYS[0])
+
+    def test_log_location(self):
+        with mock.patch.dict("os.environ", {"AI_SAFETY_LOG": "/x/y.jsonl"}):
+            self.assertEqual(coach.log_path(None), Path("/x/y.jsonl"))
+            self.assertEqual(coach.log_path("/z.jsonl"), Path("/z.jsonl"))
+
+
+class Catalog(unittest.TestCase):
+    def test_shape(self):
+        self.assertEqual(len(KEYS), 100)
+        self.assertEqual(len(set(KEYS)), 100)
+        self.assertEqual([len(area["actions"]) for area in CATALOG["areas"]], [10] * 10)
+        for action in ACTIONS:
+            with self.subTest(action["key"]):
+                self.assertRegex(action["key"], r"^[a-z0-9-]+$")
+                self.assertIn(action["who"], ("agent", "together", "you"))
+                self.assertIn(action["minutes"], range(1, 31))
+                self.assertIn(action.get("topic", action["area"]), [area["key"] for area in CATALOG["areas"]])
+                for field in ("title", "do", "done_when", "why", "skip_if"):
+                    if field in action:
+                        self.assertEqual(set(action[field]), set(coach.LANGUAGES))
+                        self.assertRegex(action[field]["zh-CN"], r"[\u4e00-\u9fff]")
+                        self.assertNotRegex(action[field]["en"], r"[\u4e00-\u9fff\u2014]")
+
+    def test_texts_are_short_and_distinct(self):
+        for field in ("title", "do", "done_when", "why"):
+            texts = [a[field]["en"] for a in ACTIONS]
+            self.assertEqual(len(set(texts)), 100, field)
+        for action in ACTIONS:
+            self.assertLessEqual(len(action["do"]["en"].split()), 50, action["key"])
+
+    def test_sources_exist_and_are_used(self):
+        used = {s for a in ACTIONS for s in a["sources"]}
+        self.assertEqual(used, set(CATALOG["sources"]))
+        for source in CATALOG["sources"].values():
+            self.assertTrue(source["url"].startswith("https://"))
+
+    def test_generated_files_are_current(self):
+        for path, text in build.outputs().items():
+            self.assertEqual(path.read_text(encoding="utf-8"), text, "run: python tools/build.py")
+
+
+class Documents(unittest.TestCase):
+    def test_local_links_resolve(self):
+        for page in ROOT.rglob("*.md"):
+            for link in re.findall(r"\]\(([^)\s]+)\)|(?:src|href)=\"([^\"]+)\"", page.read_text(encoding="utf-8")):
+                target = (link[0] or link[1]).split("#")[0]
+                if target and "://" not in target:
+                    self.assertTrue((page.parent / target).exists(), "{} -> {}".format(page.name, target))
+
+    def test_versions_agree(self):
+        version = CATALOG["version"]
+        self.assertIn("version: {}\n".format(version), (SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertEqual(json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"], version)
+        self.assertIn("## {} ".format(version), (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+
+    def test_commands_in_the_skill_parse(self):
+        parser = coach.build_parser([a["key"] for a in CATALOG["areas"]])
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        text = text.replace(" KEY", " bank-number").replace("--days N", "--days 5")
+        commands = re.findall(r"`(?:python3 scripts/)?coach\.py ([a-z][^`\n]*)`", text)
+        self.assertGreater(len(commands), 15)
+        for command in commands:
+            with self.subTest(command):
+                parser.parse_args(command.split())
+
+
+if __name__ == "__main__":
+    unittest.main()

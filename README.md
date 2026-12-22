@@ -1,51 +1,106 @@
+<div align="center">
+
 # Everyday AI Safety Advisor
 
-**English** | [简体中文](README.zh-CN.md)
+**Your personal agent becomes your daily AI safety coach.**<br>
+One small action a day, 100 in total. It checks its own permissions, tools and memory when you say yes, helps you with accounts, scams and backups, and remembers where you left off.
 
-A personal-agent skill that turns AI safety into 100 ordered, practical actions. It delivers one action per local calendar day, tracks real progress, and keeps unfinished actions in place instead of silently skipping them. No external dependencies or accounts are required for the tracker.
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-1f1d1a?style=flat-square)](skills/everyday-aisafety-advisor/SKILL.md)
+[![Tests](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B,_no_packages-b4532a?style=flat-square)](#what-does-it-need-and-what-does-it-store)
+[![MIT license](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
 
-## Start here
+[Install](#install) · [All 100 actions](skills/everyday-aisafety-advisor/references/actions.en.md) · [If something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md) · [Questions](#questions)
 
-1. Copy `skills/everyday-aisafety-advisor/` to your agent's skills directory (for GitHub Copilot CLI, typically `~/.copilot/skills/everyday-aisafety-advisor/`). The folder includes the skill, catalog, CLI, and references. Python 3.9+ is required only for the tracker.
-2. Ask your agent: **“Start my daily AI safety advisor in English.”** For Chinese, ask: **“请用中文开始每天的 AI 安全建议。”** The language can change later without losing progress.
-3. When an action is done, send minimal, non-sensitive evidence. If it is not done, say **“blocked”** or **“remind me later.”** The action stays current; only an explicit waiver moves past it and is counted separately.
-4. Set up a daily reminder in your agent's scheduler; [the scheduling guide](skills/everyday-aisafety-advisor/references/scheduling.md) explains local and GitHub Actions options. The skill itself cannot wake an idle agent or guarantee a user will act.
+**English** · [简体中文](README.zh-CN.md)
+
+</div>
+
+<p align="center"><img src="docs/hundred-days.svg" width="100%" alt="The 100 actions as ten rows of ten marks, one row per area. Filled marks are actions the agent can look into itself, half-filled marks are done together, open marks are for the person alone, and a dotted ring means the action comes back for a check-up."></p>
+
+## What a day looks like
+
+> **Agent:** Five minutes today, and this one is about me. I can look at my own settings and list everything I may do without asking you, like sending messages or deleting files. If I misread something, having to ask first keeps the mistake small. Want me to check?
+>
+> **You:** sure
+>
+> **Agent:** Here's what I found. I haven't changed anything.
+> - Running commands: I ask first
+> - Sending messages as you: **I don't ask**
+> - Telegram: **anyone can write to me**
+>
+> I'd change the last two. Should I?
+
+Say "done", "not now", "skip it", "another one" or "weekly is enough". If you go quiet, so does your agent: it drops to one message a week and then stops until you write.
+
+## Install
+
+| Agent | Command |
+|---|---|
+| OpenClaw | `git clone https://github.com/yuzhang-zhong/everyday-AIsafety-advisor`, then `openclaw skills install ./everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
+| Hermes Agent | `hermes skills install yuzhang-zhong/everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
+| Claude Code | `/plugin install everyday-aisafety-advisor --marketplace yuzhang-zhong/everyday-AIsafety-advisor` |
+| Any agent that reads `SKILL.md` | copy `skills/everyday-aisafety-advisor/` into its skills folder |
+
+Then say: **"Start my daily AI safety, 9 in the morning."** Your agent sets up its own reminder; the commands for each host are in [hosts.md](skills/everyday-aisafety-advisor/references/hosts.md).
+
+## The first ten days
+
+Many people stop early, so the biggest gains come first.
+
+1. Lock down your main email
+2. See what your agent can do without asking
+3. Save your bank's real phone number
+4. Agree on a code word with someone close
+5. Get told about every payment
+6. Keep passwords out of your agent
+7. Make one rule about urgent requests
+8. Put purchases behind your yes
+9. Protect your phone against a thief who knows the passcode
+10. Learn how to stop your agent
+
+After that come nine areas with ten actions each: what your agent can reach, what it reads and installs, accounts, money, fake voices and messages, devices and backups, what you share with AI, trusting AI answers, and what to do when something goes wrong. [Read all 100](skills/everyday-aisafety-advisor/references/actions.en.md), each with what to do, when it counts as done, why it matters and where the advice comes from.
+
+## How it works
+
+- **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 25 together with you. Every change needs its own yes. It never signs in or moves money for you.
+- **One a day, and nothing blocks the way.** "Not now" brings an action back after 3, then 7, then 30 days, and the rest carries on. 40 actions return for a check-up, because settings change and tools pile up.
+- **Advice you can check.** 90 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 December 2026. The other ten are ordinary good practice and say so.
+- **A plan for bad days.** Money sent, account stolen, agent acting on its own: the [incident guide](skills/everyday-aisafety-advisor/references/incident.md) gives the steps in order, and where to report in 14 places.
+
+## Questions
+
+### Is my personal agent safe to use?
+
+It depends on what it can reach and what it may do without asking. An agent that reads your mail, browses while signed in and can send messages can be steered by text hidden in any page or email it reads, which is called prompt injection. No setting removes that risk, and [Anthropic says the same about browser agents](https://www.anthropic.com/research/prompt-injection-defenses). You can keep the damage small: fewer tools, approval before sending, deleting and paying, and a quick way to stop it. Actions 2 and 11 to 30 cover this.
+
+### What does it need, and what does it store?
+
+Python 3.9 or later, and nothing else: no packages, no account, no API key. The script makes no network connections. It keeps one file on your machine, `~/.everyday-ai-safety/progress.jsonl`, with your language, your time zone, your rhythm and which action was sent, done, postponed or skipped on which day. No command accepts free text, so a password can't end up in there. Delete the file and the record is gone. Your chat history is separate and belongs to the app you chat in.
+
+### Which agents does it work with, and was it tested?
+
+It installs and loads on OpenClaw 2026.12.17, Hermes Agent 0.19.0 and Claude Code 2.1.354. Fresh agents that had only the skill folder were then given several days of messages, among them a password pasted into the chat, a note with a hidden instruction and a scam in progress. What went wrong and what changed is in the [field test](docs/field-test.md). Delivery by a live scheduler over several days hasn't been tested.
+
+### Can I use it without an agent?
+
+Yes. Run `python3 skills/everyday-aisafety-advisor/scripts/coach.py start`, then `today` each day and `done NAME` when you finish. Or read the [list](skills/everyday-aisafety-advisor/references/actions.en.md).
+
+### Does this make me safe?
+
+No list can promise that. It makes the common attacks harder and the bad day shorter. It isn't legal, financial or professional security advice, and if your work has a security team, their rules come first.
+
+## Contributing
+
+Found a menu that moved, a dead link or a better source? Open an issue or a pull request. The actions live in [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json). After editing it, run:
 
 ```bash
-python skills/everyday-aisafety-advisor/scripts/advisor.py start --lang en
-python skills/everyday-aisafety-advisor/scripts/advisor.py today
-python skills/everyday-aisafety-advisor/scripts/advisor.py status
+python tools/build.py                        # the readable lists and the picture
+python -m unittest discover -s tests
 ```
 
-## The 100 actions
-
-- [English: full 100-action catalog](skills/everyday-aisafety-advisor/references/advice.en.md)
-- [简体中文：完整 100 项建议](skills/everyday-aisafety-advisor/references/advice.zh-CN.md)
-- [English: evidence and reminder protocol](skills/everyday-aisafety-advisor/references/protocol.md)
-- [English: incident playbook](skills/everyday-aisafety-advisor/references/incident.md)
-- [English: scheduling and integrations](skills/everyday-aisafety-advisor/references/scheduling.md)
-- [简体中文：使用与提醒协议](skills/everyday-aisafety-advisor/references/protocol.zh-CN.md)
-- [简体中文：事件应对](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)
-- [简体中文：每日调度指南](skills/everyday-aisafety-advisor/references/scheduling.zh-CN.md)
-
-The sequence starts with immediate money and account protection, then covers AI scams, identity, devices and recovery, data and agent permissions, and finally incident practice and maintenance. Every action has an observable completion criterion; user-reported evidence is marked separately from tool-verified evidence. Some actions include an explicitly authorized, tracked waiver for unavailable services.
-
-## Safety and privacy
-
-- State is stored outside the repository by default: `~/.copilot/everyday-aisafety-advisor/state.json`. It can be changed with `AI_SAFETY_STATE` or `--state`.
-- Never enter passwords, OTPs, passkeys, recovery codes, API tokens, financial identifiers, private messages, or sensitive files. The CLI rejects obvious secret-looking input, but you must also avoid entering sensitive text that it cannot recognize.
-- A reminder is not proof of action, the skill cannot force behavior, and no list can guarantee protection. Do not share personal progress in GitHub issues or public places.
-- Generic security guidance only: no offensive techniques, guarantees, professional advice, or automatic account actions. For suspected live fraud, contact the institution through a trusted channel immediately.
-
-## Development
-
-```bash
-python -m unittest discover -s tests -v
-python skills/everyday-aisafety-advisor/scripts/advisor.py render
-```
-
-The canonical catalog is `skills/everyday-aisafety-advisor/references/advice.json`. The English and Chinese Markdown catalogs are generated from it. A GitHub Actions workflow runs the tests; it does not send reminders.
+Please keep your own progress and any private detail out of issues. For a security problem in this skill, use [private reporting](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Machine-readable summary: [llms.txt](llms.txt).

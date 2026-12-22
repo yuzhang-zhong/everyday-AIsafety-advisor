@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "Everyday AI Safety Advisor"
+abstract: "An agent skill that gives a person one small AI safety action a day, 100 in total, and tracks progress on their own device."
+type: software
+authors:
+  - alias: yuzhang-zhong
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor"

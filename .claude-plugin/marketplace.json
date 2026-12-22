@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "everyday-aisafety-advisor",
+  "owner": {"name": "yuzhang-zhong", "url": "https://github.com/yuzhang-zhong"},
+  "description": "Install Everyday AI Safety Advisor as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "everyday-aisafety-advisor",
+      "source": "./",
+      "description": "Daily AI safety coach for your personal agent: 100 small actions, one a day, with official sources and check-ups.",
+      "homepage": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+      "repository": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+      "license": "MIT",
+      "keywords": ["agent-skills", "personal-agent", "ai-safety", "agent-security", "prompt-injection"]
+    }
+  ]
+}

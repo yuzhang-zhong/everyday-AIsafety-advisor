@@ -1,0 +1,20 @@
+# Everyday AI Safety Advisor
+
+> An open-source agent skill that turns a personal agent into a daily AI safety coach. It gives one person one small action a day out of 100, looks at the agent's own permissions, tools and memory when asked, and remembers what is done and when to check again. English and Simplified Chinese. MIT licence. Works with OpenClaw, Hermes Agent, Claude Code and any agent that reads SKILL.md. Needs Python 3.9 or later, no packages, no account and no network access.
+
+The 100 actions cover ten areas: the first ten days, what the agent can reach, what it reads and installs, accounts and sign-in, money, fake voices and messages, devices and backups, what to share with AI, trusting AI answers, and what to do when something goes wrong. 90 of them link to a source such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own documentation.
+
+## Docs
+
+- [README](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.md): what it does, how to install it, questions and answers
+- [All 100 actions](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/actions.en.md): what to do, when it counts as done, why, and sources
+- [SKILL.md](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/SKILL.md): the instructions the agent follows
+- [Incident guide](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/incident.md): lost money, a stolen account, or an agent acting on its own, with places to report
+- [Install and daily reminder](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/hosts.md): OpenClaw, Hermes Agent, Claude Code and others
+
+## Optional
+
+- [中文说明](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.zh-CN.md)
+- [100 条行动（中文）](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/actions.zh-CN.md)
+- [Field test](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/docs/field-test.md)
+- [Changelog](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/CHANGELOG.md)

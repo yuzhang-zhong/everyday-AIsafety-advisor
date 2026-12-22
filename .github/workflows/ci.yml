@@ -1,7 +1,8 @@
-name: Validate skill
+name: test
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -9,16 +10,23 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, python-version: "3.9"}
+          - {os: ubuntu-latest, python-version: "3.13"}
+          - {os: macos-latest, python-version: "3.13"}
+          - {os: windows-latest, python-version: "3.13"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Run tests
+          python-version: ${{ matrix.python-version }}
+      - name: Time zone data (Windows has none of its own)
+        if: runner.os == 'Windows'
+        run: python -m pip install tzdata
+      - name: Run the tests
         run: python -m unittest discover -s tests -v
-      - name: Verify generated catalogs
-        run: |
-          python skills/everyday-aisafety-advisor/scripts/advisor.py render
-          git diff --exit-code
