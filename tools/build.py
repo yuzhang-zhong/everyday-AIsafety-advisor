@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Writes everything that is generated from references/actions.json.
+
+The two readable catalogs and the two overview pictures come from here, so the
+numbers and titles in them can't drift from the catalog. Tests compare them.
+"""
+
+from html import escape
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REFERENCES = ROOT / "skills" / "everyday-aisafety-advisor" / "references"
+CATALOG = json.loads((REFERENCES / "actions.json").read_text(encoding="utf-8"))
+
+WORDS = {
+    "en": {
+        "title": "100 everyday AI safety actions",
+        "switch": "[简体中文](actions.zh-CN.md)",
+        "intro": "One a day, in this order. Sources were opened and checked on {checked}. Where none is listed, the action is ordinary good practice.",
+        "columns": ("#", "Action", "What to do", "Done when", "Why", "Who", "Again", "Sources"),
+        "who": {"agent": "Agent looks", "together": "Together", "you": "You"},
+        "days": "{} days", "skip": "Skip if: ",
+        "svg_title": "One hundred days, on one page",
+        "svg_legend": {"agent": "your agent can look for you", "together": "you do it together", "you": "only you can do it"},
+        "svg_ring": "comes back for a check-up",
+    },
+    "zh-CN": {
+        "title": "100 条日常 AI 安全行动",
+        "switch": "[English](actions.en.md)",
+        "intro": "按这个顺序，每天一条。来源于 {checked} 逐一打开核对。没有列出来源的，是通用的良好习惯。",
+        "columns": ("#", "行动", "怎么做", "怎样算完成", "为什么", "谁来做", "复查", "来源"),
+        "who": {"agent": "Agent 来查", "together": "一起做", "you": "你来做"},
+        "days": "{} 天", "skip": "可跳过：",
+        "svg_title": "一百天，都在这一页",
+        "svg_legend": {"agent": "Agent 可以替你查", "together": "你和 Agent 一起做", "you": "只有你能做"},
+        "svg_ring": "过一阵会回来复查",
+    },
+}
+
+
+def table(lang):
+    words = WORDS[lang]
+    lines = ["# " + words["title"], "", words["switch"], "", words["intro"].format(checked=CATALOG["checked"]), ""]
+    number = 0
+    for area in CATALOG["areas"]:
+        lines += ["## " + area["title"][lang], "", "| " + " | ".join(words["columns"]) + " |", "|" + "---|" * len(words["columns"])]
+        for action in area["actions"]:
+            number += 1
+            do = action["do"][lang]
+            if "skip_if" in action:
+                do += " *" + words["skip"] + action["skip_if"][lang] + "*"
+            again = words["days"].format(action["review_days"]) if "review_days" in action else ""
+            sources = ", ".join("[{publisher}]({url})".format(**CATALOG["sources"][s]) for s in action["sources"])
+            cells = (number, "**{}** `{}`".format(action["title"][lang], action["key"]), do, action["done_when"][lang], action["why"][lang], words["who"][action["who"]], again, sources)
+            lines.append("| " + " | ".join(str(cell).replace("|", "&#124;") for cell in cells) + " |")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def picture(lang):
+    """Ten rows of ten marks: one row per area, one mark per action."""
+    words = WORDS[lang]
+    ink, soft, paper, line, accent = "#1f1d1a", "#6f6a62", "#fbf8f2", "#e2dbcd", "#b4532a"
+    fonts = "Georgia, 'Songti SC', 'Noto Serif CJK SC', serif"
+    small = "-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+    top, step, left, gap = 132, 43, 452, 46
+    height = top + step * 10 + 74
+
+    def mark(x, y, who, again):
+        shape = {
+            "agent": '<circle cx="{}" cy="{}" r="9" fill="{}"/>'.format(x, y, accent),
+            "together": '<circle cx="{0}" cy="{1}" r="8.25" fill="none" stroke="{2}" stroke-width="1.5"/><path d="M{0} {3}a9 9 0 0 0 0 18z" fill="{2}"/>'.format(x, y, accent, y - 9),
+            "you": '<circle cx="{}" cy="{}" r="8.25" fill="none" stroke="{}" stroke-width="1.5"/>'.format(x, y, ink),
+        }[who]
+        if again:
+            shape += '<circle cx="{}" cy="{}" r="13.5" fill="none" stroke="{}" stroke-width="1" stroke-dasharray="2 3"/>'.format(x, y, soft)
+        return shape
+
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {0}" width="960" height="{0}" role="img" aria-labelledby="t">'.format(height),
+        '<title id="t">{}</title>'.format(escape(words["svg_title"])),
+        '<rect width="960" height="{}" rx="10" fill="{}"/>'.format(height, paper),
+        '<text x="48" y="72" font-family="{}" font-size="30" fill="{}">{}</text>'.format(fonts, ink, escape(words["svg_title"])),
+    ]
+    number = 0
+    for row, area in enumerate(CATALOG["areas"]):
+        y = top + row * step
+        first = number + 1
+        out.append('<path d="M48 {0}H912" stroke="{1}"/>'.format(y - step / 2, line))
+        out.append('<text x="48" y="{}" font-family="{}" font-size="13" fill="{}">{}–{}</text>'.format(y + 5, small, soft, first, first + 9))
+        out.append('<text x="106" y="{}" font-family="{}" font-size="17" fill="{}">{}</text>'.format(y + 6, fonts, ink, escape(area["title"][lang])))
+        for column, action in enumerate(area["actions"]):
+            number += 1
+            out.append('<g><title>{}. {}</title>{}</g>'.format(number, escape(action["title"][lang]), mark(left + 24 + column * gap, y, action["who"], "review_days" in action)))
+    y = top + step * 10 + 20
+    out.append('<path d="M48 {0}H912" stroke="{1}"/>'.format(top + step * 9.5, line))
+    x = 58
+    widths = {"en": (212, 178, 178), "zh-CN": (190, 190, 150)}[lang]
+    for who, width in zip(("agent", "together", "you"), widths):
+        out.append(mark(x, y, who, False))
+        out.append('<text x="{}" y="{}" font-family="{}" font-size="13" fill="{}">{}</text>'.format(x + 18, y + 5, small, soft, escape(words["svg_legend"][who])))
+        x += width
+    out.append('<circle cx="{}" cy="{}" r="11" fill="none" stroke="{}" stroke-width="1" stroke-dasharray="2 3"/>'.format(x, y, soft))
+    out.append('<text x="{}" y="{}" font-family="{}" font-size="13" fill="{}">{}</text>'.format(x + 20, y + 5, small, soft, escape(words["svg_ring"])))
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def outputs():
+    return {
+        REFERENCES / "actions.en.md": table("en"),
+        REFERENCES / "actions.zh-CN.md": table("zh-CN"),
+        ROOT / "docs" / "hundred-days.svg": picture("en"),
+        ROOT / "docs" / "hundred-days.zh-CN.svg": picture("zh-CN"),
+    }
+
+
+if __name__ == "__main__":
+    for path, text in outputs().items():
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print("wrote", path.relative_to(ROOT))
