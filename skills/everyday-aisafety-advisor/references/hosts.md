@@ -4,11 +4,18 @@ The skill can't wake anyone up by itself. The agent's own scheduler starts a run
 
 ## The prompt for the reminder
 
-> Use the everyday-aisafety-advisor skill. This is the reminder: `python3 scripts/coach.py --log LOG today --scheduled`. Do what the skill says for the kind it returns, in the language it returns. If there is nothing to send, answer with exactly SILENT and nothing else. Don't mark anything as done.
+> Use the everyday-aisafety-advisor skill. This is the reminder: `python3 scripts/coach.py --log LOG today --scheduled`. Do what the skill says for the kind it returns, in the language it returns. If there is nothing to send, QUIET. Don't mark anything as done.
 
-Replace LOG with the full path that `start` printed as `log`. A scheduled run may start with other environment variables than the chat, and with the wrong path it would find no progress. Replace SILENT with the word that keeps your host quiet: `NO_REPLY` on OpenClaw, `[SILENT]` on Hermes Agent.
+Replace LOG with the full path that `start` printed as `log`. A scheduled run may start with other environment variables than the chat, and with the wrong path it would find no progress. Replace QUIET with what your host understands:
 
-The run writes down what it sent. An action without an answer rests for a week after two tries. After three unanswered messages in a row the reminder goes weekly, and after six it stops until the person writes. The job can stay daily all the time; the script decides when to be quiet.
+- **OpenClaw:** "answer with exactly NO_REPLY and nothing else". The host drops that message.
+- **Hermes Agent:** "answer with exactly [SILENT] and nothing else". The host drops that message.
+- **Claude Code:** "end with one line: Nothing today". Each run is a session of its own in the app and writes to no chat, so there is nothing to hold back.
+- **Any other agent:** look in its scheduler's documentation for a word like the first two. If there is none, every run ends in a message: use "answer with one line: Nothing today", tell the person they will see that line on quiet days, and if they want one a week, run the job once a week.
+
+The run writes down what it is about to send. An action without an answer rests for a week after two tries. After three unanswered messages in a row the reminder goes weekly, and after six it stops until the person answers one or asks for another. The job can stay daily all the time; the script decides when to be quiet.
+
+The message goes out after the run has ended, so the script can't know whether it arrived. A message lost on the way counts as one without an answer, and the same action comes again. If the person says that nothing arrives, look at the job's run history on the host and repair the delivery. Then run `coach.py today` in the chat, which also starts a reminder that had stopped.
 
 Look for an existing job before you add one. If the person's time has already passed today, the first one comes tomorrow.
 
@@ -26,6 +33,6 @@ To stop: `openclaw cron list`, then `openclaw cron rm ID`; or `hermes cron list`
 The scheduled run and the chat must read the same file. By default that is `~/.everyday-ai-safety/progress.jsonl`, whichever agent is running, so two agents on one computer share the progress.
 
 - **In a container or on a cloud machine that is wiped**, choose a path that survives, and use it in both: `--log` in the scheduled prompt, `AI_SAFETY_LOG` or `--log` in the chat. If there is no such place, use the method for agents without Python in `SKILL.md`.
-- **If the machine is in another time zone**, run `coach.py start --timezone` with the person's own. Otherwise "today" changes at the wrong hour.
+- **If the machine is in another time zone**, run `coach.py start --timezone` with the person's own. Otherwise "today" changes at the wrong hour. Windows, and some small containers, have no list of time zones. There this option needs one package, with the person's yes: `python3 -m pip install tzdata`.
 - **If commands need approval on this host**, allow `python3 scripts/coach.py` for this skill, with the person's yes. Otherwise the reminder waits for someone to approve it.
 - **To stop using the skill**, remove the job, then delete the progress file. `coach.py start` prints where it is.

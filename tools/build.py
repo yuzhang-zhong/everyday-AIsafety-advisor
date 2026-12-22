@@ -28,7 +28,7 @@ WORDS = {
     "zh-CN": {
         "title": "100 条日常 AI 安全行动",
         "switch": "[English](actions.en.md)",
-        "intro": "按这个顺序，每天一条。来源于 {checked} 逐一打开核对。没有列出来源的，是通用的良好习惯。",
+        "intro": "按这个顺序，每天一条。每个来源都在 {checked} 打开核对过。没有列出来源的，是通用的良好习惯。",
         "columns": ("#", "行动", "怎么做", "怎样算完成", "为什么", "谁来做", "复查", "来源"),
         "who": {"agent": "Agent 来查", "together": "一起做", "you": "你来做"},
         "days": "{} 天", "skip": "可跳过：",
@@ -127,5 +127,5 @@ def outputs():
 
 if __name__ == "__main__":
     for path, text in outputs().items():
-        path.write_text(text, encoding="utf-8", newline="\n")
+        path.write_bytes(text.encode("utf-8"))  # the same line endings on every system
         print("wrote", path.relative_to(ROOT))

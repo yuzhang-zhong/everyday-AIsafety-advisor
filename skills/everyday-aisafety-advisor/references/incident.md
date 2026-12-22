@@ -2,7 +2,7 @@
 
 [简体中文](incident.zh-CN.md)
 
-If they already told you what happened, start with the first step. If not, ask "What happened?" Then give one step at a time, in under 60 words, and wait.
+If they already told you what happened, start with the first step that fits. If not, ask "What happened?" Then give one step at a time, in under 60 words, and wait.
 
 - If a step will cut them off from you (they are chatting on the device that must go offline, or you are the agent to stop), send all the steps in one message, ask for a screenshot, and tell them to start.
 - Don't ask how they fell for it, and don't promise that money will come back.
@@ -12,8 +12,9 @@ If they already told you what happened, start with the first step. If not, ask "
 
 ## Money was sent, or a card is being used
 
-1. **Hang up on the scammer.** If they had you install an app or share your screen, they may still see that device: turn off its Wi-Fi and mobile data now. Don't use airplane mode if you need it for calls. Use another phone if you can borrow one.
+1. **Cut the scammer off.** On the phone with them? Hang up. If they had you install an app or share your screen, they may still see that device: turn off its Wi-Fi and mobile data now. Don't use airplane mode if you need it for calls. Use another phone if you can borrow one. If there was no call and no app, for example a card payment you don't recognise, go straight to step 2.
 2. **Call the bank, card company or payment app** on the number printed on the card, before you open its app. Say: "This was fraud. Please cancel or stop the payment, and lock my card." If they saw your screen, add: "They had remote access. Please lock online banking too." Write down the case number.
+   - No card for this account: take the number from a statement, or type the address of the company's own website and call or report from there. If it takes reports only inside its app, use a device that the scammer never saw.
    - Gift card: call the company that issued it. Keep the card and the receipt.
    - Cryptocurrency: contact the exchange or the kiosk operator. It is hard to get back, so ask quickly.
 3. **Call the reporting service or the police** (list below) straight after. In some countries they can help to stop the payment.

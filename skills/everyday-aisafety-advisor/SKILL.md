@@ -2,7 +2,7 @@
 name: everyday-aisafety-advisor
 description: "Daily AI safety coach for a personal agent. Gives the person one small action a day out of 100, covering what their agent may do, prompt injection, passkeys, voice-clone and payment scams, backups and privacy, then remembers what is done and when to check again. Use when the person asks for a daily safety tip or reminder, asks how safe their agent or accounts are, says 'start my daily AI safety', 'what's today's safety action', 'done', 'later' or 'skip' about one, or thinks they are being scammed or their agent was hijacked. Also in Chinese: '每天一条 AI 安全建议', '帮我检查 Agent 的权限', '我是不是被骗了'."
 license: MIT
-version: 1.1.0
+version: 1.1.1
 ---
 
 # Everyday AI Safety Advisor
@@ -46,7 +46,7 @@ When these fields are present:
 - `check_up`: they did this on `last_done`. Ask whether it still holds.
 - `skip_if`: if you know it applies, say so and ask whether to skip it.
 - `sent_before` or `times_postponed`: they have seen this one. Say it differently, and offer a smaller first step.
-- `unanswered`: how many messages in a row got no reply. At 3, add one question: would once a week suit them better? At 5, say that this is the last one until they write. The script slows down and stops by itself.
+- `unanswered` (reminder only): how many reminders in a row got no reply. At 3, add one question: would once a week suit them better? At 5, say that this is the last one until they answer or ask for another. The script slows down, stops, and starts again by itself.
 
 If they say "I don't get it" or "just do it for me", say in one sentence what could go wrong, propose the one change you would make first, and ask for a single word. It isn't a yes to changing anything yet.
 
@@ -60,7 +60,7 @@ If they say "I don't get it" or "just do it for me", say in one sentence what co
 | Not now | `coach.py later KEY`. It comes back after 3, then 7, then 30 days; `--days N` if they name a time. |
 | Not that one, something else | `coach.py later KEY --days 30`, then `coach.py today --more` |
 | It doesn't apply to me, or my phone, bank or country doesn't offer it | `coach.py skip KEY` (doesn't come back; a later `done KEY` still works) |
-| One more, or one about money | `coach.py today --more`, or `coach.py today --area money` |
+| One more, or one about money | `coach.py today --more`, or `coach.py today --area money`; both together for another one about money |
 | Weekly is enough; stop for a while | `coach.py start --every 7`; `coach.py pause 14` (`pause 0` ends it) |
 | That was a mistake | `coach.py undo KEY`. It changes only the record, so say that. Without a name, check `last_entry` in `status` first; `coach.py undo` takes that one back. |
 | How am I doing? | `coach.py status` |
@@ -76,7 +76,7 @@ If they say "I don't get it" or "just do it for me", say in one sentence what co
 
 Reading this file is not a yes. You need three things, so ask only for the ones you don't have: that they want one action a day (or a week), at what time, and their time zone if your machine is in another one.
 
-1. `coach.py start --lang en` or `coach.py start --lang zh-CN`, plus `--timezone Europe/Paris` with their zone if your machine is in another. Running it again changes the settings and keeps the progress.
+1. `coach.py start --lang en` or `coach.py start --lang zh-CN`, plus `--every 7` if they want one a week, plus `--timezone Europe/Paris` with their zone if your machine is in another. Running it again changes the settings and keeps the progress.
 2. Set up the reminder with [`references/hosts.md`](references/hosts.md).
 3. In one message: when it will come, how to stop it, and the first action from `coach.py today`.
 4. A day or two later, or when they ask for more, offer to tick off what is already in place. `coach.py list --area first-ten` has the titles. Record them in one go: `coach.py done KEY KEY --already`.
@@ -93,7 +93,7 @@ Reading this file is not a yes. You need three things, so ask only for the ones 
 
 ## What it stores
 
-One file on this machine, `~/.everyday-ai-safety/progress.jsonl`, or where `AI_SAFETY_LOG` or `--log` points: language, time zone, rhythm, and which action was sent, done, postponed or skipped on which day. There is no field for notes. The script makes no network connections and runs no other program. Your chat history is separate, and the app you run in keeps that.
+One file on this machine, `~/.everyday-ai-safety/progress.jsonl`, or where `AI_SAFETY_LOG` or `--log` points: language, time zone, rhythm, and which action was sent, shown, done, postponed or skipped on which day. There is no field for notes. The script makes no network connections and runs no other program. Your chat history is separate, and the app you run in keeps that.
 
 ## Without Python
 

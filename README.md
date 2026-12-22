@@ -88,7 +88,7 @@ It depends on what it can reach and what it may do without asking. An agent that
 
 ### What does it need, and what does it store?
 
-Python 3.9 or later, and nothing else: no packages, no account, no API key. The script makes no network connections. It keeps one file on your machine, `~/.everyday-ai-safety/progress.jsonl`, with your language, your time zone, your rhythm and which action was sent, done, postponed or skipped on which day. No command accepts free text, so a password can't end up in there. Delete the file and the record is gone. Your chat history is separate and belongs to the app you chat in.
+Python 3.9 or later, and nothing else: no packages, no account, no API key. (Windows has no list of time zones, so if your agent's machine runs in another zone than you, that setting needs the `tzdata` package.) The script makes no network connections. It keeps one file on your machine, `~/.everyday-ai-safety/progress.jsonl`, with your language, your time zone, your rhythm and which action was sent, shown, done, postponed or skipped on which day. No command accepts free text, so a password can't end up in there. Delete the file and the record is gone. Your chat history is separate and belongs to the app you chat in.
 
 ### Which agents does it work with, and was it tested?
 

@@ -11,22 +11,29 @@ Python 3.9+, standard library only, no network access.
 """
 
 import argparse
+import contextlib
 from datetime import date, datetime, timedelta
 import json
 import os
 from pathlib import Path
 import sys
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    import msvcrt
 
 CATALOG = Path(__file__).resolve().parent.parent / "references" / "actions.json"
 LANGUAGES = ("en", "zh-CN")
 OUTCOMES = ("done", "skip", "later")
+OFFERS = ("sent", "shown")  # by the reminder, or because the person asked
 # Days until a postponed action comes back: first time, second time, then monthly.
 BACKOFF = (3, 7, 30)
 WEEK = timedelta(days=7)
 REPEATS = 2    # an action sent this often without an answer rests for a week
 SLOW_DOWN = 3  # unanswered messages in a row before the reminder goes weekly
-GIVE_UP = 6    # ... and before it stops until the person writes again
+GIVE_UP = 6    # ... and before it stops until the person is back
 
 
 class CoachError(Exception):
@@ -72,7 +79,7 @@ def read_log(path):
                 event["until"] = date.fromisoformat(event["until"])
             if event["event"] == "pause":
                 event["until"] = date.fromisoformat(event["until"])
-            if event["event"] in OUTCOMES + ("sent", "undo") and not isinstance(event["actions"], list):
+            if event["event"] in OUTCOMES + OFFERS + ("undo",) and not isinstance(event["actions"], list):
                 raise TypeError("actions")
             if event["event"] == "start":
                 event["language"], event["timezone"], event["every"]
@@ -82,10 +89,39 @@ def read_log(path):
     return events
 
 
+def lock(handle, on):
+    if os.name == "nt":
+        os.lseek(handle, 1 << 30, os.SEEK_SET)  # far past the text: Windows also bars reading what is locked
+        msvcrt.locking(handle, msvcrt.LK_LOCK if on else msvcrt.LK_UNLCK, 1)
+    else:
+        fcntl.flock(handle, fcntl.LOCK_EX if on else fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
+def one_at_a_time(path, create):
+    """Reading the log, deciding and writing is one step: a second run waits for it.
+
+    Some network folders have no locks. There it works as it would without one.
+    """
+    if create:
+        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    elif not path.exists():
+        yield
+        return
+    handle = os.open(path, os.O_RDONLY | (os.O_CREAT if create else 0), 0o600)
+    try:
+        with contextlib.suppress(OSError):
+            lock(handle, True)
+        yield
+        with contextlib.suppress(OSError):
+            lock(handle, False)
+    finally:
+        os.close(handle)
+
+
 def append(path, day, event, **fields):
-    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     line = json.dumps(dict(day=day.isoformat(), event=event, **fields), ensure_ascii=False) + "\n"
-    handle = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+    handle = os.open(path, os.O_WRONLY | os.O_APPEND)
     try:
         os.write(handle, line.encode("utf-8"))
     finally:
@@ -94,51 +130,69 @@ def append(path, day, event, **fields):
 
 # ---- progress, derived from the log ----------------------------------------
 
+def standing(events):
+    """The log as if the answers that were taken back had never been given."""
+    kept = []
+    for event in events:
+        for key in event["actions"] if event["event"] == "undo" else ():
+            for index in reversed(range(len(kept))):
+                if kept[index]["event"] in OUTCOMES and key in kept[index]["actions"]:
+                    kept[index] = dict(kept[index], actions=[other for other in kept[index]["actions"] if other != key])
+                    break
+        kept.append(event)
+    return kept
+
+
 class Progress:
     def __init__(self, events, actions):
         self.actions = actions
         self.started, self.language, self.timezone, self.every = None, "en", None, 1
-        self.outcomes, self.unanswered, self.sent = [], [], {}
         self.paused_until = date.min
-        for event in events:
+        self.outcomes, self.last, self.finished, self.times_postponed = [], {}, {}, {}
+        # Until it is answered, an action keeps the days the reminder sent it, and its place in the order of offers.
+        self.sent, self.offered = {}, {}
+        self.newest_offer = self.waiting = self.last_contact = None
+        self.unanswered = 0
+        for number, event in enumerate(standing(events)):
             kind = event["event"]
+            # Only the reminder writes "sent". Every other entry is there because the person said something.
+            self.unanswered = self.unanswered + 1 if kind == "sent" else 0
             if kind == "start":
                 self.started = self.started or event["day"]
                 self.language, self.timezone, self.every = event["language"], event["timezone"], event["every"]
-            elif kind in OUTCOMES:
-                self.outcomes.append(event)
-                self.unanswered = []
-                for key in event["actions"]:
-                    self.sent.pop(key, None)
-            elif kind == "sent":
-                self.unanswered.append(event)
-                for key in event["actions"]:
-                    self.sent.setdefault(key, []).append(event["day"])
             elif kind == "pause":
                 self.paused_until = event["until"]
-            elif kind == "undo":
-                self.take_back(event["actions"])
-        self.last, self.finished, self.times_postponed = {}, {}, {}
-        for event in self.outcomes:
-            for key in event["actions"]:
-                self.last[key] = event
-                if event["event"] == "later":
-                    self.times_postponed[key] = self.times_postponed.get(key, 0) + 1
-                    continue
-                self.times_postponed.pop(key, None)
-                if event["event"] == "done":
-                    self.finished[key] = event["day"]
-                else:
-                    self.finished.pop(key, None)
+            elif kind in OFFERS:
+                self.offer(number, event)
+            elif kind in OUTCOMES and event["actions"]:
+                self.answer(event)
 
-    def take_back(self, keys):
-        """Drop the newest outcome of each action."""
-        for key in keys:
-            for event in reversed(self.outcomes):
-                if key in event["actions"]:
-                    event["actions"] = [other for other in event["actions"] if other != key]
-                    break
-        self.outcomes = [event for event in self.outcomes if event["actions"]]
+    def offer(self, number, event):
+        self.newest_offer = self.waiting = event
+        self.last_contact = event["day"]
+        for key in event["actions"]:
+            self.offered[key] = number
+            if event["event"] == "sent":
+                self.sent.setdefault(key, []).append(event["day"])
+
+    def answer(self, event):
+        self.outcomes.append(event)
+        if not event.get("already"):
+            self.last_contact = event["day"]
+        for key in event["actions"]:
+            if self.waiting and key in self.waiting["actions"]:
+                self.waiting = None
+            self.sent.pop(key, None)
+            self.offered.pop(key, None)
+            self.last[key] = event
+            if event["event"] == "later":
+                self.times_postponed[key] = self.times_postponed.get(key, 0) + 1
+                continue
+            self.times_postponed.pop(key, None)
+            if event["event"] == "done":
+                self.finished[key] = event["day"]
+            else:
+                self.finished.pop(key, None)
 
     def outcome(self, action):
         event = self.last.get(action["key"])
@@ -164,35 +218,50 @@ class Progress:
 
     def stay_quiet(self, day):
         """Whether the scheduled run should leave the person alone today."""
-        if day < self.paused_until or len(self.unanswered) >= GIVE_UP:
+        if day < self.paused_until or self.unanswered >= GIVE_UP:
             return True
-        contacts = [e["day"] for e in self.outcomes if not e.get("already")] + [e["day"] for e in self.unanswered]
-        gap = WEEK if len(self.unanswered) >= SLOW_DOWN else timedelta(days=self.every)
-        return bool(contacts) and day < max(contacts) + gap
+        rhythm = timedelta(days=self.every)
+        gap = max(rhythm, WEEK) if self.unanswered >= SLOW_DOWN else rhythm
+        return self.last_contact is not None and day < self.last_contact + gap
 
     def open_action(self):
-        """The action the person was last sent and hasn't answered."""
-        keys = self.unanswered[-1]["actions"] if self.unanswered else []
+        """The action last put before the person, while they haven't answered it."""
+        keys = self.waiting["actions"] if self.waiting else []
         return next((a for a in self.actions if a["key"] in keys), None)
+
+    def is_news(self, kind, action, day):
+        """Whether offering this action now adds something to the log."""
+        offer = self.newest_offer
+        return kind == "sent" or offer is None or (offer["event"], offer["actions"], offer["day"]) != (kind, [action["key"]], day)
 
     def handled(self, day):
         """Whether this day's action is dealt with. Things already in place don't count."""
         return any(e["day"] == day and not e.get("already") for e in self.outcomes)
 
-    def next_action(self, day, area=None, unseen_first=False):
+    def next_action(self, day, area=None, another=False):
         """Postponed actions that are back, then new ones in catalog order, with
-        check-ups in between: never two in a row while new actions remain."""
-        ready = {"later": [], "done": [], None: []}
+        check-ups in between: never two in a row while new actions remain.
+
+        "Another" is never the one they just got. It is one they haven't been
+        offered yet or, when there is none left, the one offered longest ago."""
+        ready = []
         for action in self.actions:
             due = self.due_on(action)
             if area in (None, action["area"], action.get("topic")) and due is not None and due <= day:
-                seen = unseen_first and action["key"] in self.sent
-                ready[self.outcome(action)].append((seen, due, action["number"], action))
-        postponed, reviews, new = (sorted(ready[kind], key=lambda item: item[:3]) for kind in ("later", "done", None))
+                ready.append((due, action["number"], action))
+        if another:
+            def turn(item):
+                return self.offered.get(item[2]["key"], -1)
+            ready = [item for item in ready if item[2] is not self.open_action()]
+            first = min(map(turn, ready), default=None)
+            ready = [item for item in ready if turn(item) == first]
+        postponed, reviews, new = (
+            sorted((item for item in ready if self.outcome(item[2]) == kind), key=lambda item: item[:2])
+            for kind in ("later", "done", None))
         review_was_last = bool(self.outcomes) and self.outcomes[-1].get("review", False)
         for queue in (postponed, [] if new and review_was_last else reviews, new):
             if queue:
-                return queue[0][3]
+                return queue[0][2]
         return None
 
     def next_date(self, day, area=None):
@@ -210,15 +279,19 @@ class Progress:
         }
 
 
-def local_day(timezone):
-    return datetime.now(ZoneInfo(timezone) if timezone else None).date()
-
-
-def check_timezone(name):
+def zone(name):
     try:
-        ZoneInfo(name)
+        return ZoneInfo(name)
     except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
-        raise CoachError("Unknown time zone {!r}. Use a name like Europe/Paris. On Windows this may need the tzdata package.".format(name)) from exc
+        if available_timezones():
+            raise CoachError("Unknown time zone {!r}. Use a name like Europe/Paris.".format(name)) from exc
+        raise CoachError(
+            "This computer has no list of time zones; Windows comes without one. If its own clock shows the person's time, "
+            "leave out --timezone. Otherwise install the tzdata package, with their yes: python3 -m pip install tzdata") from exc
+
+
+def local_day(timezone):
+    return datetime.now(zone(timezone) if timezone else None).date()
 
 
 # ---- output ----------------------------------------------------------------
@@ -263,16 +336,16 @@ def record(event):
 
 def today(progress, catalog, day, more=False, area=None, scheduled=False):
     base = {"language": progress.language, "day": (day - progress.started).days + 1, "totals": progress.totals()}
-    if progress.handled(day) and not more and not area:
+    waiting = None if more or area or scheduled else progress.open_action()
+    if progress.handled(day) and not (waiting or more or area):
         upcoming = progress.next_action(day + timedelta(days=1))
         base.update(kind="handled_today", next=named(upcoming, progress.language) if upcoming else None)
         return base
-    waiting = None if more or area or scheduled else progress.open_action()
-    action = waiting or progress.next_action(day, area, unseen_first=more)
+    action = waiting or progress.next_action(day, area, another=more)
     if action:
         base.update(kind="action", action=describe(action, catalog, progress))
-        if progress.unanswered:
-            base["unanswered"] = len(progress.unanswered)
+        if scheduled and progress.unanswered:
+            base["unanswered"] = progress.unanswered
     else:
         following = progress.next_date(day, area)
         base.update(kind="nothing_due", next_date=following.isoformat() if following else None)
@@ -281,6 +354,7 @@ def today(progress, catalog, day, more=False, area=None, scheduled=False):
 
 def status(progress, day):
     lang = progress.language
+    waiting = progress.open_action()
 
     def having(outcome):
         return [a for a in progress.actions if progress.outcome(a) == outcome]
@@ -293,7 +367,7 @@ def status(progress, day):
         "totals": progress.totals(),
         "last_7_days": [record(e) for e in progress.outcomes if e["day"] > day - timedelta(days=7)],
         "last_entry": record(progress.outcomes[-1]) if progress.outcomes else None,
-        "waiting_for_answer": dict(named(progress.open_action(), lang), sent=progress.unanswered[-1]["day"].isoformat()) if progress.open_action() else None,
+        "waiting_for_answer": dict(named(waiting, lang), sent=progress.waiting["day"].isoformat()) if waiting else None,
         "postponed": [dict(named(a, lang), back_on=progress.due_on(a).isoformat()) for a in having("later")],
         "skipped": [named(a, lang) for a in having("skip")],
     }
@@ -327,7 +401,7 @@ def build_parser(areas):
 
     now = sub.add_parser("today", help="show today's action")
     now.add_argument("--scheduled", action="store_true", help="for the reminder: notes that it was sent, and says when to stay quiet")
-    now.add_argument("--more", action="store_true", help="another one, though today's is handled")
+    now.add_argument("--more", action="store_true", help="another one than the last")
     now.add_argument("--area", choices=areas, help="pick from one area")
 
     done = sub.add_parser("done", help="mark an action done")
@@ -359,10 +433,18 @@ def build_parser(areas):
 
 
 def run(args, day=None):
-    catalog, actions = load_catalog()
     path = log_path(args.log)
+    starting = args.command == "start"
+    if starting and args.timezone:
+        zone(args.timezone)
+    with one_at_a_time(path, create=starting):
+        return carry_out(args, path, day)
+
+
+def carry_out(args, path, day):
+    catalog, actions = load_catalog()
     progress = Progress(read_log(path), actions)
-    day = day or local_day(progress.timezone)
+    day = day or local_day(getattr(args, "timezone", None) or progress.timezone)
 
     if args.command == "list":
         return listing(progress, args.area, args.answered)
@@ -372,12 +454,10 @@ def run(args, day=None):
         return {"kind": "actions", "actions": [describe(find_action(actions, name), catalog, progress) for name in args.action]}
 
     if args.command == "start":
-        if args.timezone:
-            check_timezone(args.timezone)
         first = progress.started is None
         before = {"language": progress.language, "timezone": progress.timezone, "every": progress.every}
         settings = {"language": args.lang or progress.language, "timezone": args.timezone or progress.timezone, "every": args.every or progress.every}
-        if first or settings != before:
+        if first or settings != before or progress.unanswered:
             append(path, day, "start", **settings)
         return {"kind": "started" if first else "settings", "log": str(path), **settings}
 
@@ -386,15 +466,15 @@ def run(args, day=None):
             return {"kind": "not_started", "log": str(path)}
         raise CoachError("Nothing was saved, because there is no progress file at {}. Run `start` first.".format(path))
 
-    if args.command == "today" and args.scheduled:
-        if progress.stay_quiet(day):
-            return {"kind": "quiet"}
-        result = today(progress, catalog, day, scheduled=True)
-        if result["kind"] == "action":
-            append(path, day, "sent", actions=[result["action"]["key"]])
-        return result
     if args.command == "today":
-        return today(progress, catalog, day, args.more, args.area)
+        if args.scheduled and progress.stay_quiet(day):
+            return {"kind": "quiet"}
+        result = today(progress, catalog, day, args.more, args.area, args.scheduled)
+        if result["kind"] == "action":
+            kind = "sent" if args.scheduled else "shown"
+            if progress.is_news(kind, result["action"], day):
+                append(path, day, kind, actions=[result["action"]["key"]])
+        return result
     if args.command == "status":
         return status(progress, day)
 
