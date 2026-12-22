@@ -54,7 +54,7 @@ Many people stop early, so the biggest gains come first.
 4. Agree on a code word with someone close
 5. Get told about every payment
 6. Keep passwords out of your agent
-7. Make one rule about urgent requests
+7. Share one rule about urgent requests
 8. Put purchases behind your yes
 9. Protect your phone against a thief who knows the passcode
 10. Learn how to stop your agent
@@ -63,9 +63,9 @@ After that come nine areas with ten actions each: what your agent can reach, wha
 
 ## How it works
 
-- **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 25 together with you. Every change needs its own yes. It never signs in or moves money for you.
+- **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 28 together with you. Every change needs its own yes. It never signs in or moves money for you.
 - **One a day, and nothing blocks the way.** "Not now" brings an action back after 3, then 7, then 30 days, and the rest carries on. 40 actions return for a check-up, because settings change and tools pile up.
-- **Advice you can check.** 90 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 December 2026. The other ten are ordinary good practice and say so.
+- **Advice you can check.** 91 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 December 2026. The other nine are ordinary good practice and say so.
 - **A plan for bad days.** Money sent, account stolen, agent acting on its own: the [incident guide](skills/everyday-aisafety-advisor/references/incident.md) gives the steps in order, and where to report in 14 places.
 
 ## Questions
@@ -106,7 +106,7 @@ No list can promise that. It makes the common attacks harder and the bad day sho
 
 ## Contributing
 
-Found a menu that moved, a dead link or a better source? Open an issue or a pull request. The actions live in [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json). After editing it, run:
+Found a menu that moved, a dead link or a better source? Open an issue or a pull request. The actions live in [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json). Each one has to be something a person can do today in a few minutes, and `done_when` has to name something they can see, not something they now know. After editing it, run:
 
 ```bash
 python tools/build.py                        # the readable lists and the pictures
