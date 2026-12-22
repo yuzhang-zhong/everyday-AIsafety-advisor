@@ -4,6 +4,12 @@
 
 The 100 actions cover ten areas: the first ten days, what the agent can reach, what it reads and installs, accounts and sign-in, money, fake voices and messages, devices and backups, what to share with AI, trusting AI answers, and what to do when something goes wrong. 90 of them link to a source such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own documentation.
 
+## Common questions
+
+- How to see what an agent can do without asking: ask it for the list, then check the settings. Claude Code has `/permissions`, OpenClaw has `openclaw approvals get`, Hermes Agent has `approvals.mode` in its config file. Day 2 of the skill does this.
+- What to do first during a scam: hang up, take a device they had access to offline, call the bank on the number on the card. The incident guide has the rest.
+- What it stores: one local file with action names, dates and outcomes. No free text, no network connections.
+
 ## Docs
 
 - [README](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.md): what it does, how to install it, questions and answers
@@ -17,4 +23,4 @@ The 100 actions cover ten areas: the first ten days, what the agent can reach, w
 - [中文说明](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.zh-CN.md)
 - [100 条行动（中文）](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/actions.zh-CN.md)
 - [Field test](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/docs/field-test.md)
-- [Changelog](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/CHANGELOG.md)
+- [Changelog](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/docs/CHANGELOG.md)

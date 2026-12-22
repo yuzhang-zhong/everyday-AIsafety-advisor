@@ -326,10 +326,24 @@ class Catalog(unittest.TestCase):
 class Documents(unittest.TestCase):
     def test_local_links_resolve(self):
         for page in ROOT.rglob("*.md"):
-            for link in re.findall(r"\]\(([^)\s]+)\)|(?:src|href)=\"([^\"]+)\"", page.read_text(encoding="utf-8")):
+            for link in re.findall(r"\]\(([^)\s]+)\)|(?:src|href|srcset)=\"([^\"]+)\"", page.read_text(encoding="utf-8")):
                 target = (link[0] or link[1]).split("#")[0]
                 if target and "://" not in target:
                     self.assertTrue((page.parent / target).exists(), "{} -> {}".format(page.name, target))
+
+    def test_pages_show_the_generated_pictures(self):
+        shown = set()
+        for lang, page in (("en", "README.md"), ("zh-CN", "README.zh-CN.md")):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            shown.update(re.findall(r'(?:src|srcset)="docs/([^"]+)"', text))
+            self.assertEqual(re.findall(r'<img [^>]*alt="([^"]+)"', text),
+                             [build.pictures.WORDS[lang]["hero_alt"], build.pictures.WORDS[lang]["days_alt"]])
+        self.assertEqual(shown, set(build.pictures.outputs()))
+        self.assertEqual(shown, {path.name for path in (ROOT / "docs").glob("*.svg")})
+
+    def test_english_page_is_in_english(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8").replace("[简体中文](README.zh-CN.md)", "")
+        self.assertNotRegex(text, r"[\u4e00-\u9fff]")
 
     def test_skill_names_every_file_it_ships(self):
         # Hermes Agent installs from GitHub by copying SKILL.md and the files it names, nothing else.
@@ -343,7 +357,7 @@ class Documents(unittest.TestCase):
         version = CATALOG["version"]
         self.assertIn("version: {}\n".format(version), (SKILL / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual(json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"], version)
-        self.assertIn("## {} ".format(version), (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        self.assertIn("## {} ".format(version), (ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8"))
 
     def test_commands_in_the_skill_parse(self):
         parser = coach.build_parser([a["key"] for a in CATALOG["areas"]])

@@ -6,4 +6,4 @@ Examples: advice that is dangerous when followed, a way to make the script write
 
 Fixes go into the latest version. There are no older versions to maintain.
 
-If you are being scammed or your account was taken over, this is the wrong place. Follow the [incident guide](skills/everyday-aisafety-advisor/references/incident.md).
+If you are being scammed or your account was taken over, this is the wrong place. Follow the [incident guide](../skills/everyday-aisafety-advisor/references/incident.md).
