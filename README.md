@@ -63,6 +63,8 @@ After that come nine areas with ten actions each: what your agent can reach, wha
 
 ## How it works
 
+Everyday AI Safety Advisor is an open-source agent skill: instructions, 100 actions and one small script that your own agent reads and runs. It works with OpenClaw, Hermes Agent, Claude Code and any agent that reads `SKILL.md`, in English and Simplified Chinese.
+
 - **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 28 together with you. Every change needs its own yes. It never signs in or moves money for you.
 - **One a day, and nothing blocks the way.** "Not now" brings an action back after 3, then 7, then 30 days, and the rest carries on. 40 actions return for a check-up, because settings change and tools pile up.
 - **Advice you can check.** 91 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 December 2026. The other nine are ordinary good practice and say so.
@@ -74,7 +76,7 @@ After that come nine areas with ten actions each: what your agent can reach, wha
 
 Ask it: "List everything you can do without my yes: running commands, changing or deleting files, sending messages, buying things." Then compare the answer with the settings, because an agent can be wrong about itself.
 
-- **Claude Code:** `/permissions` lists the rules. Check the permission mode too: in auto mode a second model approves actions in your place ([security guide](https://code.claude.com/docs/en/security)).
+- **Claude Code:** `/permissions` lists the rules. Check the permission mode too: in auto mode, where terminal and VS Code sessions start by default, a second model approves actions in your place ([security guide](https://code.claude.com/docs/en/security)).
 - **OpenClaw:** `openclaw approvals get` shows the rules in force for commands ([exec approvals](https://docs.openclaw.ai/tools/exec-approvals)).
 - **Hermes Agent:** look at `approvals.mode` in `~/.hermes/config.yaml`. The default, `smart`, lets a model approve commands it judges low-risk, and `manual` asks you about every dangerous one ([security guide](https://hermesagent.com/docs/user-guide/security)).
 

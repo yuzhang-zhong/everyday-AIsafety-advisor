@@ -1,7 +1,7 @@
 # Only used if GitHub Pages is switched on: it turns README.md into a website.
 title: Everyday AI Safety Advisor
 tagline: 100 small actions, one a day
-description: Daily AI safety coach for your personal agent. 100 small actions, one a day, with official sources. For OpenClaw, Hermes Agent and Claude Code.
+description: Daily AI safety coach for your personal agent. 100 small actions, one a day, with sources you can check. For OpenClaw, Hermes Agent and Claude Code.
 url: https://yuzhang-zhong.github.io
 baseurl: /everyday-AIsafety-advisor
 theme: jekyll-theme-primer
@@ -11,3 +11,21 @@ exclude: [tests]
 defaults:
   - scope: {path: ""}
     values: {layout: default}
+  # Each page says what it holds, in its own language.
+  - scope: {path: README.zh-CN.md}
+    values:
+      title: 每日 AI 安全教练
+      lang: zh-CN
+      description: 让你的个人 Agent 每天陪你做一件安全小事。一共 100 条，一天一条，来源都能查。支持 OpenClaw、Hermes Agent 和 Claude Code。
+  - scope: {path: skills/everyday-aisafety-advisor/references/actions.en.md}
+    values: {description: "All 100 actions in ten areas: what to do, when it counts as done, why it matters and where the advice comes from."}
+  - scope: {path: skills/everyday-aisafety-advisor/references/actions.zh-CN.md}
+    values: {lang: zh-CN, description: "十个主题、100 条行动：怎么做、怎样算完成、为什么，以及依据来自哪里。"}
+  - scope: {path: skills/everyday-aisafety-advisor/references/incident.md}
+    values: {description: "What to do first when money was sent to a scammer, an account was taken over or an AI agent acted on its own, and where to report it."}
+  - scope: {path: skills/everyday-aisafety-advisor/references/incident.zh-CN.md}
+    values: {lang: zh-CN, description: "钱转给了骗子、账户被盗、Agent 自己乱动：先做什么，去哪里报案。"}
+  - scope: {path: skills/everyday-aisafety-advisor/references/hosts.md}
+    values: {description: "How to install the skill and set the daily reminder on OpenClaw, Hermes Agent, Claude Code and other agents."}
+  - scope: {path: docs/field-test.md}
+    values: {description: "How the skill was tested with fresh agents, what went wrong, what changed and what was not tested."}

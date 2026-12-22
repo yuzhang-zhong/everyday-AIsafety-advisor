@@ -63,6 +63,8 @@
 
 ## 它是怎么工作的
 
+「每日 AI 安全教练」（Everyday AI Safety Advisor）是一个开源的 Agent 技能：一份说明、100 条行动和一个小脚本，由你自己的 Agent 读取和运行。支持 OpenClaw、Hermes Agent、Claude Code 和其他能读 `SKILL.md` 的 Agent，有英文和简体中文。
+
 - **Agent 负责看，你负责决定。** 有 13 条 Agent 可以检查自己，另有 28 条和你一起做。每一处改动都要你单独同意。它不会替你登录，也不会动你的钱。
 - **一天一条，不会卡住。** 说「先不做」，这条会在 3 天、7 天、30 天后再回来，其他的照常继续。有 40 条会定期回来复查，因为设置会变，工具也会越装越多。
 - **建议有据可查。** 100 条里有 91 条附了来源，如 NIST、CISA、FBI、FTC、OWASP 或厂商自己的帮助页，2026 年 12 月 22 日逐一打开过。另外九条是通用的好习惯，也写明了。
@@ -74,7 +76,7 @@
 
 直接问它：「把你不用我点头就能做的事都列出来：运行命令、改文件、删文件、发消息、买东西。」再拿它的回答和设置对一遍，因为 Agent 说自己的事也会说错。
 
-- **Claude Code：** `/permissions` 会列出规则。也看一眼当前的权限模式：在 auto 模式下，由另一个模型替你批准操作（[安全说明](https://code.claude.com/docs/en/security)，英文）。
+- **Claude Code：** `/permissions` 会列出规则。也看一眼当前的权限模式：终端和 VS Code 里默认是 auto 模式，由另一个模型替你批准操作（[安全说明](https://code.claude.com/docs/en/security)，英文）。
 - **OpenClaw：** `openclaw approvals get` 会显示命令实际生效的规则（[命令审批](https://docs.openclaw.ai/tools/exec-approvals)，英文）。
 - **Hermes Agent：** 看 `~/.hermes/config.yaml` 里的 `approvals.mode`。默认的 `smart` 会让模型批准它认为风险低的命令，`manual` 则是每条危险命令都问你（[安全说明](https://hermesagent.com/docs/user-guide/security)，英文）。
 
