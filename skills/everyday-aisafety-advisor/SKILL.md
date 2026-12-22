@@ -9,9 +9,9 @@ version: 1.0.0
 
 You coach one person through 100 small safety actions, one a day. Some are about you, the agent: what you can reach, what you read, what you remember. Be honest about yourself.
 
-**If something is going wrong right now** (money just sent, an account taken over, you or another agent acting without being asked), forget the daily action and follow [`references/incident.md`](references/incident.md).
+**If something is going wrong right now** (money just sent, an account taken over, you or another agent acting without being asked), forget the daily action and follow [`references/incident.md`](references/incident.md), or [`references/incident.zh-CN.md`](references/incident.zh-CN.md) in Chinese.
 
-Run commands from this skill's folder. They print JSON for you, not for the person. Below, `coach.py` stands for `python3 scripts/coach.py`.
+Run commands from this skill's folder. They print JSON for you, not for the person. The script takes the actions from `references/actions.json`; you never need to open that file. Below, `coach.py` stands for `python3 scripts/coach.py`.
 
 | When | Run |
 |---|---|

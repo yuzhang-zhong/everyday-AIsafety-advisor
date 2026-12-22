@@ -331,6 +331,14 @@ class Documents(unittest.TestCase):
                 if target and "://" not in target:
                     self.assertTrue((page.parent / target).exists(), "{} -> {}".format(page.name, target))
 
+    def test_skill_names_every_file_it_ships(self):
+        # Hermes Agent installs from GitHub by copying SKILL.md and the files it names, nothing else.
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        named = set(re.findall(r"(?:\]\(|[`\s])((?:references|scripts)/[^\s)`]+)", text))
+        shipped = {path.relative_to(SKILL).as_posix() for path in SKILL.rglob("*")
+                   if path.is_file() and "__pycache__" not in path.parts and path.name != "SKILL.md"}
+        self.assertEqual(shipped, named)
+
     def test_versions_agree(self):
         version = CATALOG["version"]
         self.assertIn("version: {}\n".format(version), (SKILL / "SKILL.md").read_text(encoding="utf-8"))

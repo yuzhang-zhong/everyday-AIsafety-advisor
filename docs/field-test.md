@@ -51,6 +51,10 @@ The quiet days, the time zone, `undo NAME` for an old entry and "what have you a
 
 These last changes were checked with automated tests and by reading, not with a third round.
 
+## Installing from GitHub
+
+After the first merge, each install command was run against the public repository. Claude Code and OpenClaw got the whole skill. Hermes Agent 0.19.0 copies only the files that `SKILL.md` names, so `actions.json` was missing and the script could not start. `SKILL.md` now names every file, and a test compares the two lists.
+
 ## Not tested
 
 - Several days of delivery by a live scheduler on a real messaging app.
