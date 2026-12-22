@@ -18,35 +18,35 @@
 <path d="M32 178H448" stroke="#e2dbcd"/>
 <text x="32" y="215" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">11–20</text>
 <text x="90" y="216" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">What your agent can reach</text>
-<g><title>11. Back up your agent&#x27;s setup</title><circle cx="46.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M46.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="46.0" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>12. Get the full list of your agent&#x27;s tools</title><circle cx="88.5" cy="244" r="9" fill="#b4532a"/><circle cx="88.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>13. Disconnect what it no longer uses</title><circle cx="131.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M131.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>14. Check what you granted from the account&#x27;s side</title><circle cx="173.5" cy="244" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="173.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>15. See who can message your agent</title><circle cx="216.0" cy="244" r="9" fill="#b4532a"/><circle cx="216.0" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>16. Make sure your agent isn&#x27;t open to the internet</title><circle cx="258.5" cy="244" r="9" fill="#b4532a"/><circle cx="258.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>17. Give your agent one folder</title><circle cx="301.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M301.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>18. Run its commands in a sandbox</title><circle cx="343.5" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M343.5 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>19. Give your agent its own account</title><circle cx="386.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M386.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>20. Find keys lying in plain files</title><circle cx="428.5" cy="244" r="9" fill="#b4532a"/><circle cx="428.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>11. Find keys lying in plain files</title><circle cx="46.0" cy="244" r="9" fill="#b4532a"/><circle cx="46.0" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>12. Back up your agent&#x27;s setup</title><circle cx="88.5" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M88.5 235a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="88.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>13. Get the full list of your agent&#x27;s tools</title><circle cx="131.0" cy="244" r="9" fill="#b4532a"/><circle cx="131.0" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>14. Disconnect what it no longer uses</title><circle cx="173.5" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M173.5 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>15. Give your agent its own account</title><circle cx="216.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M216.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>16. Check what you granted from the account&#x27;s side</title><circle cx="258.5" cy="244" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="258.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>17. See who can message your agent</title><circle cx="301.0" cy="244" r="9" fill="#b4532a"/><circle cx="301.0" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>18. Make sure your agent isn&#x27;t open to the internet</title><circle cx="343.5" cy="244" r="9" fill="#b4532a"/><circle cx="343.5" cy="244" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>19. Give your agent one folder</title><circle cx="386.0" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M386.0 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>20. Run its commands in a sandbox</title><circle cx="428.5" cy="244" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M428.5 235a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <path d="M32 268H448" stroke="#e2dbcd"/>
 <text x="32" y="305" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">21–30</text>
 <text x="90" y="306" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">What your agent reads and installs</text>
 <g><title>21. Teach your agent who gives orders</title><circle cx="46.0" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M46.0 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>22. Try to trick your own agent</title><circle cx="88.5" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M88.5 325a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="88.5" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>23. Go through the skills you installed</title><circle cx="131.0" cy="334" r="9" fill="#b4532a"/><circle cx="131.0" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>24. Look before you install a skill</title><circle cx="173.5" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M173.5 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>25. Check the command behind each tool server</title><circle cx="216.0" cy="334" r="9" fill="#b4532a"/></g>
-<g><title>26. Update your agent</title><circle cx="258.5" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M258.5 325a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="258.5" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>27. Read what your agent remembers</title><circle cx="301.0" cy="334" r="9" fill="#b4532a"/><circle cx="301.0" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>28. Stop strangers writing in your calendar</title><circle cx="343.5" cy="334" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>29. Let your agent browse signed out</title><circle cx="386.0" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M386.0 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>30. See what runs while you sleep</title><circle cx="428.5" cy="334" r="9" fill="#b4532a"/><circle cx="428.5" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>22. See it before it goes out</title><circle cx="88.5" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M88.5 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>23. Try to trick your own agent</title><circle cx="131.0" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M131.0 325a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="131.0" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>24. Go through the skills you installed</title><circle cx="173.5" cy="334" r="9" fill="#b4532a"/><circle cx="173.5" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>25. Look before you install a skill</title><circle cx="216.0" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M216.0 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>26. Check the command behind each tool server</title><circle cx="258.5" cy="334" r="9" fill="#b4532a"/></g>
+<g><title>27. Update your agent</title><circle cx="301.0" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M301.0 325a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="301.0" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>28. Read what your agent remembers</title><circle cx="343.5" cy="334" r="9" fill="#b4532a"/><circle cx="343.5" cy="334" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>29. Stop strangers writing in your calendar</title><circle cx="386.0" cy="334" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>30. Let your agent browse signed out</title><circle cx="428.5" cy="334" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M428.5 325a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <path d="M32 358H448" stroke="#e2dbcd"/>
 <text x="32" y="395" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">31–40</text>
 <text x="90" y="396" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">Accounts and sign-in</text>
 <g><title>31. Sign out devices you don&#x27;t know</title><circle cx="46.0" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="46.0" cy="424" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>32. Look for mail rules you didn&#x27;t make</title><circle cx="88.5" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="88.5" cy="424" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>33. Check who can recover your account</title><circle cx="131.0" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="131.0" cy="424" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>33. Test your recovery phone and email</title><circle cx="131.0" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="131.0" cy="424" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>34. Print your backup codes</title><circle cx="173.5" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>35. Choose someone who can help you back in</title><circle cx="216.0" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>36. Put your passwords in a manager</title><circle cx="258.5" cy="424" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
@@ -70,8 +70,8 @@
 <path d="M32 538H448" stroke="#e2dbcd"/>
 <text x="32" y="575" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">51–60</text>
 <text x="90" y="576" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">Fake voices, faces and messages</text>
-<g><title>51. Filter texts from strangers</title><circle cx="46.0" cy="604" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>52. Have one suspicious message checked</title><circle cx="88.5" cy="604" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M88.5 595a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>51. Have one suspicious message checked</title><circle cx="46.0" cy="604" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M46.0 595a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>52. Filter texts from strangers</title><circle cx="88.5" cy="604" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>53. Treat a QR code like a link</title><circle cx="131.0" cy="604" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>54. Never paste a command to prove you&#x27;re human</title><circle cx="173.5" cy="604" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M173.5 595a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <g><title>55. Remove remote control apps you don&#x27;t use</title><circle cx="216.0" cy="604" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
@@ -110,21 +110,21 @@
 <text x="32" y="845" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">81–90</text>
 <text x="90" y="846" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">Trusting what AI says and does</text>
 <g><title>81. Check one thing AI told you</title><circle cx="46.0" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M46.0 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>82. Save who you&#x27;d ask about serious things</title><circle cx="88.5" cy="874" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>83. Get support numbers from the company itself</title><circle cx="131.0" cy="874" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>82. Get support numbers from the company itself</title><circle cx="88.5" cy="874" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>83. Save who you&#x27;d ask about serious things</title><circle cx="131.0" cy="874" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>84. Look up where a picture came from</title><circle cx="173.5" cy="874" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>85. Check a package before it is installed</title><circle cx="216.0" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M216.0 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>86. Ask what a command does before you approve it</title><circle cx="258.5" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M258.5 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>87. Clear out your &quot;always allow&quot; list</title><circle cx="301.0" cy="874" r="9" fill="#b4532a"/><circle cx="301.0" cy="874" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>88. See it before it goes out</title><circle cx="343.5" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M343.5 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>89. Read one day of your agent&#x27;s activity</title><circle cx="386.0" cy="874" r="9" fill="#b4532a"/><circle cx="386.0" cy="874" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>90. Make sure you can undo its edits</title><circle cx="428.5" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M428.5 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>86. Make sure you can undo its edits</title><circle cx="258.5" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M258.5 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>87. Ask what a command does before you approve it</title><circle cx="301.0" cy="874" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M301.0 865a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>88. Clear out your &quot;always allow&quot; list</title><circle cx="343.5" cy="874" r="9" fill="#b4532a"/><circle cx="343.5" cy="874" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>89. See what runs while you sleep</title><circle cx="386.0" cy="874" r="9" fill="#b4532a"/><circle cx="386.0" cy="874" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>90. Read one day of your agent&#x27;s activity</title><circle cx="428.5" cy="874" r="9" fill="#b4532a"/><circle cx="428.5" cy="874" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <path d="M32 898H448" stroke="#e2dbcd"/>
 <text x="32" y="935" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">91–100</text>
 <text x="90" y="936" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">When something goes wrong</text>
-<g><title>91. Write your one-page emergency card</title><circle cx="46.0" cy="964" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M46.0 955a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="46.0" cy="964" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>92. Find where your country takes fraud reports</title><circle cx="88.5" cy="964" r="9" fill="#b4532a"/><circle cx="88.5" cy="964" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>93. Check how you&#x27;d get back into your email</title><circle cx="131.0" cy="964" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>91. Check how you&#x27;d get back into your email</title><circle cx="46.0" cy="964" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>92. Write your one-page emergency card</title><circle cx="88.5" cy="964" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M88.5 955a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="88.5" cy="964" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>93. Find where your country takes fraud reports</title><circle cx="131.0" cy="964" r="9" fill="#b4532a"/><circle cx="131.0" cy="964" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>94. Lock your phone from somewhere else</title><circle cx="173.5" cy="964" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>95. Choose a clean second device</title><circle cx="216.0" cy="964" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>96. List who to warn</title><circle cx="258.5" cy="964" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>

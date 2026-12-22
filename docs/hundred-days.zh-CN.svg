@@ -18,35 +18,35 @@
 <path d="M48 153.5H912" stroke="#e2dbcd"/>
 <text x="48" y="180" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">11–20</text>
 <text x="106" y="181" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">Agent 能碰到什么</text>
-<g><title>11. 备份 Agent 的配置</title><circle cx="476" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 166a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="476" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>12. 要一份 Agent 的完整工具清单</title><circle cx="522" cy="175" r="9" fill="#b4532a"/><circle cx="522" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>13. 断开已经不用的工具</title><circle cx="568" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M568 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>14. 从账户那边查你给过的权限</title><circle cx="614" cy="175" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="614" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>15. 看看谁能给 Agent 发消息</title><circle cx="660" cy="175" r="9" fill="#b4532a"/><circle cx="660" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>16. 确认 Agent 没有暴露在公网上</title><circle cx="706" cy="175" r="9" fill="#b4532a"/><circle cx="706" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>17. 只给 Agent 一个文件夹</title><circle cx="752" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>18. 让命令在沙箱里跑</title><circle cx="798" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M798 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>19. 给 Agent 单独的账户</title><circle cx="844" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>20. 找出散落在文件里的密钥</title><circle cx="890" cy="175" r="9" fill="#b4532a"/><circle cx="890" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>11. 找出散落在文件里的密钥</title><circle cx="476" cy="175" r="9" fill="#b4532a"/><circle cx="476" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>12. 备份 Agent 的配置</title><circle cx="522" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M522 166a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="522" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>13. 要一份 Agent 的完整工具清单</title><circle cx="568" cy="175" r="9" fill="#b4532a"/><circle cx="568" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>14. 断开已经不用的工具</title><circle cx="614" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M614 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>15. 给 Agent 单独的账户</title><circle cx="660" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M660 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>16. 从账户那边查你给过的权限</title><circle cx="706" cy="175" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="706" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>17. 看看谁能给 Agent 发消息</title><circle cx="752" cy="175" r="9" fill="#b4532a"/><circle cx="752" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>18. 确认 Agent 没有暴露在公网上</title><circle cx="798" cy="175" r="9" fill="#b4532a"/><circle cx="798" cy="175" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>19. 只给 Agent 一个文件夹</title><circle cx="844" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>20. 让命令在沙箱里跑</title><circle cx="890" cy="175" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M890 166a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <path d="M48 196.5H912" stroke="#e2dbcd"/>
 <text x="48" y="223" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">21–30</text>
 <text x="106" y="224" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">Agent 读什么、装什么</text>
 <g><title>21. 让 Agent 分清谁在下命令</title><circle cx="476" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>22. 试着骗一下自己的 Agent</title><circle cx="522" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M522 209a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="522" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>23. 清点装过的技能</title><circle cx="568" cy="218" r="9" fill="#b4532a"/><circle cx="568" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>24. 装技能之前先看一眼</title><circle cx="614" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M614 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>25. 看清每个工具服务器背后的命令</title><circle cx="660" cy="218" r="9" fill="#b4532a"/></g>
-<g><title>26. 更新你的 Agent</title><circle cx="706" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 209a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="706" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>27. 读一遍 Agent 记住了什么</title><circle cx="752" cy="218" r="9" fill="#b4532a"/><circle cx="752" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>28. 别让陌生人往你的日历里写东西</title><circle cx="798" cy="218" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>29. 让 Agent 不登录就上网</title><circle cx="844" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M844 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>30. 看看你睡觉时有什么在跑</title><circle cx="890" cy="218" r="9" fill="#b4532a"/><circle cx="890" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>22. 发出去之前先给你看</title><circle cx="522" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M522 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>23. 试着骗一下自己的 Agent</title><circle cx="568" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M568 209a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="568" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>24. 清点装过的技能</title><circle cx="614" cy="218" r="9" fill="#b4532a"/><circle cx="614" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>25. 装技能之前先看一眼</title><circle cx="660" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M660 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>26. 看清每个工具服务器背后的命令</title><circle cx="706" cy="218" r="9" fill="#b4532a"/></g>
+<g><title>27. 更新你的 Agent</title><circle cx="752" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 209a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="752" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>28. 读一遍 Agent 记住了什么</title><circle cx="798" cy="218" r="9" fill="#b4532a"/><circle cx="798" cy="218" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>29. 别让陌生人往你的日历里写东西</title><circle cx="844" cy="218" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>30. 让 Agent 不登录就上网</title><circle cx="890" cy="218" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M890 209a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <path d="M48 239.5H912" stroke="#e2dbcd"/>
 <text x="48" y="266" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">31–40</text>
 <text x="106" y="267" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">账户与登录</text>
 <g><title>31. 退出你不认识的设备</title><circle cx="476" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="476" cy="261" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>32. 查有没有你没设过的邮件规则</title><circle cx="522" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="522" cy="261" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>33. 看看谁能找回你的账户</title><circle cx="568" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="568" cy="261" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>33. 试一次找回用的手机号和邮箱</title><circle cx="568" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/><circle cx="568" cy="261" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>34. 把备用验证码打印出来</title><circle cx="614" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>35. 选一个能帮你找回账户的人</title><circle cx="660" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>36. 用密码管理器保管密码</title><circle cx="706" cy="261" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
@@ -70,8 +70,8 @@
 <path d="M48 325.5H912" stroke="#e2dbcd"/>
 <text x="48" y="352" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">51–60</text>
 <text x="106" y="353" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">假的声音、面孔和消息</text>
-<g><title>51. 把陌生短信拦在一边</title><circle cx="476" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>52. 拿一条可疑消息来查一查</title><circle cx="522" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M522 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>51. 拿一条可疑消息来查一查</title><circle cx="476" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>52. 把陌生短信拦在一边</title><circle cx="522" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>53. 把二维码当成链接来看</title><circle cx="568" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>54. 网页让你粘贴命令来「证明是真人」，别照做</title><circle cx="614" cy="347" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M614 338a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
 <g><title>55. 删掉用不到的远程控制软件</title><circle cx="660" cy="347" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
@@ -110,21 +110,21 @@
 <text x="48" y="481" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">81–90</text>
 <text x="106" y="482" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">AI 说的和做的能信多少</text>
 <g><title>81. 核实 AI 告诉你的一件事</title><circle cx="476" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>82. 存好大事该问谁</title><circle cx="522" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
-<g><title>83. 客服电话要从公司自己那里拿</title><circle cx="568" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>82. 客服电话要从公司自己那里拿</title><circle cx="522" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>83. 存好大事该问谁</title><circle cx="568" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>84. 查一张图片的来历</title><circle cx="614" cy="476" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>85. 安装软件包之前先核对</title><circle cx="660" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M660 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>86. 批准命令前先问它做什么</title><circle cx="706" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>87. 清理「始终允许」名单</title><circle cx="752" cy="476" r="9" fill="#b4532a"/><circle cx="752" cy="476" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>88. 发出去之前先给你看</title><circle cx="798" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M798 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
-<g><title>89. 看一天 Agent 的活动记录</title><circle cx="844" cy="476" r="9" fill="#b4532a"/><circle cx="844" cy="476" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>90. 确认能撤销 Agent 的修改</title><circle cx="890" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M890 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>86. 确认能撤销 Agent 的修改</title><circle cx="706" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M706 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>87. 批准命令前先问它做什么</title><circle cx="752" cy="476" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M752 467a9 9 0 0 0 0 18z" fill="#b4532a"/></g>
+<g><title>88. 清理「始终允许」名单</title><circle cx="798" cy="476" r="9" fill="#b4532a"/><circle cx="798" cy="476" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>89. 看看你睡觉时有什么在跑</title><circle cx="844" cy="476" r="9" fill="#b4532a"/><circle cx="844" cy="476" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>90. 看一天 Agent 的活动记录</title><circle cx="890" cy="476" r="9" fill="#b4532a"/><circle cx="890" cy="476" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <path d="M48 497.5H912" stroke="#e2dbcd"/>
 <text x="48" y="524" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" fill="#6f6a62">91–100</text>
 <text x="106" y="525" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" fill="#1f1d1a">出事的时候</text>
-<g><title>91. 写一张应急卡</title><circle cx="476" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M476 510a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="476" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>92. 查清你所在国家去哪里报诈骗</title><circle cx="522" cy="519" r="9" fill="#b4532a"/><circle cx="522" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
-<g><title>93. 看看进不去邮箱时怎么找回来</title><circle cx="568" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>91. 看看进不去邮箱时怎么找回来</title><circle cx="476" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
+<g><title>92. 写一张应急卡</title><circle cx="522" cy="519" r="8.25" fill="none" stroke="#b4532a" stroke-width="1.5"/><path d="M522 510a9 9 0 0 0 0 18z" fill="#b4532a"/><circle cx="522" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
+<g><title>93. 查清你所在国家去哪里报诈骗</title><circle cx="568" cy="519" r="9" fill="#b4532a"/><circle cx="568" cy="519" r="13.5" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="2 3"/></g>
 <g><title>94. 手机丢了，从另一台设备锁住它</title><circle cx="614" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>95. 选好一台干净的备用设备</title><circle cx="660" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>
 <g><title>96. 列出要提醒的人</title><circle cx="706" cy="519" r="8.25" fill="none" stroke="#1f1d1a" stroke-width="1.5"/></g>

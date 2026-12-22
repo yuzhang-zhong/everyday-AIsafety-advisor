@@ -34,6 +34,7 @@ WEEK = timedelta(days=7)
 REPEATS = 2    # an action sent this often without an answer rests for a week
 SLOW_DOWN = 3  # unanswered messages in a row before the reminder goes weekly
 GIVE_UP = 6    # ... and before it stops until the person is back
+CHECK_UP_GAP = 3  # answers between two check-ups while new actions remain
 
 
 class CoachError(Exception):
@@ -235,12 +236,12 @@ class Progress:
         return kind == "sent" or offer is None or (offer["event"], offer["actions"], offer["day"]) != (kind, [action["key"]], day)
 
     def handled(self, day):
-        """Whether this day's action is dealt with. Things already in place don't count."""
-        return any(e["day"] == day and not e.get("already") for e in self.outcomes)
+        """Whether this day's action is dealt with. What was already in place or doesn't apply leaves the day open."""
+        return any(e["day"] == day and e["event"] != "skip" and not e.get("already") for e in self.outcomes)
 
     def next_action(self, day, area=None, another=False):
         """Postponed actions that are back, then new ones in catalog order, with
-        check-ups in between: never two in a row while new actions remain.
+        check-ups in between: at most one in every four answers while new actions remain.
 
         "Another" is never the one they just got. It is one they haven't been
         offered yet or, when there is none left, the one offered longest ago."""
@@ -258,8 +259,8 @@ class Progress:
         postponed, reviews, new = (
             sorted((item for item in ready if self.outcome(item[2]) == kind), key=lambda item: item[:2])
             for kind in ("later", "done", None))
-        review_was_last = bool(self.outcomes) and self.outcomes[-1].get("review", False)
-        for queue in (postponed, [] if new and review_was_last else reviews, new):
+        checked_lately = any(event.get("review") for event in self.outcomes[-CHECK_UP_GAP:])
+        for queue in (postponed, [] if new and checked_lately else reviews, new):
             if queue:
                 return queue[0][2]
         return None
@@ -312,7 +313,8 @@ def describe(action, catalog, progress):
     }
     if "skip_if" in action:
         text["skip_if"] = action["skip_if"][lang]
-    missing = [a for a in progress.actions if a["key"] in action.get("after", ()) and not progress.is_done(a)]
+    missing = [a for a in progress.actions if a["key"] in action.get("after", ())
+               and not progress.is_done(a) and progress.outcome(a) != "skip"]
     if missing:
         text["builds_on"] = [named(a, lang) for a in missing]
     if progress.is_done(action):
