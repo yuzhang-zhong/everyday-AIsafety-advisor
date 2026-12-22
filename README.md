@@ -1,23 +1,24 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/hero.phone.svg">
-  <img src="docs/hero.svg" width="100%" alt="A magpie with your key in its beak stands on three cards: run commands, send messages, buy things. Two of them say “Doesn't ask” until you answer “Ask me first.”">
-</picture>
+<div align="center" markdown="1">
 
 # Everyday AI Safety Advisor
 
-An open-source skill that turns the personal agent you already use into a daily AI safety coach. Each day it brings you one small action out of 100. With your yes, it looks at its own permissions, tools and memory and shows you what it found. The rest is about you: accounts, money, scams that use cloned voices, and backups.
+**Your personal agent becomes your daily AI safety coach.**<br>
+One small action a day, 100 in total. It checks its own permissions, tools and memory when you say yes, helps you with accounts, scams and backups, and remembers where you left off.
 
-Works with OpenClaw, Hermes Agent, Claude Code and any agent that reads `SKILL.md`.
-
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-1f1d1a?style=flat-square)](skills/everyday-aisafety-advisor/SKILL.md)
 [![Tests](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B,_no_packages-17162b)](#what-does-it-need-and-what-does-it-store)
-[![MIT license](https://img.shields.io/badge/License-MIT-17162b)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B,_no_packages-b4532a?style=flat-square)](#what-does-it-need-and-what-does-it-store)
+[![MIT license](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
 
-[Install](#install) · [All 100 actions](skills/everyday-aisafety-advisor/references/actions.en.md) · [Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md) · [Questions](#questions) · [简体中文](README.zh-CN.md)
+[Install](#install) · [All 100 actions](skills/everyday-aisafety-advisor/references/actions.en.md) · [If something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md) · [Questions](#questions)
+
+**English** · [简体中文](README.zh-CN.md)
+
+</div>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/hundred-days.phone.svg"><img src="docs/hundred-days.svg" width="100%" alt="The 100 actions as ten rows of ten marks, one row per area. Filled marks are actions the agent can look into itself, half-filled marks are done together, open marks are for the person alone, and a dotted ring means the action comes back for a check-up."></picture></p>
 
 ## What a day looks like
-
-This is day 2.
 
 > **Agent:** Five minutes today, and this one is about me. I can look at my own settings and list everything I may do without asking you, like sending messages or deleting files. If I misread something, having to ask first keeps the mistake small. Want me to check?
 >
@@ -26,7 +27,7 @@ This is day 2.
 > **Agent:** Here's what I found. I haven't changed anything.
 > - Running commands: I ask first
 > - Sending messages as you: **I don't ask**
-> - Buying things: **I don't ask**
+> - Telegram: **anyone can write to me**
 >
 > I'd change the last two. Should I?
 
@@ -58,12 +59,7 @@ Many people stop early, so the biggest gains come first.
 9. Protect your phone against a thief who knows the passcode
 10. Learn how to stop your agent
 
-After that come nine areas with ten actions each. [Read all 100](skills/everyday-aisafety-advisor/references/actions.en.md): what to do, when it counts as done, why it matters and where the advice comes from.
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/hundred-days.phone.svg">
-  <img src="docs/hundred-days.svg" width="100%" alt="The 100 actions as ten rows of ten numbered tiles, one row for each area. Color shows whether your agent can check it, you do it together or only you can do it. A dot marks the ones that come back for a check-up.">
-</picture>
+After that come nine areas with ten actions each: what your agent can reach, what it reads and installs, accounts, money, fake voices and messages, devices and backups, what you share with AI, trusting AI answers, and what to do when something goes wrong. [Read all 100](skills/everyday-aisafety-advisor/references/actions.en.md), each with what to do, when it counts as done, why it matters and where the advice comes from.
 
 ## How it works
 
@@ -121,6 +117,4 @@ Please keep your own progress and any private detail out of issues. For a securi
 
 ## License
 
-[MIT](LICENSE). The letter shapes in the pictures come from two fonts under the [SIL Open Font License](tools/lettering-license.txt).
-
-[Changelog](docs/CHANGELOG.md) · [Summary for language models](llms.txt)
+[MIT](LICENSE). Machine-readable summary: [llms.txt](llms.txt). [Changelog](docs/CHANGELOG.md).

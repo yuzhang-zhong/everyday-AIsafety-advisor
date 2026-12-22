@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- New pictures: a front page that shows what the skill is for, and a map of all 100 days with their numbers. Both have a version for phones, and `tools/pictures.py` draws them.
+- The picture of the 100 days has a second version for narrow screens.
 - Two new answers in the README: how to see what your agent can do without asking, on each host, and what to do first during a scam.
 - The skill itself is unchanged.
 

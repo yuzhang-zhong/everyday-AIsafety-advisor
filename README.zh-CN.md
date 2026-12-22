@@ -1,23 +1,24 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/hero.zh-CN.phone.svg">
-  <img src="docs/hero.zh-CN.svg" width="100%" alt="一只喜鹊叼着你的钥匙，站在三张卡片上：运行命令、发消息、买东西。其中两张写着「不会问」，等你说「先问我」才改过来。">
-</picture>
+<div align="center" markdown="1">
 
 # 每日 AI 安全教练
 
-一个开源 Skill，让你正在用的个人 Agent 每天陪你做一件安全小事，一共 100 件。你点头后，它会查看自己的权限、工具和记忆，把结果给你看。其余的和你有关：账户、钱、用假声音行骗的电话，还有备份。
+**让你的个人 Agent 每天陪你做一件安全小事。**<br>
+一共 100 条，一天一条。你同意后，它会检查自己的权限、工具和记忆，也会帮你打理账户、防骗和备份，并记得上次做到哪里。
 
-支持 OpenClaw、Hermes Agent、Claude Code，以及其他能读 `SKILL.md` 的 Agent。
-
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-1f1d1a?style=flat-square)](skills/everyday-aisafety-advisor/SKILL.md)
 [![测试](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-17162b)](#它需要什么会存什么)
-[![MIT 许可](https://img.shields.io/badge/License-MIT-17162b)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-b4532a?style=flat-square)](#它需要什么会存什么)
+[![MIT 许可](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
 
-[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题) · [English](README.md)
+[安装](#安装) · [全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [常见问题](#常见问题)
+
+[English](README.md) · **简体中文**
+
+</div>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/hundred-days.zh-CN.phone.svg"><img src="docs/hundred-days.zh-CN.svg" width="100%" alt="100 条行动排成十行十列，每行一个主题。实心是 Agent 可以替你查的，半实心是一起做的，空心是只有你能做的，虚线圈表示过一阵会回来复查。"></picture></p>
 
 ## 一天是什么样的
-
-这是第 2 天。
 
 > **Agent：** 今天五分钟，这条是关于我的。我可以看一遍自己的设置，列出我不用问你就能做的事，比如发消息、删文件。万一我理解错了，要先问你的事就闯不了大祸。要我查一下吗？
 >
@@ -26,7 +27,7 @@
 > **Agent：** 查完了，什么都没改：
 > - 运行命令：会先问你
 > - 用你的名义发消息：**不会问**
-> - 买东西：**不会问**
+> - Telegram：**谁都能给我发消息**
 >
 > 我建议改掉后两项，要改吗？
 
@@ -58,12 +59,7 @@
 9. 防住看到你锁屏密码的小偷
 10. 学会让 Agent 停下来
 
-之后是九个主题，每个十条。[看全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md)，每条都写了怎么做、怎样算完成、为什么，以及依据来自哪里。
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/hundred-days.zh-CN.phone.svg">
-  <img src="docs/hundred-days.zh-CN.svg" width="100%" alt="100 条行动排成十行，每行一个主题、十个带数字的方块。颜色表示 Agent 可以替你查、一起做，还是只有你能做；带圆点的过一阵会回来复查。">
-</picture>
+之后是九个主题，每个十条：Agent 能碰到什么、Agent 读什么和装什么、账户、钱、假的声音和消息、设备与备份、分享给 AI 的东西、AI 的话能信多少、出事的时候。[看全部 100 条](skills/everyday-aisafety-advisor/references/actions.zh-CN.md)，每条都写了怎么做、怎样算完成、为什么，以及依据来自哪里。
 
 ## 它是怎么工作的
 
@@ -113,7 +109,7 @@
 发现菜单位置变了、链接失效，或者有更好的来源？欢迎提 issue 或 pull request。行动内容在 [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json)，改完后运行：
 
 ```bash
-python tools/build.py                        # 生成两份清单和所有图
+python tools/build.py                        # 生成两份清单和图
 python -m unittest discover -s tests
 ```
 
@@ -121,6 +117,4 @@ python -m unittest discover -s tests
 
 ## 许可
 
-[MIT](LICENSE)。图里的字形取自两款 [SIL 开放字体许可](tools/lettering-license.txt)的字体。
-
-[更新记录](docs/CHANGELOG.md)（英文） · [给语言模型看的摘要](llms.txt)（英文）
+[MIT](LICENSE)。给机器读的摘要：[llms.txt](llms.txt)。[更新记录](docs/CHANGELOG.md)（英文）。
