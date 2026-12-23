@@ -1,6 +1,6 @@
 {
- "version": "1.2.0",
- "checked": "2026-12-22",
+ "version": "1.2.1",
+ "checked": "2026-12-23",
  "areas": [
   {
    "key": "first-ten",
@@ -715,12 +715,13 @@
       "zh-CN": "规矩已保存，你也看过一个已装技能的这三项答案，拿每天提醒你的这个技能来试也行。"
      },
      "why": {
-      "en": "A popular name proves little. What the files do is there to read.",
-      "zh-CN": "名气大说明不了什么，文件里做了什么却是可以读到的。"
+      "en": "A popular name proves little. In December 2026 thousands of fake skills used names like those of popular ones, and were built to steal passwords and crypto wallets.",
+      "zh-CN": "名气大说明不了什么。2026 年 12 月就冒出几千个假技能，用的是和热门技能差不多的名字，专门偷密码和加密钱包。"
      },
      "who": "together",
      "minutes": 10,
      "sources": [
+      "jfrog-fake-skills",
       "openclaw-skills",
       "owasp-asi"
      ],
@@ -2901,6 +2902,11 @@
    "publisher": "OpenClaw",
    "title": "Exec approvals",
    "url": "https://docs.openclaw.ai/tools/exec-approvals"
+  },
+  "jfrog-fake-skills": {
+   "publisher": "JFrog",
+   "title": "LeaderboardCoup: fake skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
   },
   "openclaw-skills": {
    "publisher": "OpenClaw",

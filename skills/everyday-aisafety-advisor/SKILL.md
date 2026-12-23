@@ -2,7 +2,7 @@
 name: everyday-aisafety-advisor
 description: "Daily AI safety coach for a personal agent. Gives the person one small action a day out of 100, covering what their agent may do, prompt injection, passkeys, voice-clone and payment scams, backups and privacy, then remembers what is done and when to check again. Use when the person asks for a daily safety tip or reminder, asks how safe their agent or accounts are, says 'start my daily AI safety', 'what's today's safety action', 'done', 'later' or 'skip' about one, or thinks they are being scammed or their agent was hijacked. Also in Chinese: '每天一条 AI 安全建议', '帮我检查 Agent 的权限', '我是不是被骗了'."
 license: MIT
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Everyday AI Safety Advisor

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-23)
+
+- "Look before you install a skill" now says why with a real case: the fake skills that JFrog found on skills.sh in December 2026. The action itself, its place in the order and your progress stay the same.
+
 ## 1.2.0 (2026-12-22)
 
 The 100 actions now come in the order in which they depend on each other. Your progress stays valid, because it is kept by name and not by number.

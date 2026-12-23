@@ -17,7 +17,7 @@ WORDS = {
     "en": {
         "title": "100 everyday AI safety actions",
         "switch": "[简体中文](actions.zh-CN.md)",
-        "intro": "One a day, in this order. Sources were opened and checked on {checked}. Where none is listed, the action is ordinary good practice.",
+        "intro": "One a day, in this order. Every source was opened and checked, the latest on {checked}. Where none is listed, the action is ordinary good practice.",
         "columns": ("#", "Action", "What to do", "Done when", "Why", "Who", "Again", "Sources"),
         "who": {"agent": "Agent looks", "together": "Together", "you": "You"},
         "days": "{} days", "skip": "Skip if: ", "after": "Builds on {}.", "and": " and ",
@@ -28,7 +28,7 @@ WORDS = {
     "zh-CN": {
         "title": "100 条日常 AI 安全行动",
         "switch": "[English](actions.en.md)",
-        "intro": "按这个顺序，每天一条。每个来源都在 {checked} 打开核对过。没有列出来源的，是通用的良好习惯。",
+        "intro": "按这个顺序，每天一条。每个来源都打开核对过，最近一次在 {checked}。没有列出来源的，是通用的良好习惯。",
         "columns": ("#", "行动", "怎么做", "怎样算完成", "为什么", "谁来做", "复查", "来源"),
         "who": {"agent": "Agent 来查", "together": "一起做", "you": "你来做"},
         "days": "{} 天", "skip": "可跳过：", "after": "先做过第 {} 条更顺。", "and": "、",
