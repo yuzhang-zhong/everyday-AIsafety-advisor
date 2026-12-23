@@ -67,7 +67,7 @@ Everyday AI Safety Advisor is an open-source agent skill: instructions, 100 acti
 
 - **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 28 together with you. Every change needs its own yes. It never signs in or moves money for you.
 - **One a day, and nothing blocks the way.** Each action comes after the ones it builds on. "Not now" brings an action back after 3, then 7, then 30 days, and the rest carries on. 40 actions return for a check-up, because settings change and tools pile up.
-- **Advice you can check.** 91 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 December 2026. The other nine are ordinary good practice and say so.
+- **Advice you can check.** 91 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 or 23 December 2026. The other nine are ordinary good practice and say so.
 - **A plan for bad days.** Money sent, account stolen, agent acting on its own: the [incident guide](skills/everyday-aisafety-advisor/references/incident.md) gives the steps in order, and where to report in 14 places.
 
 ## Questions
