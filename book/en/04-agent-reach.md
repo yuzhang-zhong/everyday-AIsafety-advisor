@@ -1,6 +1,6 @@
 # 4. Limit what your agent can touch
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/04-agent-reach.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/04-agent-reach.md)
 
 Which tools, files and money it gets, and who may talk to it. If you don't use an agent, skip chapters 4 and 5.
 
@@ -8,7 +8,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 1. See who can message your agent
 
-**Exceptional** · Large benefit · Control of your agent · Your agent can look
+Exceptional value, large benefit, your agent can look for you.
 
 - **What to do**: Have your agent show who is allowed to write to it in each messaging app. Keep it to people you name, and don't leave it open to everyone.
 - **Done when**: The list holds only you and people you chose. Strangers get a pairing step or no reply.
@@ -24,7 +24,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 2. Make sure your agent isn't open to the internet
 
-**Exceptional** · Large benefit · Control of your agent · Your agent can look
+Exceptional value, large benefit, your agent can look for you.
 
 - **What to do**: Have your agent check whether its web page or gateway answers only on this machine and whether it needs a sign-in. If others can reach it, close it off or require a sign-in. On OpenClaw, `openclaw security audit` reports this.
 - **Done when**: It answers only on your own machine or private network, or it requires a sign-in.
@@ -40,7 +40,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 3. See what your agent can do without asking
 
-**High** · Large benefit · Control of your agent · Your agent can look
+High value, large benefit, your agent can look for you.
 
 - **What to do**: Let your agent read its own settings and list every kind of action it can take without your yes: running commands, changing or deleting files, sending messages, buying things. Pick the ones that must ask first, and have it change those.
 - **Done when**: Everything you picked now asks first in the settings. Where there is no such setting, it is in the agent's standing instructions.
@@ -55,7 +55,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 4. Give your agent one folder
 
-**High** · Large benefit · Privacy · With your agent
+High value, large benefit, done with your agent.
 
 - **What to do**: Set a working folder for your agent and take away access to the rest of your home folder, above all ID scans, contracts and tax papers. Leave it the folders this reminder needs. Then ask it to open a harmless file outside.
 - **Done when**: The settings name the folder, and the file outside it made the agent ask or fail.
@@ -72,7 +72,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 5. Find keys lying in plain files
 
-**High** · Large benefit · Accounts · Your agent can look
+High value, large benefit, your agent can look for you.
 
 - **What to do**: Have your agent search its config, notes and workspace for API keys and tokens, reporting only file, kind and folders it couldn't search. For each, create a new key at the service, store it in the secret store yourself, test it, cancel the old one and delete it there.
 - **Done when**: No key is left in the files it searched, apart from the one where your agent is meant to keep its keys.
@@ -88,7 +88,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 6. Set a spending limit on your AI account
 
-**High** · Medium benefit · Money
+High value, medium benefit.
 
 - **What to do**: On your AI provider's billing page, set a monthly limit and a usage alert. Check whether the limit stops use or only warns you. If you buy credit in advance, turn off automatic top-up or cap it. A real limit stops your agent, so leave room for a normal month.
 - **Done when**: The page shows a limit that stops use, or automatic top-up is off or capped. If your provider only offers warnings, one is on.
@@ -104,7 +104,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 7. Get the full list of your agent's tools
 
-**High** · Medium benefit · Control of your agent · Your agent can look
+High value, medium benefit, your agent can look for you.
 
 - **What to do**: Ask your agent for every tool, connector and account it can use, sorted into four groups: read, change, send, spend. Mark each one "keep" or "remove", and have it save the marked list.
 - **Done when**: Every line on the saved list has your "keep" or "remove" next to it.
@@ -119,7 +119,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 8. Disconnect what it no longer uses
 
-**High** · Medium benefit · Control of your agent · With your agent
+High value, medium benefit, done with your agent.
 
 - **What to do**: Open the list you marked, or ask your agent for a new one. In its settings, disconnect what you want gone and anything it hasn't needed in the last month. Keep what this reminder needs.
 - **Done when**: Your agent lists its tools again, and only what you want to keep is there.
@@ -135,7 +135,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 9. Run its commands in a sandbox
 
-**Moderate** · Large benefit · Files · With your agent
+Moderate value, large benefit, done with your agent.
 
 - **What to do**: Turn on your agent's sandbox or container setting, so its commands can't touch the rest of your computer. Have it run one harmless command there, then check that this reminder still works.
 - **Done when**: The setting is on, and your agent showed that the test command ran inside it.
@@ -152,7 +152,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 10. Give your agent its own account
 
-**Moderate** · Medium benefit · Privacy · With your agent
+Moderate value, medium benefit, done with your agent.
 
 - **What to do**: Pick one job your agent does in your own account, such as your calendar or one kind of mail. Set up a separate account for it, and share or forward only what that job needs, never sign-in or bank mail. Connect it, have the job done once, then disconnect yours.
 - **Done when**: Your agent has done that job once from the new account, and yours is disconnected.
@@ -168,7 +168,7 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 
 ### 11. Check what you granted from the account's side
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: Open the connected apps page of your email or cloud account (Google: myaccount.google.com/linkedapps). Remove access your agent doesn't need, or reconnect it read-only where offered. Mail with authorization codes: delete only codes you're sure nothing uses. The mail apps on your phone and computer may each need one.
 - **Done when**: Only apps you use are left there, and nothing lets your agent do more than its job.
@@ -180,4 +180,4 @@ Which tools, files and money it gets, and who may talk to it. If you don't use a
 - **Sources**: [Google: Manage links between your Google Account and other apps](https://support.google.com/accounts/answer/13533235); [Model Context Protocol: Security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - **Notes**: Removing one you still use stops that feature. Connect it again and it works.
 
-Previous: [Don't fall for fake voices and messages](03-fakes.md) · Next: [Keep your agent from being led astray](05-agent-input.md)
+Previous: [Don't fall for fake voices and messages](03-fakes.md)&emsp;Next: [Keep your agent from being led astray](05-agent-input.md)

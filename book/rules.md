@@ -1,6 +1,6 @@
 # How entries are rated
 
-[All chapters](../README.md) · [简体中文](rules.zh-CN.md)
+[All chapters](../README.md)&emsp;[简体中文](rules.zh-CN.md)
 
 Each entry says what it costs, what it brings and how solid the evidence is. The sums are done in [`tools/guide.py`](../tools/guide.py); this page describes the same rules.
 

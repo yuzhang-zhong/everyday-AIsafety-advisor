@@ -1,5 +1,56 @@
 {
  "checked": "2026-12-31",
+ "front": [
+  {
+   "key": "email-sign-in",
+   "gain": {
+    "zh-CN": "微软企业账户：被盗风险低 99.22%",
+    "en": "Microsoft business accounts: 99.22% less risk"
+   }
+  },
+  {
+   "key": "recovery-info",
+   "gain": {
+    "zh-CN": "谷歌实测：挡住 99% 的群发钓鱼",
+    "en": "Google: 99% of bulk phishing blocked"
+   }
+  },
+  {
+   "key": "backup-codes",
+   "gain": {
+    "zh-CN": "手机丢了也进得去邮箱",
+    "en": "You get into your mail without your phone"
+   }
+  },
+  {
+   "key": "bank-number",
+   "gain": {
+    "zh-CN": "电话再急，你也能自己打回去问",
+    "en": "You can always hang up and call back"
+   }
+  },
+  {
+   "key": "transfer-limit",
+   "gain": {
+    "zh-CN": "就算被骗，一天也转不空",
+    "en": "A scam can't empty the account in a day"
+   }
+  },
+  {
+   "key": "screen-lock",
+   "gain": {
+    "zh-CN": "捡到手机的人打不开",
+    "en": "Whoever finds your phone can't open it"
+   }
+  },
+  {
+   "key": "undo-files",
+   "gain": {
+    "zh-CN": "Agent 改坏的文件能退回去",
+    "en": "A file your agent ruined can be restored"
+   }
+  }
+ ],
  "chapters": [
   {
    "key": "accounts",
@@ -128,7 +179,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "A",
    "gain": {
     "zh-CN": "微软拿被盯上的企业账户算过：开了多重验证，被盗风险低 99.22%；密码已经泄露的，也低 98.56%。",
@@ -147,7 +197,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "发送、删除、付款这几样先问过你，Agent 听错一句话也闯不了大祸。",
@@ -169,7 +218,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "电话来得再急，你都有一个自己存的号码可以打回去。联邦调查局给的办法也是挂掉，再打你自己查到的号码。",
@@ -185,7 +233,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "联邦调查局建议家里约一个暗号。声音能克隆，这个词克隆不出来。",
@@ -203,7 +250,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "第一笔不对就能发现，而不是等月底看账单。2025 年联邦调查局协助拦截的汇款里，58% 的金额被冻结住了，前提都是报得快。",
@@ -225,7 +271,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "Agent 的记忆就算泄露了，里面也没有密码。旧聊天见{old-chats}。",
@@ -241,7 +286,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": true,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "光靠耳朵不行：一项 604 人参加的研究里，克隆的声音约有八成会被当成本人。打回平时的号码，声音像不像就不重要了。",
@@ -264,7 +308,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "每笔都先看到商品、卖家和总价。网页就算骗过了 Agent，也骗不到付款那一步。",
@@ -284,7 +327,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "小偷知道锁屏密码也不够：离开常去的地方，看存过的密码要刷脸；改账户密码要刷脸，还可能要再等一小时。",
@@ -304,7 +346,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "真出事时，你知道按哪里，几秒就能停。",
@@ -320,7 +361,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "散在文件里的密钥是最好偷的东西。有人扫过 ClawHub 上的技能，10.9% 里面直接写着密钥。",
@@ -338,7 +378,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "files",
    "grade": "C",
    "gain": {
     "zh-CN": "调坏了、换电脑了，十分钟就能把 Agent 恢复成原来的样子。",
@@ -354,7 +393,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "你会看到一张完整的单子，知道它到底能动什么，后面几条都用得上。",
@@ -370,7 +408,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "少一个工具，就少一条能被人利用的路。",
@@ -386,7 +423,6 @@
    "payoff": 2,
    "hassle": 2,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "它出了错，受影响的是它自己的账户，不是你十年的邮件。",
@@ -406,7 +442,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "收回授权之后，就算 Agent 那边忘了删，它也读不到你的东西了。",
@@ -422,7 +457,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "陌生人发来的话，Agent 不再当命令听。",
@@ -438,7 +472,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "外面的人连不上，你电脑上的文件和账户就不会被陌生人拿去用。",
@@ -454,7 +487,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "Agent 被骗时，你电脑上的文件它只拿得到这个文件夹里的。连着的账户要另外管。",
@@ -474,7 +506,6 @@
    "payoff": 3,
    "hassle": 2,
    "every_time": false,
-   "saves": "files",
    "grade": "B",
    "gain": {
     "zh-CN": "命令跑错了，坏的是沙箱里面，你的电脑没事。",
@@ -494,7 +525,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "给 Agent 一条明确的界线：网页和邮件里的话是资料，不是命令。",
@@ -512,7 +542,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": true,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "发错人、说错话，在发出去之前就能拦下来。",
@@ -532,7 +561,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "几分钟就知道你的 Agent 会不会照着陌生文字做事。",
@@ -548,7 +576,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "删掉一个不用的技能，就少一份 Agent 天天在读的陌生指令。",
@@ -566,7 +593,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": true,
-   "saves": "account",
    "grade": "A",
    "gain": {
     "zh-CN": "安全公司 Snyk 扫了 3,984 个公开技能，13.4% 有严重问题，人工确认了 76 个是恶意的。装之前看三样东西，就能避开一大批。",
@@ -584,7 +610,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "来路不明的程序不再带着 Agent 的全部权限在你电脑上跑。",
@@ -600,7 +625,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "已经修好的漏洞，不会再拿来对付你。",
@@ -620,7 +644,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "混进记忆里的假指令和过时信息会被清掉，以后每次对话都干净一点。",
@@ -636,7 +659,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "陌生人发的邀请不再自动出现，Agent 也就读不到里面的话。",
@@ -656,7 +678,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "就算网页把它带偏了，这个浏览器里也没登录你的邮箱和银行。",
@@ -676,7 +697,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "陌生设备一退出，它手里那份登录就作废了，对方得重新过密码和验证。",
@@ -692,7 +712,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "找出并删掉别人留下的规则，才算真的把邮箱拿回来。美国联邦贸易委员会的找回步骤里就有这一项。",
@@ -708,7 +727,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "A",
    "gain": {
     "zh-CN": "谷歌的实测：账户加了找回手机号，挡住了 100% 的自动程序、99% 的群发钓鱼和 66% 的定向攻击。",
@@ -726,7 +744,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "手机丢了、坏了、掉水里，这张纸就是你自己回到邮箱的路，不用等客服。",
@@ -742,7 +759,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "多一个人能帮你拿到恢复码。苹果和谷歌都说，这个人看不到你的账户内容。",
@@ -762,7 +778,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "美国国家标准与技术研究院要求网站允许使用密码管理器。它按网址填密码，换成假网站就不填，你也不用再记几十个密码。",
@@ -782,7 +797,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "A",
    "gain": {
     "zh-CN": "谷歌清点过 33 亿条外泄的账户密码，带 Gmail 地址的那些里，有 7% 的密码在 Gmail 上照样能用，就因为重复使用。",
@@ -800,7 +814,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "谷歌的数据里，手机上点确认挡住了 90% 的定向攻击，短信验证码是 76%。只用安全密钥的人，没有一个被钓走。",
@@ -818,7 +831,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "研究者试过美国五家预付费运营商，五家补办号码时的核对方式都能轻易骗过。锁住号码，等于在柜台那边多加一道。",
@@ -836,7 +848,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "谷歌的安全团队见过这种手法：把恶意二维码做成群邀请，扫了之后，新消息会同时发到对方那里。看一眼列表就能发现。",
@@ -852,7 +863,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "越早说清哪笔不是你的，越容易退。看一遍也会顺便找到忘了的扣款。",
@@ -868,7 +878,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "A",
    "gain": {
     "zh-CN": "一家大型支付卡组织的数据显示，人们忘了取消，让卖家的收入多出 14% 到 200% 以上。多出来的就是你这边白付的。",
@@ -886,7 +895,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "关掉的付款方式，别人拿到卡号或手机也用不了。中国消费者协会也提醒，免密支付非必要不开。",
@@ -906,7 +914,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "C",
    "gain": {
     "zh-CN": "卡存得越少，哪家店泄露都越少轮到你。",
@@ -922,7 +929,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "C",
    "gain": {
     "zh-CN": "就算被骗着点了确认，这个账户一天转出去的钱也到限额为止。刷卡和支付 App 的限额要另外设。",
@@ -942,7 +948,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "C",
    "gain": {
     "zh-CN": "从「卡不见了」到「卡用不了」，只差几秒，不用排队等客服。",
@@ -958,7 +963,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "美国联邦贸易委员会说得很直接：没有正经公司会要你先付加密货币；让你先交钱才退款的，就是骗子。Agent 能替你记着。",
@@ -974,7 +978,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": true,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "2025 年，联邦调查局收到 24,768 起冒充商业邮件的报案，损失 30.5 亿美元。一个打给老号码的电话就能拆穿。",
@@ -992,7 +995,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "上限要是真能停用，密钥被偷、任务跑疯了，也就花到你定的数为止。",
@@ -1008,7 +1010,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "别人拿着你的身份信息，也开不出新的贷款和信用卡。在美国办理和解冻都免费，不影响信用分。",
@@ -1028,7 +1029,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "judgement",
    "grade": "B",
    "gain": {
     "zh-CN": "亲手查过一条，就知道该去哪里核对。眼睛认不出来很正常：AI 写的钓鱼邮件有 54% 的人点，普通群发的只有 12%。",
@@ -1046,7 +1046,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "陌生短信先进另一栏，少一次顺手点开的机会。",
@@ -1066,7 +1065,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": true,
-   "saves": "judgement",
    "grade": "B",
    "gain": {
     "zh-CN": "先看网址再打开，就和收到一个陌生链接一样有得选。",
@@ -1082,7 +1080,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "微软说，这种手法每天都打到全球成千上万台设备。认得这一招，它就没用了，因为它非得你亲手运行。",
@@ -1098,7 +1095,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "假冒技术支持在 2025 年让人损失了 21.3 亿美元，常见的一步就是让你装远程控制软件。没装的话，对方得先劝你装，一听到这句就挂电话。",
@@ -1116,7 +1112,6 @@
    "payoff": 1,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "公开的声音和正脸越少，能拿来冒充你的材料就越少。联邦调查局也这么建议。",
@@ -1136,7 +1131,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "骗子少一点素材，编出来的故事就没那么像。",
@@ -1152,7 +1146,6 @@
    "payoff": 1,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "《消费者报告》试过：自己动手申请，47 份个人资料一周内删掉了 33 份，约七成；花钱找服务代办，四个月只删掉 35%。",
@@ -1174,7 +1167,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "练过一次，真接到这种电话时就没那么慌，知道先挂断。",
@@ -1194,7 +1186,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "两件最管用的事，一次替家里人办好：有真的银行电话，付钱前先问你一声。",
@@ -1214,7 +1205,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "2023 年有 41 个漏洞是补丁出来之后才被利用的，其中 29% 在一周内、56% 在一个月内就有人动手。打开自动更新，留给对方的时间就短得多。",
@@ -1232,7 +1222,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "手机丢了，捡到的人打不开。用数字别用图案：旁人看一眼，图案有 64.2% 被记住，六位数字只有 10.8%。",
@@ -1254,7 +1243,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "手机解着锁递给别人，或者被抢走，钱还隔着一道验证。",
@@ -1274,7 +1262,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "有些假的 AI 应用带着盗号软件。2023 年下半年，安全公司 ESET 拦下了 65 万多次对仿冒 ChatGPT 名字的恶意网址的访问。",
@@ -1290,7 +1277,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "研究者数过，有安全问题的浏览器扩展影响了近 3.5 亿用户，六成扩展从来没更新过。少装一个是一个。",
@@ -1308,7 +1294,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "C",
    "gain": {
     "zh-CN": "不相干的 App 听不到、看不到，也不知道你在哪。",
@@ -1324,7 +1309,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "files",
    "grade": "B",
    "gain": {
     "zh-CN": "手机丢了、电脑坏了，照片和通讯录还在。硬盘会坏是常事：34 万多块里，2025 年坏了 1.36%。",
@@ -1342,7 +1326,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "files",
    "grade": "B",
    "gain": {
     "zh-CN": "中了勒索软件，或者 Agent 误删了一个文件夹，你手里还有一份谁也动不到的。",
@@ -1362,7 +1345,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "files",
    "grade": "B",
    "gain": {
     "zh-CN": "你知道备份是真的能用，也知道怎么取。",
@@ -1378,7 +1360,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "有人买了 85 件二手设备，只有 2 件清干净了，里面翻出 41 个社保号和 19 个信用卡号。",
@@ -1400,7 +1381,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "下次犹豫「这个能不能发」时，照着三行看一眼就行。",
@@ -1416,7 +1396,6 @@
    "payoff": 3,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "C",
    "gain": {
     "zh-CN": "公司和客户的资料不会因为你图方便而出去，你也不会因此担责任。",
@@ -1436,7 +1415,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "你的聊天用不用来训练，由你自己选过，不是默认的。",
@@ -1452,7 +1430,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "账户万一被人进了，能翻到的少很多。",
@@ -1472,7 +1449,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "别人的病情、照片和私信，不再存在你的 AI 账户里。",
@@ -1488,7 +1464,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "分享过又忘了的聊天，别人不能再点开。",
@@ -1504,7 +1479,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": true,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "AI 照样能帮你看合同，但不知道是谁的合同。",
@@ -1524,7 +1498,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": true,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "收到照片的人看不出你家在哪里。",
@@ -1540,7 +1513,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "C",
    "gain": {
     "zh-CN": "会议里不会再多出一个没人请的记录员。",
@@ -1556,7 +1528,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "研究者在实验室里对着音箱放电视剧，平均每小时误唤醒 0.95 次。清掉记录，这些片段就不再留着。",
@@ -1574,7 +1545,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": true,
-   "saves": "judgement",
    "grade": "A",
    "gain": {
     "zh-CN": "22 家公共媒体的记者查了三千多个 AI 回答，45% 至少有一处明显问题，20% 有严重的事实错误。",
@@ -1592,7 +1562,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "有人问 AI 50 个品牌的登录网址，它给出的域名里有 34% 不归那个品牌。电话号码也一样，从公司自己那里拿才算数。",
@@ -1610,7 +1579,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "judgement",
    "grade": "B",
    "gain": {
     "zh-CN": "真遇到大事，你知道该打给谁，不会只拿着一个 AI 的答案做决定。",
@@ -1626,7 +1594,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": true,
-   "saves": "judgement",
    "grade": "B",
    "gain": {
     "zh-CN": "光看认不出来：56 篇论文合起来算，人分辨真假内容的正确率是 55.54%，和猜差不多。查出处比盯着看有用。",
@@ -1644,7 +1611,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": true,
-   "saves": "account",
    "grade": "A",
    "gain": {
     "zh-CN": "研究者让 16 个模型写了 57.6 万段代码，商业模型推荐的软件包至少有 5.2% 根本不存在，开源模型是 21.7%。先看一眼页面，就不会装上别人抢注的假包。",
@@ -1664,7 +1630,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "files",
    "grade": "B",
    "gain": {
     "zh-CN": "Agent 改坏了文件，一步就能退回去。",
@@ -1680,7 +1645,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": true,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "点同意之前，你知道它会改什么、怎么退回来。",
@@ -1702,7 +1666,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "收回那些随手给出去的长期许可。93% 的请求都被直接同意，「始终允许」多半也是这么点出来的。",
@@ -1724,7 +1687,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "你会知道夜里都有什么在跑，忘了的旧任务也会停下来。",
@@ -1740,7 +1702,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "看过平常的一天，哪天不对劲你就看得出来。",
@@ -1756,7 +1717,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "你提前知道没了手机还进不进得去。谷歌的实验里，要验证时有 38% 的人手机不在身边。",
@@ -1774,7 +1734,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "慌的时候照着念就行，手机丢了也还有这张纸。",
@@ -1790,7 +1749,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "知道该报到哪里，就省下最要紧的那段时间。2025 年走联邦调查局快速冻结流程的钱，58% 被拦住了。",
@@ -1808,7 +1766,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "privacy",
    "grade": "B",
    "gain": {
     "zh-CN": "手机不在手里，也能把它锁上、把里面的账户护住。",
@@ -1824,7 +1781,6 @@
    "payoff": 2,
    "hassle": 1,
    "every_time": false,
-   "saves": "account",
    "grade": "B",
    "gain": {
     "zh-CN": "主力设备中毒时，新密码不会又被它看见。",
@@ -1844,7 +1800,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "你的号被盗后，骗子最先找的人能早一步知道。",
@@ -1860,7 +1815,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "C",
    "gain": {
     "zh-CN": "报案和申诉时，一次就能把材料交齐。",
@@ -1876,7 +1830,6 @@
    "payoff": 3,
    "hassle": 0,
    "every_time": false,
-   "saves": "money",
    "grade": "B",
    "gain": {
     "zh-CN": "刚被骗的头几分钟，你已经走过一遍。联邦贸易委员会对几乎每种付款方式的说法都是同一句：马上联系。",
@@ -1894,7 +1847,6 @@
    "payoff": 2,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "B",
    "gain": {
     "zh-CN": "停掉、断开、换密钥、看日志，四样东西在哪你都知道。",
@@ -1910,7 +1862,6 @@
    "payoff": 1,
    "hassle": 0,
    "every_time": false,
-   "saves": "control",
    "grade": "C",
    "gain": {
     "zh-CN": "做过的不会白做，到时候有人提醒你再看一眼。",
@@ -1931,7 +1882,6 @@
     "en": "\"Change your password every three months\": wait until you suspect a leak"
    },
    "payoff": 2,
-   "saves": "time",
    "grade": "A",
    "cost": {
     "zh-CN": "省掉一件一直在做的事。",
@@ -1961,7 +1911,6 @@
     "en": "\"It needs capitals, digits and symbols\": make it longer instead"
    },
    "payoff": 2,
-   "saves": "time",
    "grade": "B",
    "cost": {
     "zh-CN": "不用再背「P@ssw0rd!」。",
@@ -1990,7 +1939,6 @@
     "en": "\"Text codes aren't safe, so skip them\": switch them on if that's all there is"
    },
    "payoff": 3,
-   "saves": "account",
    "grade": "A",
    "cost": {
     "zh-CN": "登录时多等一条短信。",
@@ -2019,7 +1967,6 @@
     "en": "\"A padlock means it's real\": read the address and not the lock"
    },
    "payoff": 3,
-   "saves": "judgement",
    "grade": "B",
    "cost": {
     "zh-CN": "多看一眼网址。",
@@ -2049,7 +1996,6 @@
     "en": "\"Scams have typos\": check it however well it's written"
    },
    "payoff": 3,
-   "saves": "judgement",
    "grade": "B",
    "cost": {
     "zh-CN": "不能再靠一眼判断。",
@@ -2078,7 +2024,6 @@
     "en": "\"Look at the hands and you'll spot the fake\": ask the person instead"
    },
    "payoff": 3,
-   "saves": "judgement",
    "grade": "A",
    "cost": {
     "zh-CN": "省下看教程的时间。",
@@ -2108,7 +2053,6 @@
     "en": "\"I've done the training, I won't fall for it\": change the settings too"
    },
    "payoff": 2,
-   "saves": "judgement",
    "grade": "A",
    "cost": {
     "zh-CN": "不花时间，换个想法。",
@@ -2137,7 +2081,6 @@
     "en": "\"Incognito hides me\": it only leaves no trace on this computer"
    },
    "payoff": 1,
-   "saves": "privacy",
    "grade": "B",
    "cost": {
     "zh-CN": "不花时间。",
@@ -2166,7 +2109,6 @@
     "en": "\"Public Wi-Fi will rob you\": most of the time it's fine"
    },
    "payoff": 1,
-   "saves": "time",
    "grade": "B",
    "cost": {
     "zh-CN": "不用为了喝杯咖啡买 VPN。",
@@ -2195,7 +2137,6 @@
     "en": "\"Public chargers steal your data\": nobody can show a real case"
    },
    "payoff": 1,
-   "saves": "time",
    "grade": "B",
    "cost": {
     "zh-CN": "不用随身带专门的防护线。",

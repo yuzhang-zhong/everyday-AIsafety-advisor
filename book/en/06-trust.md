@@ -1,6 +1,6 @@
 # 6. Don't take AI's word for everything
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/06-trust.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/06-trust.md)
 
 AI is just as confident when it's wrong. This chapter is about when to check, and how to undo what it did.
 
@@ -8,7 +8,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 1. Get support numbers from the company itself
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: Pick a company you may need to call one day, such as your internet provider or an airline. Take its support number from its app, a bill or its own website, not from an AI answer, an ad or a pop-up, and save it.
 - **Done when**: The number is in your contacts, and it came from the company itself.
@@ -23,7 +23,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 2. Make sure you can undo its edits
 
-**Exceptional** · Large benefit · Files · With your agent
+Exceptional value, large benefit, done with your agent.
 
 - **What to do**: Ask your agent what keeps old versions of files it edits: version history, snapshots or checkpoints (off at first in Hermes Agent). Nothing? Turn one on, or have it copy each file before editing. Then have it create a test file, change it, and restore the old version from there.
 - **Done when**: The test file is back to its old version, taken from that history or copy and not typed again.
@@ -39,7 +39,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 3. See it before it goes out
 
-**High** · Large benefit · Control of your agent · With your agent
+High value, large benefit, done with your agent.
 
 - **What to do**: Have your agent save this rule: "Before you send anything in my name, show me the full text and every recipient." Test it with a message to yourself.
 - **Done when**: The test showed the whole text and the address, and it waited for your yes.
@@ -56,7 +56,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 4. Save who you'd ask about serious things
 
-**High** · Medium benefit · Not being misled
+High value, medium benefit.
 
 - **What to do**: Save three contacts: who you would ask about health, about the law and about a large sum of money, such as your doctor, a legal advice service and your bank. Use AI to prepare your questions, and let them give the answer.
 - **Done when**: All three are in your contacts with a phone number.
@@ -71,7 +71,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 5. Read one day of your agent's activity
 
-**High** · Medium benefit · Control of your agent · Your agent can look
+High value, medium benefit, your agent can look for you.
 
 - **What to do**: Have your agent show what it did yesterday: files changed, messages sent, sites opened, money spent. Compare it with what you asked for.
 - **Done when**: Every action matches something you asked for. If one doesn't, you have told your agent to stop and to walk you through its incident guide.
@@ -86,7 +86,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 6. Check one thing AI told you
 
-**Moderate** · Medium benefit · Not being misled · With your agent
+Moderate value, medium benefit, done with your agent.
 
 - **What to do**: Take one claim from a recent AI answer that you might act on. Have your agent open the original source, and read the sentence yourself.
 - **Done when**: You found the sentence that supports it, or you found out that there isn't one.
@@ -101,7 +101,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 7. Clear out your "always allow" list
 
-**Moderate** · Medium benefit · Control of your agent · Your agent can look
+Moderate value, medium benefit, your agent can look for you.
 
 - **What to do**: Have your agent list everything you once approved for good. Take back whatever is broad, whatever you don't remember, and anything that sends, deletes or pays. Keep what this reminder needs. Have it write a short reason next to each one you keep.
 - **Done when**: Each permanent approval left is narrow, and the reason for it is written next to it.
@@ -118,7 +118,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 8. Check a package before it is installed
 
-**Moderate** · Medium benefit · Accounts · With your agent
+Moderate value, medium benefit, done with your agent.
 
 - **What to do**: Give your agent a rule: before installing a software package it thought of itself, open the package's page and check its age, its maker and its downloads.
 - **Done when**: The rule is saved, and your agent showed you the check on one package.
@@ -134,7 +134,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 9. Ask what a command does before you approve it
 
-**Moderate** · Medium benefit · Control of your agent · With your agent
+Moderate value, medium benefit, done with your agent.
 
 - **What to do**: Ask your agent for the last command it ran, and two answers about it: what did it change, and how would you undo it? Then tell it to give both answers whenever it asks you to approve a command.
 - **Done when**: You have both answers for one real command, and your agent has saved the instruction.
@@ -150,7 +150,7 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 
 ### 10. Look up where a picture came from
 
-**Moderate** · Small benefit · Not being misled
+Moderate value, small benefit.
 
 - **What to do**: Take a striking public picture from your feed and open it at contentcredentials.org/verify. If it has no record, use an image search to look for who published it first.
 - **Done when**: You ran the check, and an image search if there was no record. You have the name of whoever published it first, or you left it unshared.
@@ -161,4 +161,4 @@ AI is just as confident when it's wrong. This chapter is about when to check, an
 - **Sources**: [Computers in Human Behavior Reports: Human performance in detecting deepfakes: a meta-analysis of 56 papers (2024)](https://doaj.org/article/a2803c8a1b9441458f000fd0fe82ea47); [Content Authenticity Initiative: Using the Verify tool](https://opensource.contentauthenticity.org/docs/verify); [FBI IC3: Criminals use generative AI to facilitate financial fraud (PSA241203)](https://www.ic3.gov/PSA/2024/PSA241203)
 - **Notes**: Most pictures carry no credentials. Finding none is normal and doesn't make it a fake.
 
-Previous: [Keep your agent from being led astray](05-agent-input.md) · Next: [Choose what you give to AI](07-sharing.md)
+Previous: [Keep your agent from being led astray](05-agent-input.md)&emsp;Next: [Choose what you give to AI](07-sharing.md)

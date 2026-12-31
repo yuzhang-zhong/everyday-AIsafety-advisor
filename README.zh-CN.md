@@ -2,16 +2,16 @@
 
 # 高性价比安全指南
 
-**账户、钱、隐私和你的 AI Agent：哪些事最值得花时间保护，一条条算给你看。**<br>
-110 条，每条写明要花多久、能挡住什么、证据有多硬。
+**账户、钱、隐私和 AI Agent，先做哪几件最划算。**<br>
+110 条建议，每条写明时间、收益和证据。
 
-[在浏览器里搜](#怎么读) · [按问题找章节](#按问题找章节) · [正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md) · [让 Agent 每天带你做一条](#让-agent-每天带你做一条)
+[在浏览器里搜](#怎么读)&emsp;[按问题找章节](#按问题找章节)&emsp;[正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)&emsp;[让 Agent 每天带你做一条](#让-agent-每天带你做一条)
 
-[English](README.md) · **简体中文**
+[English](README.md)&emsp;**简体中文**
 
 </div>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/guide.zh-CN.phone.svg"><img src="docs/guide.zh-CN.svg" width="100%" alt="十章建议排成十行，每个点是一条。实心是性价比极高，半实心是高，空心是一般，小黑点是按先后准备的，虚线圈表示证据为 A 级。"></picture></p>
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/start.zh-CN.phone.dark.svg"><source media="(max-width: 600px)" srcset="docs/start.zh-CN.phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/start.zh-CN.dark.svg"><img src="docs/start.zh-CN.svg" width="100%" alt="先做这 7 件，一共 43 分钟：先锁好主邮箱 10 分钟；试一次找回用的手机号和邮箱 5 分钟；把备用验证码打印出来 5 分钟；存下银行真正的电话 3 分钟；把转账限额调低 5 分钟；让屏幕自动锁上 5 分钟；确认能撤销 Agent 的修改 10 分钟。"></picture></p>
 
 安全建议到处都有，难的是先做哪条。这本手册把每条的成本和收益写在一起：锁好主邮箱要十分钟，而在微软统计的企业账户里，开了多重验证，被盗风险低 99.22%；公共充电口偷数据传了十几年，找不到一起真实案例，那就不用管。
 
@@ -47,7 +47,7 @@
 [第 8 章第 4 条](book/zh-CN/08-devices.md#screen-lock)的摘录：
 
 > **让屏幕自动锁上**<br>
-> 极高，收益大，账户
+> 性价比极高，收益大。
 >
 > - **怎么做**：手机设成一分钟内自动锁屏，电脑五分钟内，锁屏密码至少六位。
 > - **成本**：约 5 分钟，做一次就行。多解几次锁。
@@ -60,7 +60,7 @@
 ## 怎么读
 
 - **在线翻：** 点上面的章节。每章大致按性价比从高到低排，要先做的排在前面；第 9 章按准备的先后排。
-- **搜索和筛选：** 打开 [`index.html`](index.html)，点右上角的下载按钮，存下来双击就能用，不用联网。可以按章节、性价比、证据、时间和保护的东西筛，中英文都有。
+- **搜索和筛选：** 打开 [`index.html`](index.html)，点右上角的下载按钮，存下来双击就能用，不用联网。可以按章节、时间和证据筛，中英文都有。
 
 ## 性价比和证据怎么定
 

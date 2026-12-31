@@ -1,6 +1,6 @@
 # 8. Be ready to lose a phone or a laptop
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/08-devices.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/08-devices.md)
 
 Updates, locks, backups, and what to do with old devices.
 
@@ -8,7 +8,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 1. Check that your AI apps are the real ones
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: For each AI app on your phone and computer, compare the developer's name with the maker's own website. Delete lookalikes, and get AI apps from the maker's site, not from an ad.
 - **Done when**: Every AI app you have comes from the company you think it does.
@@ -23,7 +23,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 2. Protect your phone against a thief who knows the passcode
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: iPhone: Settings, Face ID & Passcode, Stolen Device Protection. Android: Settings, Google, All services, Theft protection; turn on Remote Lock there too. Other phones: search Settings for "theft" or "find my phone".
 - **Done when**: The page shows the protection switched on.
@@ -38,7 +38,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 3. Turn on automatic updates
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: Save your work and tell your agent if you're chatting on this device. On your phone and computer, switch on automatic system and browser updates, and restart now if one is waiting. If your agent runs on one of them, check that it comes back after the restart.
 - **Done when**: Both show that they are up to date and will update themselves, and your agent answers.
@@ -53,7 +53,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 4. Make your screens lock themselves
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: Set your phone to lock within a minute and your computer within five, with a passcode of at least six digits.
 - **Done when**: You left both alone, and both locked.
@@ -68,7 +68,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 5. Turn on automatic backup
 
-**Exceptional** · Large benefit · Files
+Exceptional value, large benefit.
 
 - **What to do**: iPhone: Settings, your name, iCloud, iCloud Backup. Android: Settings, Google, All services, Backup. Other devices: search Settings for "backup". Switch it on for photos, contacts and documents, and start the first one now. Cloud full? Back up to your computer.
 - **Done when**: The backup page shows a date from this week, or the first backup is running.
@@ -83,7 +83,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 6. Keep one copy your agent can't touch
 
-**Moderate** · Large benefit · Files
+Moderate value, large benefit.
 
 - **What to do**: Put a copy of your most important files on a drive you unplug, or in an account your agent has no access to.
 - **Done when**: That copy exists, and your agent can't change or delete it.
@@ -98,7 +98,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 7. Remove browser extensions you don't need
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: Open your browser's extensions page. Remove what you don't use, and for the rest limit which sites they can read. Before you remove a crypto wallet, make sure you have its recovery phrase on paper.
 - **Done when**: Every extension left is one you use, and none can read more sites than it needs.
@@ -113,7 +113,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 8. Restore one file
 
-**Moderate** · Medium benefit · Files
+Moderate value, medium benefit.
 
 - **What to do**: Pick a file that isn't sensitive and bring a copy back from your backup drive or cloud storage into a new folder, without writing over the original. A full phone backup can't return one file, so use a file from the drive or the cloud.
 - **Done when**: The restored file opens.
@@ -129,7 +129,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 9. Back up your agent's setup
 
-**Moderate** · Medium benefit · Files · With your agent
+Moderate value, medium benefit, done with your agent.
 
 - **What to do**: Have your agent save a copy of its instructions, memory and list of settings, without any keys. Look through it for passwords. Then move it to a place your agent can't change: a USB drive you unplug, or a cloud account it isn't connected to.
 - **Done when**: The copy lies where your agent can't change it, and you found no key or password in it.
@@ -145,7 +145,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 10. Deal with one old device
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: Take one old phone, tablet or laptop. Move authenticator codes, chat history and any crypto wallet to your current device, and back up the rest. Open a few things to be sure they arrived. Then sign out, reset it to factory settings and remove it from your accounts' device lists.
 - **Done when**: What you moved opens on your current device, and the old one starts up like new and is gone from your account.
@@ -162,7 +162,7 @@ Updates, locks, backups, and what to do with old devices.
 
 ### 11. Check who can use your microphone and camera
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: In your phone's privacy settings, open Microphone, Camera and Location. Turn off every app that doesn't need them for something you use it for. Leave System Services and the app that finds your lost phone as they are.
 - **Done when**: Every app still allowed uses it for something you do.
@@ -173,4 +173,4 @@ Updates, locks, backups, and what to do with old devices.
 - **Sources**: Ordinary good practice, no source of its own.
 - **Notes**: There's no source of its own here. Recent phones also take back permissions you haven't used for a while.
 
-Previous: [Choose what you give to AI](07-sharing.md) · Next: [Get ready for the bad day](09-incident.md)
+Previous: [Choose what you give to AI](07-sharing.md)&emsp;Next: [Get ready for the bad day](09-incident.md)

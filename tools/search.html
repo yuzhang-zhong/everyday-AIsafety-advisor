@@ -4,61 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Stay Safe</title>
-<meta name="description" content="A practical guide to keeping your accounts, money, privacy and AI agent safe. Every entry says what it costs, what it brings and how solid the evidence is.">
+<meta name="description" content="What to do first to keep your accounts, money, privacy and AI agent safe, with the time it takes and what it brings.">
 <link rel="canonical" href="__PAGES__">
 <style>
-:root{color-scheme:light;--paper:#fbf8f2;--ink:#1f1d1a;--soft:#6f6a62;--line:#e2dbcd;--accent:#b4532a;--accent-dark:#8f3f1d}
+:root{color-scheme:light dark;--page:#fff;--side:#f4f6f6;--ink:#15181a;--soft:#585e63;--field:#8b9297;--on:#dcefec;--accent:#0b655f;--alarm:#b3261e}
+@media(prefers-color-scheme:dark){:root{--page:#14181a;--side:#1c2224;--ink:#eceff0;--soft:#a7aeb3;--field:#6d757a;--on:#17403b;--accent:#6fd0c4;--alarm:#ff9a90}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-a{color:var(--accent-dark)}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:600;line-height:1.3}
-h1{font-size:30px;margin:0}
-h2{font-size:21px;margin:40px 0 2px}
-h2+p{margin:0 0 10px;color:var(--soft);font-size:15px}
-button{font:inherit;color:var(--accent-dark);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
-.filters{margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.filters input{grid-column:1/-1}
-input,select{font:inherit;width:100%;height:44px;padding:0 12px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px}
-select{font-size:15px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#count{margin:14px 0 0;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
-details{border-top:1px solid var(--line)}
-summary{display:grid;grid-template-columns:28px 1fr 104px 92px 20px;gap:10px;align-items:baseline;padding:12px 4px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:hover .t{text-decoration:underline}
-.n,.m{color:var(--soft);font-size:15px}
-.t{font-weight:600}
-.v{font-size:15px}
-.top .v{color:var(--accent-dark);font-weight:600}
-summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;justify-self:center}
-details[open] summary::after{transform:rotate(-135deg)}
-dl{margin:0;padding:0 4px 20px 42px;display:grid;grid-template-columns:104px 1fr;gap:8px 10px}
-dt{color:var(--soft);font-size:15px}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{max-width:1360px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.05fr);column-gap:36px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:22px 0}
+h1{font-size:20px;line-height:1.3;margin:0;margin-right:auto}
+#alarm{color:var(--alarm);font-weight:600}
+#lang{background:none;border:0;padding:10px 0;color:var(--accent);text-decoration:underline;cursor:pointer}
+nav{position:sticky;top:0;align-self:start;padding:4px 0 24px}
+nav button{display:block;width:100%;min-height:40px;padding:7px 12px;border:0;border-radius:6px;background:none;text-align:left;line-height:1.4;cursor:pointer}
+nav button:hover{background:var(--side)}
+nav button[aria-pressed=true]{background:var(--on)}
+.find{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:28px}
+input,select{height:44px;padding:0 12px;border:1px solid var(--field);border-radius:6px;background:var(--page);min-width:0}
+#pick{display:none}
+h2{font-size:28px;line-height:1.25;margin:0 0 10px}
+section+section{margin-top:44px}
+ul{list-style:none;margin:0 -12px;padding:0}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:11px 12px;border-radius:6px;color:inherit;text-decoration:none}
+.row:hover{background:var(--side)}
+.row[aria-current]{background:var(--on)}
+.row b{font-size:17px;line-height:1.45}
+.row i{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row span{grid-column:1;color:var(--soft);font-size:15px;line-height:1.5}
+.more{margin-top:8px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer}
+article{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin;background:var(--side);border-radius:10px;padding:28px 30px;margin-bottom:40px}
+article h2{font-size:24px}
+article:focus{outline:0}
+.lead{margin:0 0 22px;font-size:17px}
+#back{display:none}
+dt{font-weight:600}
 dd{margin:0;overflow-wrap:anywhere}
-code{font-size:.9em}
-footer{margin-top:48px;color:var(--soft);font-size:15px}
-@media(max-width:640px){
-  h1{font-size:25px}
-  .filters{grid-template-columns:1fr 1fr}
-  summary{grid-template-columns:24px 1fr 20px;gap:2px 8px}
-  .v{grid-column:2;grid-row:2}.m{grid-column:2;grid-row:2;justify-self:end}
-  summary::after{grid-column:3;grid-row:1}
-  dl{grid-template-columns:1fr;gap:0;padding-left:36px}
-  dd{margin-bottom:12px}
+dl{margin:0}
+dl div+div{margin-top:16px}
+.at{color:var(--soft);margin:0 0 6px}
+code{font-size:.92em}
+footer{grid-column:1/-1;padding:24px 0 40px;color:var(--soft)}
+footer a{margin-right:20px}
+@media(max-width:1080px){
+  .app{grid-template-columns:minmax(0,1fr);max-width:720px;padding:0 20px}
+  nav{display:none}
+  #pick{display:block;grid-column:1/-1}
+  .row[aria-current]{background:none}
+  .find{grid-template-columns:1fr 1fr}
+  #q{grid-column:1/-1}
+  article{display:none;position:static;max-height:none;background:none;padding:0;border-radius:0}
+  .reading article{display:block}
+  .reading .list,.reading footer{display:none}
+  #back{display:inline-block;padding:10px 0;margin-bottom:10px}
+}
+@media(max-width:520px){
+  header{flex-wrap:wrap;gap:0 20px;padding:14px 0}
+  h1{width:100%}
+  #lang{margin-left:auto}
+  h2{font-size:25px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><h1 id="name"></h1><button id="lang" type="button"></button></header>
-<div class="filters">
-  <input type="search" id="q">
-  <select id="chapter"></select><select id="tier"></select><select id="grade"></select><select id="saves"></select><select id="time"></select>
-</div>
-<div id="count"><span id="number" role="status"></span><button id="clear" type="button"></button></div>
-<main id="list"></main>
+<div class="app" id="app">
+<header><h1 id="name"></h1><a id="alarm"></a><button id="lang" type="button"></button></header>
+<nav id="nav"></nav>
+<main class="list">
+  <div class="find"><input type="search" id="q"><select id="pick"></select><select id="time"></select><select id="grade"></select></div>
+  <div id="list"></div>
+</main>
+<article id="entry" tabindex="-1"></article>
 <footer id="foot"></footer>
 </div>
 <script type="application/json" id="guide">__GUIDE__</script>
@@ -67,77 +87,100 @@ const G = JSON.parse(document.getElementById('guide').textContent);
 const $ = id => document.getElementById(id);
 const REPO = 'https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/';
 const UI = {
-  en: {other: '简体中文', q: 'Search: password, scam, backup, agent', chapter: 'All chapters', tier: 'Any value', grade: 'Any evidence', saves: 'Protects anything', time: 'Any time',
-       upto: n => n ? `Up to ${n} minutes` : 'No time', minutes: n => n ? n + ' min' : 'no time', evidence: g => 'Evidence ' + g, count: n => n === 1 ? '1 entry' : n + ' entries', clear: 'Clear filters',
-       none: 'Nothing matches. Try another word or fewer filters.', foot: `<a href="${REPO}skills/everyday-aisafety-advisor/references/incident.md">Something is going wrong right now</a>, <a href="${REPO}book/rules.md">how entries are rated</a>, <a href="${REPO}README.md">about the guide</a>`},
-  'zh-CN': {other: 'English', q: '搜：密码、诈骗、备份、Agent', chapter: '全部章节', tier: '性价比不限', grade: '证据不限', saves: '保护什么都行', time: '时间不限',
-       upto: n => n ? `${n} 分钟以内` : '不占时间', minutes: n => n ? n + ' 分钟' : '不占时间', evidence: g => '证据 ' + g, count: n => n + ' 条', clear: '清空条件',
-       none: '没有找到。换个词，或者少选几个条件。', foot: `<a href="${REPO}skills/everyday-aisafety-advisor/references/incident.zh-CN.md">正在出事，先看这里</a>，<a href="${REPO}book/rules.zh-CN.md">评级规则</a>，<a href="${REPO}README.zh-CN.md">关于这本指南</a>`}
+  en: {other: '简体中文', q: 'Search', all: 'Everything', time: 'Any length', grade: 'Any evidence', upto: n => `Up to ${n} min`, minutes: n => n + ' min', evidence: g => 'Evidence ' + g,
+       groups: {top: 'Do these first', high: 'Then these', fair: 'When you have time', step: 'Prepare for a bad day', myth: 'You can stop worrying about'}, more: n => `Show ${n} more`,
+       none: 'Nothing found.', clear: 'Show everything', back: 'Back to the list', at: (c, n) => `Chapter ${c}, entry ${n}`,
+       alarm: ['Being scammed right now?', 'skills/everyday-aisafety-advisor/references/incident.md'], foot: [['How entries are rated', 'book/rules.md'], ['About this guide', 'README.md']]},
+  'zh-CN': {other: 'English', q: '搜索', all: '全部', time: '时长不限', grade: '证据不限', upto: n => `${n} 分钟以内`, minutes: n => n + ' 分钟', evidence: g => '证据 ' + g,
+       groups: {top: '先做这些', high: '接着做', fair: '有空再做', step: '趁没事先准备好', myth: '这些说法不用信'}, more: n => `再看 ${n} 条`,
+       none: '没有找到。', clear: '看全部', back: '回到列表', at: (c, n) => `第 ${c} 章第 ${n} 条`,
+       alarm: ['正在被骗？先看这里', 'skills/everyday-aisafety-advisor/references/incident.zh-CN.md'], foot: [['评级规则', 'book/rules.zh-CN.md'], ['关于这本指南', 'README.zh-CN.md']]}
 };
-const FILTERS = ['chapter', 'tier', 'grade', 'saves', 'time'];
+const KEYS = ['q', 'chapter', 'time', 'grade'];
+const wide = matchMedia('(min-width:1081px)');
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') === 'zh' || (!params.has('lang') && /^zh/.test(navigator.language)) ? 'zh-CN' : 'en';
-const state = {q: params.get('q') || ''};
-FILTERS.forEach(f => state[f] = params.get(f) || '');
+const state = Object.fromEntries(KEYS.map(k => [k, params.get(k) || '']));
+const unfolded = new Set();
+let listScroll = 0;
 
 for (const e of G.entries) for (const l of ['en', 'zh-CN'])
-  e[l].text = (e[l].title + ' ' + G.chapters[e.at[0] - 1].title[l] + ' ' + e[l].tags.join(' ') + ' ' + e[l].rows.map(r => r[1].replace(/<[^>]+>/g, ' ')).join(' ')).toLowerCase();
+  e[l].text = (e[l].title + ' ' + G.chapters[e.at[0] - 1][l] + ' ' + e[l].lead + ' ' + e[l].rows.map(r => r[1].replace(/<[^>]+>/g, ' ')).join(' ')).toLowerCase();
 
-function matches(e) {
-  if (state.chapter && e.at[0] !== +state.chapter) return false;
-  if (state.tier && e.tier !== state.tier) return false;
-  if (state.grade && e.grade !== state.grade) return false;
-  if (state.saves && e.saves !== state.saves) return false;
-  if (state.time && e.minutes > +state.time) return false;
-  return state.q.toLowerCase().split(/\s+/).every(word => e[lang].text.includes(word));
+const matches = e => (!state.chapter || e.at[0] === +state.chapter) && (!state.time || e.minutes <= +state.time)
+  && (!state.grade || e.grade === state.grade) && state.q.toLowerCase().split(/\s+/).every(word => e[lang].text.includes(word));
+const current = () => G.entries.find(e => e.key === decodeURIComponent(location.hash.slice(1)));
+
+function save() {
+  const p = new URLSearchParams({lang: lang === 'en' ? 'en' : 'zh'});
+  for (const k of KEYS) if (state[k]) p.set(k, state[k]);
+  try { history.replaceState(history.state, '', '?' + p + location.hash); } catch {}
 }
-function options(id, rows) {
-  $(id).replaceChildren(...[['', UI[lang][id]], ...rows].map(([value, label]) => new Option(label, value)));
-  $(id).value = state[id];
-  if (!$(id).value) state[id] = $(id).value = '';
-  $(id).setAttribute('aria-label', UI[lang][id]);
+function set(key, value) { state[key] = value; drawControls(); drawList(); drawEntry(); save(); }
+function options(id, value, rows) {
+  $(id).replaceChildren(...rows.map(([v, label]) => new Option(label, v)));
+  $(id).value = value;
+  $(id).setAttribute('aria-label', rows[0][1]);
 }
 function drawControls() {
-  const ui = UI[lang], w = G.words[lang];
+  const ui = UI[lang], chapters = [['', ui.all], ...G.chapters.map((c, i) => [String(i + 1), c[lang]])];
   document.documentElement.lang = lang;
-  document.title = $('name').textContent = w.name;
-  $('lang').textContent = ui.other; $('q').placeholder = ui.q; $('q').setAttribute('aria-label', ui.q); $('q').value = state.q;
-  $('clear').textContent = ui.clear; $('foot').innerHTML = ui.foot;
-  options('chapter', G.chapters.map((c, i) => [i + 1, `${i + 1}. ${c.title[lang]}`]));
-  options('tier', Object.entries(w.tiers)); options('grade', ['A', 'B', 'C'].map(g => [g, ui.evidence(g)]));
-  options('saves', Object.entries(w.saves)); options('time', [0, 5, 10].map(n => [n, ui.upto(n)]));
-}
-function draw() {
-  const ui = UI[lang], w = G.words[lang], found = G.entries.filter(matches), html = [];
-  let chapter = 0;
-  for (const e of found) {
-    if (e.at[0] !== chapter) {
-      chapter = e.at[0]; const c = G.chapters[chapter - 1];
-      html.push(`<h2>${chapter}. ${c.title[lang]}</h2><p>${c.intro[lang]}</p>`);
-    }
-    html.push(`<details id="${e.key}" class="${e.tier}"><summary><span class="n">${e.at[1]}</span><span class="t">${e[lang].title}</span><span class="v">${w.tiers[e.tier]}</span><span class="m">${ui.minutes(e.minutes)}</span></summary><dl>`
-      + e[lang].rows.map(([name, text]) => `<dt>${w.fields[name]}</dt><dd>${text}</dd>`).join('') + '</dl></details>');
+  $('name').textContent = G.name[lang];
+  $('lang').textContent = ui.other;
+  $('q').placeholder = ui.q; $('q').setAttribute('aria-label', ui.q);
+  if ($('q').value.trim() !== state.q) $('q').value = state.q;
+  $('alarm').textContent = ui.alarm[0]; $('alarm').href = REPO + ui.alarm[1];
+  if ($('nav').dataset.lang !== lang) {
+    $('nav').dataset.lang = lang;
+    $('nav').innerHTML = chapters.map(([v, label]) => `<button type="button" value="${v}">${label}</button>`).join('');
   }
-  $('list').innerHTML = html.join('') || `<p>${ui.none}</p>`;
-  $('number').textContent = ui.count(found.length);
-  $('clear').style.visibility = state.q || FILTERS.some(f => state[f]) ? 'visible' : 'hidden';
-  const p = new URLSearchParams({lang: lang === 'en' ? 'en' : 'zh'});
-  for (const k of ['q', ...FILTERS]) if (state[k]) p.set(k, state[k]);
-  try { history.replaceState(null, '', '?' + p + location.hash); } catch {}
+  for (const b of $('nav').children) b.setAttribute('aria-pressed', b.value === state.chapter);
+  options('pick', state.chapter, chapters);
+  options('time', state.time, [['', ui.time], ...[5, 10].map(n => [n, ui.upto(n)])]);
+  options('grade', state.grade, [['', ui.grade], ...['A', 'B', 'C'].map(g => [g, ui.evidence(g)])]);
+  $('foot').innerHTML = ui.foot.map(([label, path]) => `<a href="${REPO + path}">${label}</a>`).join('');
 }
-function open() {
-  const key = decodeURIComponent(location.hash.slice(1));
-  if (!G.entries.some(e => e.key === key)) return;
-  if (!$(key)) { reset(); }
-  $(key).open = true; $(key).scrollIntoView();
+function drawList() {
+  const ui = UI[lang], found = G.entries.filter(matches), whole = !KEYS.some(k => state[k]);
+  $('list').innerHTML = Object.entries(ui.groups).map(([group, heading]) => {
+    const all = found.filter(e => e.group === group), shown = whole && !unfolded.has(group) ? all.slice(0, group === 'top' ? 10 : 5) : all;
+    return all.length ? `<section><h2>${heading}</h2><ul>` + shown.map(e =>
+      `<li><a class="row" href="#${e.key}"><b>${e[lang].title}</b>${e.minutes ? `<i>${ui.minutes(e.minutes)}</i>` : ''}<span>${e[lang].brief}</span></a></li>`).join('')
+      + '</ul>' + (shown.length < all.length ? `<button class="more" type="button" value="${group}">${ui.more(all.length - shown.length)}</button>` : '') + '</section>' : '';
+  }).join('') || `<p>${ui.none}</p><button class="more" type="button" value="clear">${ui.clear}</button>`;
 }
-function reset() { state.q = ''; FILTERS.forEach(f => state[f] = ''); drawControls(); draw(); }
-$('q').oninput = ev => { state.q = ev.target.value.trim(); draw(); };
-FILTERS.forEach(f => $(f).onchange = ev => { state[f] = ev.target.value; draw(); });
-$('clear').onclick = reset;
-$('lang').onclick = () => { lang = lang === 'en' ? 'zh-CN' : 'en'; drawControls(); draw(); };
-addEventListener('hashchange', open);
-drawControls(); draw(); open();
+function drawEntry() {
+  const ui = UI[lang], chosen = current(), e = chosen || G.entries.find(matches) || G.entries[0];
+  document.title = (chosen ? chosen[lang].title + ' - ' : '') + G.name[lang];
+  $('app').classList.toggle('reading', !!chosen);
+  $('entry').innerHTML = `<a id="back" href="#">${ui.back}</a><p class="at">${ui.at(...e.at)}</p><h2>${e[lang].title}</h2><p class="lead">${e[lang].lead}</p><dl>`
+    + e[lang].rows.map(([label, text]) => `<div><dt>${label}</dt><dd>${text}</dd></div>`).join('') + '</dl>';
+  $('entry').scrollTop = 0;
+  for (const a of document.querySelectorAll('.row')) a.hash.slice(1) === e.key ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}
+function route(moved) {
+  drawEntry();
+  if (wide.matches) return;
+  if (current()) { scrollTo(0, 0); if (moved) $('entry').focus({preventScroll: true}); }
+  else scrollTo(0, listScroll);
+}
+$('q').oninput = ev => { state.q = ev.target.value.trim(); drawList(); drawEntry(); save(); };
+$('pick').onchange = ev => set('chapter', ev.target.value);
+$('time').onchange = ev => set('time', ev.target.value);
+$('grade').onchange = ev => set('grade', ev.target.value);
+$('nav').onclick = ev => { const b = ev.target.closest('button'); if (b) { location.hash && history.replaceState(null, '', location.pathname + location.search); set('chapter', b.value); scrollTo(0, 0); } };
+$('list').onclick = ev => {
+  if (ev.target.closest('.row')) { listScroll = scrollY; return; }
+  const b = ev.target.closest('.more');
+  if (!b) return;
+  if (b.value === 'clear') { KEYS.forEach(k => state[k] = ''); set('q', ''); $('q').focus(); return; }
+  const next = b.previousElementSibling.children.length;
+  unfolded.add(b.value); const section = [...$('list').children].indexOf(b.parentElement);
+  drawList(); drawEntry(); $('list').children[section].querySelectorAll('.row')[next].focus({preventScroll: true});
+};
+$('lang').onclick = () => { lang = lang === 'en' ? 'zh-CN' : 'en'; drawControls(); drawList(); drawEntry(); save(); };
+addEventListener('hashchange', () => route(true));
+drawControls(); drawList(); route(false); save();
 </script>
 </body>
 </html>

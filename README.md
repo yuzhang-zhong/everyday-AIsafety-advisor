@@ -2,16 +2,16 @@
 
 # How to Stay Safe
 
-**Your accounts, your money, your privacy and your AI agent: what is worth protecting first, entry by entry.**<br>
-110 entries. Each one says how long it takes, what it stops and how solid the evidence is.
+**What to do first to protect your accounts, money, privacy and AI agent.**<br>
+110 entries. Each one gives the time it takes, what you get and how good the evidence is.
 
-[Search it in your browser](#how-to-read-it) · [Find your chapter](#find-your-chapter) · [Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md) · [One a day with your agent](#one-a-day-with-your-agent)
+[Search it in your browser](#how-to-read-it)&emsp;[Find your chapter](#find-your-chapter)&emsp;[Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md)&emsp;[One a day with your agent](#one-a-day-with-your-agent)
 
-**English** · [简体中文](README.zh-CN.md)
+**English**&emsp;[简体中文](README.zh-CN.md)
 
 </div>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/guide.phone.svg"><img src="docs/guide.svg" width="100%" alt="Ten chapters as ten rows, one mark per entry. Filled marks are exceptional value, half-filled marks high, open marks moderate, small dots are steps to prepare in order, and a dotted ring means the evidence is graded A."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/start.phone.dark.svg"><source media="(max-width: 600px)" srcset="docs/start.phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/start.dark.svg"><img src="docs/start.svg" width="100%" alt="Start with these 7, 43 minutes in all: Lock down your main email 10 minutes; Test your recovery phone and email 5 minutes; Print your backup codes 5 minutes; Save your bank's real phone number 3 minutes; Lower your transfer limit 5 minutes; Make your screens lock themselves 5 minutes; Make sure you can undo its edits 10 minutes."></picture></p>
 
 Safety advice is everywhere. The hard part is knowing which piece to do first, so this handbook puts cost and benefit side by side. Locking down your main email takes ten minutes, and in Microsoft's data on business accounts that kind of sign-in cut the risk of a break-in by 99.22%. Public chargers that steal your data have been in the news for over ten years, and nobody can show a real case, so you can let that one go.
 
@@ -47,7 +47,7 @@ Safety advice is everywhere. The hard part is knowing which piece to do first, s
 From [chapter 8, entry 4](book/en/08-devices.md#screen-lock):
 
 > **Make your screens lock themselves**<br>
-> Exceptional, Large benefit, Accounts
+> Exceptional value, large benefit.
 >
 > - **What to do**: Set your phone to lock within a minute and your computer within five, with a passcode of at least six digits.
 > - **Cost**: About 5 minutes, once. You unlock more often.
@@ -60,7 +60,7 @@ The full entry also says when it counts as done, explains it in plain words and 
 ## How to read it
 
 - **Here on GitHub:** open a chapter above. Each one runs from the best value to the least, except where one entry has to come before another; chapter 9 follows the order of preparation.
-- **Search and filter:** open [`index.html`](index.html), press the download button at the top right, and double-click the saved file. It works offline, in English and Chinese, with filters for chapter, value, evidence, time and what an entry protects.
+- **Search and filter:** open [`index.html`](index.html), press the download button at the top right, and double-click the saved file. It works offline, in English and Chinese, with filters for chapter, time and evidence.
 
 ## How value and evidence are rated
 

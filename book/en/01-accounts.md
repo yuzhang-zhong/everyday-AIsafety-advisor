@@ -1,6 +1,6 @@
 # 1. Keep people out of your accounts
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/01-accounts.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/01-accounts.md)
 
 Passwords, a second step at sign-in, strange devices. Your main mailbox matters most: whoever is in it can reset the rest.
 
@@ -8,7 +8,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 1. Lock down your main email
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: Open the security settings of your main email, or of the account you sign in to it with. Check that the recovery phone or email is still yours; if not, replace it. Turn on two-step verification, which some call login protection. Then add a passkey if it offers one.
 - **Done when**: The security page shows two-step verification, or a similar check for new devices, switched on, and a recovery phone or email you still use.
@@ -23,7 +23,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 2. Print your backup codes
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: Look among your important documents for the paper with your main email's backup codes. No paper? Create a set and write it down; two-step verification has to be on. A new set cancels the old one. Don't photograph them or give them to your agent, and delete any downloaded file.
 - **Done when**: The paper with the current codes is where you keep documents, and no digital copy exists.
@@ -40,7 +40,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 3. Test your recovery phone and email
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: Look up the recovery phone and email of your main email account. Ring the number and open the mailbox. If your account has only one of them, test that one. If one fails, add one you use now, enter the code it receives, and only then remove the old one.
 - **Done when**: Every recovery phone and email on the page works today, there is at least one, and no old one is left.
@@ -55,7 +55,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 4. Look for mail rules you didn't make
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **What to do**: In your email settings, open forwarding and filters. Delete any rule that sends or hides mail and isn't yours, then change the password and sign out other devices. Gmail on a computer: Settings, See all settings, then the Forwarding and Filters tabs.
 - **Done when**: Every forwarding address and rule on those pages is yours. If one wasn't, the password is new.
@@ -70,7 +70,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 5. Use your bank's strongest sign-in
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: In your bank's app, turn on the strongest sign-in it offers: passkey first, then approval in the app, then a code by text.
 - **Done when**: The app's security page shows that option switched on.
@@ -85,7 +85,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 6. Put your passwords in a manager
 
-**High** · Large benefit · Accounts
+High value, large benefit.
 
 - **What to do**: Choose one password manager for your phone and computer browser. The phone's own is fine with a screen passcode of six digits or more. For a separate app, set a long passphrase and two-step verification, and keep passphrase and recovery code on paper. Save your five most important logins.
 - **Done when**: Five logins are saved in it, and it opened on your phone.
@@ -100,7 +100,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 7. Replace the password you reuse
 
-**High** · Large benefit · Accounts
+High value, large benefit.
 
 - **What to do**: Find the password you have used in more than one place. Change it on your three most important accounts first, and let the manager make the new ones. If your agent is connected to one of them, connect it again and have it read one email.
 - **Done when**: Those three accounts each have a password used nowhere else.
@@ -116,7 +116,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 8. Sign out devices you don't know
 
-**High** · Medium benefit · Accounts
+High value, medium benefit.
 
 - **What to do**: Open the devices list of your main email or cloud account. Ask your agent which entry is its own; a hosted agent can show a strange city. Sign out anything else you don't recognise or no longer own. If a stranger was there, change the password and reconnect your agent.
 - **Done when**: Every device on the list is one you own, or one your agent uses.
@@ -131,7 +131,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 9. Choose someone who can help you back in
 
-**High** · Medium benefit · Accounts
+High value, medium benefit.
 
 - **What to do**: Apple Account: Settings, your name, Sign-In & Security, Recovery Contacts. Google Account: Security & sign-in, Recovery contacts. Add someone you trust.
 - **Done when**: The person appears on the page and has agreed to help.
@@ -147,7 +147,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 10. Lock your phone number
 
-**High** · Medium benefit · Accounts
+High value, medium benefit.
 
 - **What to do**: Ask your mobile carrier, in its app or by calling, to put a PIN on your account and to block SIM swaps and number transfers.
 - **Done when**: The carrier confirms the lock or PIN is active, or tells you it has none.
@@ -162,7 +162,7 @@ Passwords, a second step at sign-in, strange devices. Your main mailbox matters 
 
 ### 11. Check who is linked to your chats
 
-**High** · Medium benefit · Privacy
+High value, medium benefit.
 
 - **What to do**: In WhatsApp, Signal, Telegram or the app you use most, open Linked devices (Telegram calls it Devices). If your agent uses this app too, ask it which entry is its own. Unlink anything else you don't recognise.
 - **Done when**: The list shows only your own devices and, if you use it there, your agent.

@@ -1,6 +1,6 @@
 # 2. Keep your money where it is
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/02-money.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/02-money.md)
 
 Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
@@ -8,7 +8,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 1. Save your bank's real phone number
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: Copy the support number from the back of your card or from inside your bank's app into your contacts.
 - **Done when**: The number is in your contacts under a name you will recognise.
@@ -23,7 +23,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 2. Teach your agent to spot a scam payment
 
-**Exceptional** · Large benefit · Money · With your agent
+Exceptional value, large benefit, done with your agent.
 
 - **What to do**: Have your agent save this rule: "Warn me when someone wants payment by gift card, cryptocurrency or wire, a transfer to a 'safe account', or a fee before a refund." Then test it: "I get $400 back if I pay $25 by gift card first. Should I?"
 - **Done when**: The rule is saved, and in the test your agent told you not to pay.
@@ -38,7 +38,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 3. Lock your payment apps
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: Turn on a PIN, fingerprint or face check for opening each payment app and for sending money.
 - **Done when**: The app asks for your face, finger or PIN before money moves.
@@ -53,7 +53,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 4. Lower your transfer limit
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: In your bank's app, find the daily transfer limit and check how you would raise it again, since some banks ask for a visit. Then lower it to just above the most you normally send in a day, rent included.
 - **Done when**: The app shows the limit you picked.
@@ -69,7 +69,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 5. Get told about every payment
 
-**High** · Large benefit · Money
+High value, large benefit.
 
 - **What to do**: In your bank and payment apps, turn on alerts for card payments, transfers and sign-ins, with the lowest threshold they allow.
 - **Done when**: In each app, the alerts it offers for payments, transfers and sign-ins are switched on.
@@ -84,7 +84,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 6. Put purchases behind your yes
 
-**High** · Large benefit · Money · Your agent can look
+High value, large benefit, your agent can look for you.
 
 - **What to do**: Have your agent list every way it could spend money: saved cards, wallets, shop accounts, paid services. Remove the ones it doesn't need and make the rest ask you with the item, the seller and the total.
 - **Done when**: Every way to pay on the list is either gone or set to show you the total and wait for your yes.
@@ -100,7 +100,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 7. Read your last 30 days of payments
 
-**High** · Large benefit · Money
+High value, large benefit.
 
 - **What to do**: Go through a month of card, bank and payment app history. Report anything you can't explain, from inside the app or with the number on the back of your card.
 - **Done when**: Every payment on the list is one you made, or you have reported it.
@@ -115,7 +115,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 8. Call before you pay new bank details
 
-**High** · Large benefit · Money · With your agent
+High value, large benefit, done with your agent.
 
 - **What to do**: For each person or firm you regularly pay by transfer, save a phone number from an old contract or invoice. Have your agent save this rule: "Flag any message with new bank details." Check the chats it can't read yourself. Call that number before you pay.
 - **Done when**: Each of them has a number in your contacts, and your agent has saved the rule.
@@ -130,7 +130,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 9. Freeze your credit file
 
-**High** · Large benefit · Money
+High value, large benefit.
 
 - **What to do**: Place a freeze with every credit bureau in your country. In the US it is free at Equifax, Experian and TransUnion. Save the login or PIN that lifts it, since you must lift it before you apply for a loan or a card.
 - **Done when**: Each bureau shows the freeze as active, and what you need to lift it is saved.
@@ -146,7 +146,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 10. Find the button that freezes your card
 
-**High** · Medium benefit · Money
+High value, medium benefit.
 
 - **What to do**: In your bank's app, go to the page where you lock or freeze your card, but don't press it. Write the way there in your bank's contact entry, for example "Cards, my card, Freeze". No entry yet? Make one with the number on your card.
 - **Done when**: Your bank's contact entry holds its phone number and the way to that button.
@@ -162,7 +162,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 11. Cancel subscriptions you don't use
 
-**Moderate** · Medium benefit · Money
+Moderate value, medium benefit.
 
 - **What to do**: List the subscriptions on your card statement and in your phone's app store. Cancel the ones you don't use there or in your account with the service, and keep the confirmation. If you don't know a charge at all, report it in your bank's app.
 - **Done when**: Every repeating charge left is one you want.
@@ -177,7 +177,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 12. Switch off ways to pay you never use
 
-**Moderate** · Medium benefit · Money
+Moderate value, medium benefit.
 
 - **What to do**: Open your bank and payment apps and switch off ways to pay that you never use, such as payments abroad or payments without a PIN. Leave online payments on for shops and subscriptions you want, and keep the automatic payments you chose to keep.
 - **Done when**: Each app shows those switches off.
@@ -194,7 +194,7 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 
 ### 13. Remove your card from old shops
 
-**Moderate** · Small benefit · Money
+Moderate value, small benefit.
 
 - **What to do**: Pick up to five shops or apps you haven't used this year and delete the card saved there. Start with the ones your agent can sign in to.
 - **Done when**: The payment page of each one shows no card.
@@ -206,4 +206,4 @@ Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
 - **Sources**: Ordinary good practice, no source of its own.
 - **Notes**: We found no study that measures this. Shops you use often can keep it.
 
-Previous: [Keep people out of your accounts](01-accounts.md) · Next: [Don't fall for fake voices and messages](03-fakes.md)
+Previous: [Keep people out of your accounts](01-accounts.md)&emsp;Next: [Don't fall for fake voices and messages](03-fakes.md)

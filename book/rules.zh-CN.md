@@ -1,6 +1,6 @@
 # 评级规则
 
-[全部章节](../README.zh-CN.md) · [English](rules.md)
+[全部章节](../README.zh-CN.md)&emsp;[English](rules.md)
 
 每条都写明花掉什么、换回什么、依据有多硬。计算在 [`tools/guide.py`](../tools/guide.py) 里，这里说的是同一套规则。
 

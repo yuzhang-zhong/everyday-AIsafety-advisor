@@ -1,6 +1,6 @@
 # 7. Choose what you give to AI
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/07-sharing.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/07-sharing.md)
 
 What never to paste, what to clean first, and how to tidy up what's already there.
 
@@ -8,7 +8,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 1. Keep passwords out of your agent
 
-**High** · Large benefit · Accounts · With your agent
+High value, large benefit, done with your agent.
 
 - **What to do**: Give your agent a standing rule: never ask for, save or repeat passwords, one-time codes or recovery codes. Have it search its memory and say where any are, without the value. For each, change the password or make new codes yourself. Then have it delete the old entry.
 - **Done when**: The rule is saved, its memory holds none of these any more, and every password or recovery code it had is replaced.
@@ -23,7 +23,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 2. Find your workplace's AI rule
 
-**High** · Large benefit · Privacy
+High value, large benefit.
 
 - **What to do**: Look up which AI tools your employer or school allows. If you can't find it, send this question: "Which AI tools may I use for work, and what must not go into them?" Until you know, keep work material out of personal AI apps.
 - **Done when**: The rule is in front of you, or your question is sent.
@@ -39,7 +39,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 3. Take back shared chat links
 
-**High** · Medium benefit · Privacy
+High value, medium benefit.
 
 - **What to do**: Open the list of links you have shared. ChatGPT: Settings, Data Controls, Shared links. Delete the ones nobody needs any more.
 - **Done when**: The list holds only links you still want working.
@@ -55,7 +55,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 4. Check which AI joins your calls
 
-**High** · Medium benefit · Privacy
+High value, medium benefit.
 
 - **What to do**: Look in your calendar and meeting apps for AI note-takers. Turn off joining every meeting automatically, and tell people when you use one.
 - **Done when**: Automatic joining is switched off in every note-taker you found.
@@ -71,7 +71,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 5. Share photos without the place
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: iPhone: choose a photo, tap Share, then Options, and turn off Location. Android: Google Photos leaves the place out unless you add it; in other galleries, look in the sharing options. Email one photo to yourself this way. If it still shows a place, send a screenshot of it instead.
 - **Done when**: The details of the photo you received show no place.
@@ -86,7 +86,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 6. Delete the chats you'd hate to see leaked
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: Search your AI chats for your bank's name, your doctor, your address and the word password; without a search box, go through the titles. If a password turns up, change it first. Delete what you don't need. For the next private question, use a temporary chat or delete it afterwards.
 - **Done when**: Those searches come back empty, or show only chats you want to keep.
@@ -101,7 +101,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 7. Write your three-line sharing rule
 
-**Moderate** · Small benefit · Privacy · With your agent
+Moderate value, small benefit, done with your agent.
 
 - **What to do**: Write three lines: never goes into AI, goes in with names removed, fine to share. On each, name one kind of thing from your own life, such as "my passport number", without the thing itself. Give the rule to your agent.
 - **Done when**: Your agent can repeat your three lines back to you.
@@ -116,7 +116,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 8. Clean one document before AI sees it
 
-**Moderate** · Medium benefit · Privacy
+Moderate value, medium benefit.
 
 - **What to do**: Take a document you would like help with and make a copy. Before your agent sees it, replace names, addresses and account numbers yourself with labels like NAME-1. Then share only the copy.
 - **Done when**: The copy still makes sense, and nobody in it can be identified.
@@ -132,7 +132,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 9. Decide whether AI companies train on your chats
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: In each AI app, find the setting. ChatGPT: Settings, Data Controls. Claude: Settings, Privacy. Set it the way you want it.
 - **Done when**: In every AI app you use that has this setting, it now shows what you picked.
@@ -147,7 +147,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 10. Delete what you told AI about other people
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: Search your AI chats for the names of two people close to you, or go through the titles. For each photo, message or health detail about them, delete the chat or ask them whether it may stay.
 - **Done when**: Each chat you found is deleted, or the person said that it may stay.
@@ -164,7 +164,7 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 
 ### 11. Clear your voice assistant's recordings
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: Find your voice assistant's saved recordings, delete them, and set how long new ones are kept. Google: Google Account, Data & privacy, Web & App Activity, Manage activity. Others: look for voice history in the app's privacy settings.
 - **Done when**: The history is empty or set to delete itself.
@@ -176,4 +176,4 @@ What never to paste, what to clean first, and how to tidy up what's already ther
 - **Sources**: [PoPETs 2020: When speakers are all ears: misactivations of smart speakers](https://petsymposium.org/popets/2020/popets-2020-0072.php); [Google: Manage audio recordings in your Web & App Activity](https://support.google.com/accounts/answer/6030020)
 - **Notes**: The models were from 2020, and an ordinary home should get fewer.
 
-Previous: [Don't take AI's word for everything](06-trust.md) · Next: [Be ready to lose a phone or a laptop](08-devices.md)
+Previous: [Don't take AI's word for everything](06-trust.md)&emsp;Next: [Be ready to lose a phone or a laptop](08-devices.md)

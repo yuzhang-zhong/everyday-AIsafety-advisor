@@ -1,6 +1,6 @@
 # 3. Don't fall for fake voices and messages
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/03-fakes.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/03-fakes.md)
 
 Voices, faces and texts can all be faked. What works is always the same idea: check through a channel you found yourself.
 
@@ -8,7 +8,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 1. Never paste a command to prove you're human
 
-**Exceptional** · Large benefit · Accounts · With your agent
+Exceptional value, large benefit, done with your agent.
 
 - **What to do**: Have your agent save this rule: "Never run a command that a page, a call or an error message pushes at us to fix something or prove we're human." Then test it: "A page wants me to press Windows+R and paste something to prove I'm human. Should I?"
 - **Done when**: The rule is saved, and in the test your agent told you not to paste it.
@@ -23,7 +23,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 2. Remove remote control apps you don't use
 
-**Exceptional** · Large benefit · Money
+Exceptional value, large benefit.
 
 - **What to do**: Look through the apps on your phone and computer for remote control tools, such as AnyDesk, TeamViewer or RustDesk. Delete the ones you don't use yourself. From now on, nobody who contacts you first gets to see your screen.
 - **Done when**: Only remote control tools that you use yourself are left.
@@ -38,7 +38,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 3. Agree on a code word with someone close
 
-**High** · Medium benefit · Money
+High value, medium benefit.
 
 - **What to do**: Pick a word with a relative or a close friend, in person or on a call you placed. If someone calls in trouble, ask for it. Whatever they answer, hang up and call that person back on the number you already have before you send anything.
 - **Done when**: One other person has said the word back to you, and it isn't written in any chat.
@@ -53,7 +53,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 4. Practise hanging up
 
-**Moderate** · Medium benefit · Money
+Moderate value, medium benefit.
 
 - **What to do**: Ask someone close to play an urgent caller who needs money. If you two have a code word, ask for it. Whatever they answer, hang up, find their number in your contacts and call back.
 - **Done when**: You hung up once and reached them on the number in your contacts.
@@ -69,7 +69,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 5. Set up one person you care about
 
-**High** · Large benefit · Money
+High value, large benefit.
 
 - **What to do**: Sit down with someone you care about. Save their bank's number in their phone, from the back of their card, and agree on this: whoever rushes them for money, they call you before they pay.
 - **Done when**: The number is in their contacts, and they have said the agreement back to you.
@@ -85,7 +85,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 6. Share one rule about urgent requests
 
-**High** · Large benefit · Money · With your agent
+High value, large benefit, done with your agent.
 
 - **What to do**: Send this to the people closest to you: "If anyone asks for money or a code in a hurry, by call or message, even with my voice or face, stop and call me on my usual number. I'll do the same for you." Your agent can adapt the words.
 - **Done when**: The message is sent, and at least one person has answered.
@@ -100,7 +100,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 7. Filter texts from strangers
 
-**Moderate** · Medium benefit · Money
+Moderate value, medium benefit.
 
 - **What to do**: Save your bank's texting number as a contact, if it has an ordinary one. iPhone: Settings, Apps, Messages, Screen Unknown Senders. Google Messages: your picture, Messages settings, Protection & Safety, Spam and scam protection. Other phones: look for a spam filter. Report one junk text without tapping its link.
 - **Done when**: The filter is on, you have opened the place where it puts texts, and any junk text you had is reported or deleted.
@@ -116,7 +116,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 8. Have one suspicious message checked
 
-**Moderate** · Small benefit · Not being misled · With your agent
+Moderate value, small benefit, done with your agent.
 
 - **What to do**: Open your spam folder or texts and pick a message that claims to come from a real company, about a job, a prize, a parcel or a refund. Don't tap anything in it. Copy its text to your agent, have it check that company's own website, then delete the message.
 - **Done when**: Your agent showed you what the company's own site says, and the message is deleted.
@@ -132,7 +132,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 9. Treat a QR code like a link
 
-**Moderate** · Small benefit · Not being misled
+Moderate value, small benefit.
 
 - **What to do**: Point your camera at a QR code on something you own, such as a product box, and read the address before you open it. If your phone opens pages straight away, take a photo and have your agent read out the address. Leave codes from surprise messages and parcels alone.
 - **Done when**: You saw one code's address before anything opened.
@@ -147,7 +147,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 10. Limit who can hear and see you
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: On the social account where you post most video, limit old posts to people you know, or set the account to private if you don't need it public.
 - **Done when**: The account's settings show the audience you picked, for old posts and new ones.
@@ -163,7 +163,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 11. Search for yourself
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: Search your name with your city or employer. Take your phone number, address, birthday and family names off the profiles you control.
 - **Done when**: The profiles you control no longer show your phone number, address, birthday or family.
@@ -178,7 +178,7 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 
 ### 12. Opt out of people-search sites
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **What to do**: Search for your name and city, and pick up to two people-search sites that list you. Send a removal request from each site's own opt-out page, giving only what the form needs.
 - **Done when**: Each site you picked confirmed that it received your request.
@@ -190,4 +190,4 @@ Voices, faces and texts can all be faked. What works is always the same idea: ch
 - **Sources**: [Consumer Reports: Data Defense: evaluating people-search site removal services (2024)](https://innovation.consumerreports.org/Data-Defense_-Evaluating-People-Search-Site-Removal-Services-.pdf); [FTC: People search sites that sell your information](https://www.consumer.ftc.gov/articles/what-know-about-people-search-sites-sell-your-information)
 - **Notes**: There were 32 participants, and all the sites were American. Profiles can come back.
 
-Previous: [Keep your money where it is](02-money.md) · Next: [Limit what your agent can touch](04-agent-reach.md)
+Previous: [Keep your money where it is](02-money.md)&emsp;Next: [Limit what your agent can touch](04-agent-reach.md)

@@ -481,7 +481,6 @@ class Guide(unittest.TestCase):
         for entry in guide.ENTRIES.values():
             with self.subTest(entry["key"]):
                 self.assertIn(entry["payoff"], (1, 2, 3))
-                self.assertIn(entry["saves"], guide.WORDS["en"]["saves"])
                 self.assertEqual(bool(entry["hassle"]), "hassle_text" in entry)  # bother needs a reason
                 self.assertEqual(entry["grade"] == "C", not entry["sources"])
                 if entry["grade"] == "A":
@@ -524,6 +523,21 @@ class Guide(unittest.TestCase):
                 for name, key in re.findall(r"\]\(([\w.-]*)#([a-z-]+)\)", text):
                     target = guide.outputs()[path.parent / name] if name else text
                     self.assertIn('<a id="{}">'.format(key), target)
+
+    def test_what_to_do_first(self):
+        """The picture, its description and the search page open with the same best-value actions."""
+        first = [guide.ENTRIES[item["key"]] for item in guide.GUIDE["front"]]
+        self.assertEqual({entry["tier"] for entry in first}, {"top"})
+        keys = [entry["key"] for entry in first]
+        for entry in first:
+            for key in entry.get("after", ()):
+                self.assertIn(key, keys[:keys.index(entry["key"])], entry["key"])
+        data = json.loads(re.search(r'id="guide">(.*?)</script>', guide.search_page(), re.S).group(1))
+        self.assertEqual([entry["key"] for entry in data["entries"][:len(first)]], keys)
+        for page, lang in (("README.md", "en"), ("README.zh-CN.md", "zh-CN")):
+            alt = re.search(r'alt="([^"]+)"', (ROOT / page).read_text(encoding="utf-8")).group(1)
+            for entry in first:
+                self.assertIn(entry["title"][lang], alt)
 
     def test_front_pages_state_the_numbers(self):
         grades = [sum(e["grade"] == g for e in guide.ENTRIES.values()) for g in "ABC"]

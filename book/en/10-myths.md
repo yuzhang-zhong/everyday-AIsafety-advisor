@@ -1,6 +1,6 @@
 # 10. Advice you can drop
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/10-myths.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/10-myths.md)
 
 Safety advice that everyone repeats and the evidence doesn't support. Spend the time on the other chapters.
 
@@ -8,7 +8,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 1. "Text codes aren't safe, so skip them": switch them on if that's all there is
 
-**Exceptional** · Large benefit · Accounts
+Exceptional value, large benefit.
 
 - **Cost**: You wait for one text when you sign in.
 - **In plain words**: Texts are the weakest second step, and still far better than none.
@@ -21,7 +21,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 2. "Look at the hands and you'll spot the fake": ask the person instead
 
-**Exceptional** · Large benefit · Not being misled
+Exceptional value, large benefit.
 
 - **Cost**: You save yourself the tutorials.
 - **In plain words**: There are plenty of articles about counting fingers. AI gets better every month, and your eyes don't.
@@ -34,7 +34,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 3. "A padlock means it's real": read the address and not the lock
 
-**Exceptional** · Large benefit · Not being misled
+Exceptional value, large benefit.
 
 - **Cost**: One more look at the address.
 - **In plain words**: The lock says that nobody is listening on the way. It doesn't say who is at the other end. Scam sites have one too.
@@ -47,7 +47,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 4. "Scams have typos": check it however well it's written
 
-**Exceptional** · Large benefit · Not being misled
+Exceptional value, large benefit.
 
 - **Cost**: You can no longer judge at a glance.
 - **In plain words**: Scams written by AI have no typos, and they know your name and your company.
@@ -60,7 +60,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 5. "Change your password every three months": wait until you suspect a leak
 
-**High** · Medium benefit · Time
+High value, medium benefit.
 
 - **Cost**: One recurring chore less.
 - **In plain words**: People who are made to change it add a 1 to the old one. Whoever knows the old one guesses the new one.
@@ -73,7 +73,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 6. "I've done the training, I won't fall for it": change the settings too
 
-**High** · Medium benefit · Not being misled
+High value, medium benefit.
 
 - **Cost**: No time, only a change of mind.
 - **In plain words**: Everyone is tired or rushed at some point. A second step at sign-in and a transfer limit never are.
@@ -86,7 +86,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 7. "It needs capitals, digits and symbols": make it longer instead
 
-**High** · Medium benefit · Time
+High value, medium benefit.
 
 - **Cost**: No more memorising "P@ssw0rd!".
 - **In plain words**: P@ssw0rd looks complicated, and guessing programs try it in the first round. Four unrelated words are longer and easier to remember.
@@ -99,7 +99,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 8. "Incognito hides me": it only leaves no trace on this computer
 
-**Moderate** · Small benefit · Privacy
+Moderate value, small benefit.
 
 - **Cost**: None.
 - **In plain words**: The site, your employer's network and your provider still see you. It hides things from the next person at this computer.
@@ -112,7 +112,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 9. "Public Wi-Fi will rob you": most of the time it's fine
 
-**Moderate** · Small benefit · Time
+Moderate value, small benefit.
 
 - **Cost**: You don't need a VPN for a cup of coffee.
 - **In plain words**: It used to be risky. Today nearly all sites and apps encrypt, so the person next to you can't read along.
@@ -125,7 +125,7 @@ Safety advice that everyone repeats and the evidence doesn't support. Spend the 
 
 ### 10. "Public chargers steal your data": nobody can show a real case
 
-**Moderate** · Small benefit · Time
+Moderate value, small benefit.
 
 - **Cost**: You can leave the special cable at home.
 - **In plain words**: The story has gone round for over ten years, one old report quoting another.

@@ -1,6 +1,6 @@
 # 9. Get ready for the bad day
 
-[All chapters](../../README.md) · [How entries are rated](../rules.md) · [简体中文](../zh-CN/09-incident.md)
+[All chapters](../../README.md)&emsp;[How entries are rated](../rules.md)&emsp;[简体中文](../zh-CN/09-incident.md)
 
 Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
@@ -10,7 +10,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 1. Learn how to stop your agent
 
-**In order** · Large benefit · Control of your agent · With your agent
+Do these in order, large benefit, done with your agent.
 
 - **What to do**: Give your agent something long and harmless to do, and stop it halfway. Then find the page where you disconnect the accounts it uses. Write both places on a sheet of paper. That sheet is the start of your emergency card.
 - **Done when**: You stopped it once, and both places are on the sheet.
@@ -25,7 +25,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 2. Check how you'd get back into your email
 
-**In order** · Large benefit · Accounts
+Do these in order, large benefit.
 
 - **What to do**: In a private window, open your main email's sign-in page, then "Forgot password" or "Try another way". Read the options, choose nothing, close it. If all need your phone, make backup codes. Not offered? Add a recovery email. Neither? Ask your carrier how you'd get your number back.
 - **Done when**: You have backup codes on paper, or another second step that works without your phone. If your email offers neither, you have a recovery mailbox, or your carrier's way to restore your number written down.
@@ -41,7 +41,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 3. Write your one-page emergency card
 
-**In order** · Large benefit · Money · With your agent
+Do these in order, large benefit, done with your agent.
 
 - **What to do**: Take the sheet that says how to stop your agent and where to disconnect its accounts, or write those two on a new one. Add your email's recovery page and the support numbers of your bank, your payment apps and your carrier. Write the numbers by hand.
 - **Done when**: All of these are on the paper, and it lies where you'd look without your phone.
@@ -57,7 +57,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 4. Find where your country takes fraud reports
 
-**In order** · Medium benefit · Money · Your agent can look
+Do these in order, medium benefit, your agent can look for you.
 
 - **What to do**: Have your agent look up the official fraud reporting service where you live and check it on a government website. Its incident guide lists some to start from. Write it on your emergency card, or start the card with it.
 - **Done when**: The website or number is on your emergency card.
@@ -73,7 +73,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 5. Lock your phone from somewhere else
 
-**In order** · Large benefit · Privacy
+Do these in order, large benefit.
 
 - **What to do**: On another device, open the page that finds your phone. iPhone: sign in at iCloud.com/find, tap your phone and stop when you see the lost mode option. Android: turn on Remote Lock in Theft protection, open android.com/lock and stop before entering your number. Sign out if the device isn't yours.
 - **Done when**: You saw that page on another device, and the feature is switched on in your phone.
@@ -89,7 +89,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 6. Choose a clean second device
 
-**In order** · Medium benefit · Accounts
+Do these in order, medium benefit.
 
 - **What to do**: Choose the device you would use to change passwords if your main one were infected: a tablet, a partner's laptop, a family member's phone. Ask its owner, install any waiting updates, and write it on your emergency card.
 - **Done when**: Its owner said yes, it is up to date, and it is on your card.
@@ -105,7 +105,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 7. List who to warn
 
-**In order** · Medium benefit · Money
+Do these in order, medium benefit.
 
 - **What to do**: On your emergency card, write three people a thief would message first if they had your account, and another way to reach each one.
 - **Done when**: Three names are on your card, each with a second way to reach them.
@@ -121,7 +121,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 8. Practise keeping evidence
 
-**In order** · Medium benefit · Money · With your agent
+Do these in order, medium benefit, done with your agent.
 
 - **What to do**: Add to your emergency card what to save when something looks wrong: dates, amounts, account names, message screenshots, transaction numbers, but no passwords or codes. Then practise on any message: take a screenshot that shows the sender and the date.
 - **Done when**: The list is on your card, and your screenshot shows who wrote and when.
@@ -137,7 +137,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 9. Rehearse the first minutes after a scam
 
-**In order** · Large benefit · Money · With your agent
+Do these in order, large benefit, done with your agent.
 
 - **What to do**: Tell your agent: "This is practice, so do nothing real. I just sent money to a scammer. What now?" Follow its steps, but call and submit nothing. Open a past payment in your bank or payment app, find where to report it, stop, and note the way on your card.
 - **Done when**: Your card has the bank's number and the way to report a payment.
@@ -153,7 +153,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 10. Walk through a hijacked agent
 
-**In order** · Medium benefit · Control of your agent · With your agent
+Do these in order, medium benefit, done with your agent.
 
 - **What to do**: Act as if your agent had sent messages you didn't ask for. Open each place, without changing anything: where you stop it, disconnect its accounts, replace its keys and read its log. Write on your card how to get there, or whom to contact if a company runs it.
 - **Done when**: Your card has a line for each of the four: how to get there, or whom to contact.
@@ -169,7 +169,7 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 
 ### 11. Choose what to keep doing
 
-**In order** · Small benefit · Control of your agent · With your agent
+Do these in order, small benefit, done with your agent.
 
 - **What to do**: Ask your agent for your totals. Pick one postponed action, or a skipped one that applies now, and put it in your calendar for a day this week. None left? Pick one to practise again. Then choose: a message whenever a check-up is due, or one a week.
 - **Done when**: That action is in your calendar, and your agent's reminder runs at the rhythm you picked.
@@ -180,4 +180,4 @@ Practise while nothing is wrong. In the order you'd prepare them, not by value.
 - **Sources**: Ordinary good practice, no source of its own.
 - **Notes**: You needn't do them all. Start with the entries rated exceptional.
 
-Previous: [Be ready to lose a phone or a laptop](08-devices.md) · Next: [Advice you can drop](10-myths.md)
+Previous: [Be ready to lose a phone or a laptop](08-devices.md)&emsp;Next: [Advice you can drop](10-myths.md)
