@@ -5,7 +5,7 @@
 **账户、钱、隐私和 AI Agent，先做哪几件最划算。**<br>
 110 条建议，每条写明时间、收益和证据。
 
-[在浏览器里搜](#怎么读)&emsp;[按问题找章节](#按问题找章节)&emsp;[正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)&emsp;[让 Agent 每天带你做一条](#让-agent-每天带你做一条)
+[在浏览器里搜](https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=zh)&emsp;[按问题找章节](#按问题找章节)&emsp;[正在出事，怎么办](skills/everyday-aisafety-advisor/references/incident.zh-CN.md)&emsp;[让 Agent 每天带你做一条](#让-agent-每天带你做一条)
 
 [English](README.md)&emsp;**简体中文**
 
@@ -60,7 +60,7 @@
 ## 怎么读
 
 - **在线翻：** 点上面的章节。每章大致按性价比从高到低排，要先做的排在前面；第 9 章按准备的先后排。
-- **搜索和筛选：** 打开 [`index.html`](index.html)，点右上角的下载按钮，存下来双击就能用，不用联网。可以按章节、时间和证据筛，中英文都有。
+- **搜索和筛选：** 打开[检索页](https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=zh)，可以按章节、时间和证据筛，中英文都有。想离线用，就下载 [`index.html`](index.html)，双击打开。
 
 ## 性价比和证据怎么定
 

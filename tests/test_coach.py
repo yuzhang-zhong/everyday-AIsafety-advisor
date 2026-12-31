@@ -539,6 +539,11 @@ class Guide(unittest.TestCase):
             for entry in first:
                 self.assertIn(entry["title"][lang], alt)
 
+    def test_front_pages_link_the_search_page(self):
+        for page, lang in (("README.md", "en"), ("README.zh-CN.md", "zh")):
+            links = set(re.findall(r"\]\((https://yuzhang-zhong\.github\.io/[^)]*)\)", (ROOT / page).read_text(encoding="utf-8")))
+            self.assertIn("{}?lang={}".format(guide.PAGES, lang), links)
+
     def test_front_pages_state_the_numbers(self):
         grades = [sum(e["grade"] == g for e in guide.ENTRIES.values()) for g in "ABC"]
         top = sum(e["tier"] == "top" and "do" in e for e in guide.ENTRIES.values())

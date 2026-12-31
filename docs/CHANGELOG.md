@@ -7,7 +7,7 @@ The repository is now also a handbook, How to Stay Safe (高性价比安全指�
 - Ten chapters in English and Chinese. Each entry states its cost, its benefit, an evidence grade from A to C and what the evidence doesn't show.
 - 27 added sources, most of them studies and measurements, opened on 31 December 2026.
 - A new chapter of ten common pieces of safety advice that the evidence doesn't support.
-- `index.html` searches and filters all of it, online or offline, from one file.
+- A [search page](https://yuzhang-zhong.github.io/how-to-stay-safe/) with filters for chapter, time and evidence. It is one file, `index.html`, so it also works offline. `tools/publish.py` puts it on the website, and a check compares the two.
 - The guide takes what to do from the skill's own `actions.json`, so there is one text to maintain. Value tiers and order are computed.
 
 ## 1.2.1 (2026-12-23)

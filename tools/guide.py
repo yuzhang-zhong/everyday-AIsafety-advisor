@@ -15,7 +15,7 @@ BOOK = ROOT / "book"
 CATALOG = json.loads((ROOT / "skills" / "everyday-aisafety-advisor" / "references" / "actions.json").read_text(encoding="utf-8"))
 GUIDE = json.loads((BOOK / "guide.json").read_text(encoding="utf-8"))
 SOURCES = {**CATALOG["sources"], **GUIDE["sources"]}
-PAGES = "https://yuzhang-zhong.github.io/everyday-AIsafety-advisor/"
+PAGES = "https://yuzhang-zhong.github.io/how-to-stay-safe/"
 
 WORDS = {
     "en": {
