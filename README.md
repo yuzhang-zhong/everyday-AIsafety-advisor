@@ -5,7 +5,7 @@
 **What to do first to protect your accounts, money, privacy and AI agent.**<br>
 110 entries. Each one gives the time it takes, what you get and how good the evidence is.
 
-[Search it in your browser](#how-to-read-it)&emsp;[Find your chapter](#find-your-chapter)&emsp;[Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md)&emsp;[One a day with your agent](#one-a-day-with-your-agent)
+[Search it in your browser](https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=en)&emsp;[Find your chapter](#find-your-chapter)&emsp;[Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md)&emsp;[One a day with your agent](#one-a-day-with-your-agent)
 
 **English**&emsp;[简体中文](README.zh-CN.md)
 
@@ -60,7 +60,7 @@ The full entry also says when it counts as done, explains it in plain words and 
 ## How to read it
 
 - **Here on GitHub:** open a chapter above. Each one runs from the best value to the least, except where one entry has to come before another; chapter 9 follows the order of preparation.
-- **Search and filter:** open [`index.html`](index.html), press the download button at the top right, and double-click the saved file. It works offline, in English and Chinese, with filters for chapter, time and evidence.
+- **Search and filter:** use the [search page](https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=en), in English and Chinese, with filters for chapter, time and evidence. To keep it offline, download [`index.html`](index.html) and double-click it.
 
 ## How value and evidence are rated
 

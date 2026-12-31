@@ -16,6 +16,7 @@ The 100 actions cover ten areas: the first ten days, what the agent can reach, w
 - [8. Be ready to lose a phone or a laptop](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/08-devices.md): Updates, locks, backups, and what to do with old devices.
 - [9. Get ready for the bad day](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/09-incident.md): Practise while nothing is wrong. In the order you'd prepare them, not by value.
 - [10. Advice you can drop](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/10-myths.md): Safety advice that everyone repeats and the evidence doesn't support. Spend the time on the other chapters.
+- [Search page](https://yuzhang-zhong.github.io/how-to-stay-safe/): all 110 entries, with filters for chapter, time and evidence
 - [How entries are rated](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/rules.md): cost, benefit, value tiers and evidence grades
 - [中文版](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.zh-CN.md)
 
