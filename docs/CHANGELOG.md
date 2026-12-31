@@ -1,5 +1,15 @@
 # Changelog
 
+## The guide, first edition (2026-12-31)
+
+The repository is now also a handbook, How to Stay Safe (高性价比安全指南). The skill, its 100 actions, the install commands and your progress stay as they were, at version 1.2.1.
+
+- Ten chapters in English and Chinese. Each entry states its cost, its benefit, an evidence grade from A to C and what the evidence doesn't show.
+- 27 added sources, most of them studies and measurements, opened on 31 December 2026.
+- A new chapter of ten common pieces of safety advice that the evidence doesn't support.
+- `index.html` searches and filters all of it, online or offline, from one file.
+- The guide takes what to do from the skill's own `actions.json`, so there is one text to maintain. Value tiers and order are computed.
+
 ## 1.2.1 (2026-12-23)
 
 - "Look before you install a skill" now says why with a real case: the fake skills that JFrog found on skills.sh in December 2026. The action itself, its place in the order and your progress stay the same.

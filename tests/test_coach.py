@@ -24,6 +24,7 @@ def load(name, path):
 
 coach = load("coach", SKILL / "scripts" / "coach.py")
 build = load("build", ROOT / "tools" / "build.py")
+guide = build.guide
 CATALOG, ACTIONS = coach.load_catalog()
 KEYS = [action["key"] for action in ACTIONS]
 DAY = date(2027, 1, 1)
@@ -468,6 +469,91 @@ class Catalog(unittest.TestCase):
     def test_generated_files_are_current(self):
         for path, text in build.outputs().items():
             self.assertEqual(path.read_text(encoding="utf-8"), text, "run: python tools/build.py")
+
+
+class Guide(unittest.TestCase):
+    def test_every_action_is_in_the_book_once(self):
+        placed = [entry["key"] for chapter in guide.CHAPTERS for entry in chapter["entries"]]
+        self.assertEqual(sorted(placed), sorted(KEYS + [myth["key"] for myth in guide.GUIDE["myths"]]))
+        self.assertEqual(set(guide.GUIDE["entries"]), set(KEYS))
+
+    def test_ratings_have_their_reasons(self):
+        for entry in guide.ENTRIES.values():
+            with self.subTest(entry["key"]):
+                self.assertIn(entry["payoff"], (1, 2, 3))
+                self.assertEqual(bool(entry["hassle"]), "hassle_text" in entry)  # bother needs a reason
+                self.assertEqual(entry["grade"] == "C", not entry["sources"])
+                if entry["grade"] == "A":
+                    self.assertRegex(entry["gain"]["en"], r"\d")
+                self.assertEqual(len(set(entry["sources"])), len(entry["sources"]))
+                for field in ("gain", "note", "hassle_text"):
+                    if field in entry:
+                        self.assertRegex(entry[field]["zh-CN"], r"[\u4e00-\u9fff]")
+                        self.assertNotRegex(entry[field]["en"], r"[\u4e00-\u9fff\u2014]")
+                        digits = [sorted(re.findall(r"\d+\.\d+", entry[field][lang])) for lang in ("en", "zh-CN")]
+                        if "亿" not in entry[field]["zh-CN"] and "万" not in entry[field]["zh-CN"]:
+                            self.assertEqual(*digits)
+
+    def test_added_sources_are_used(self):
+        used = {s for e in guide.ENTRIES.values() for s in e["evidence"]}
+        self.assertLessEqual(set(guide.GUIDE["sources"]), used)
+        self.assertFalse(set(guide.GUIDE["sources"]) & set(CATALOG["sources"]))
+
+    def test_value(self):
+        for facts, tier in (((3, 5, False, False, 0), "top"), ((3, 10, False, False, 0), "top"), ((3, 10, False, True, 0), "high"),
+                            ((3, 20, True, True, 0), "fair"), ((2, 5, False, True, 0), "high"), ((2, 10, False, True, 0), "fair"), ((1, 0, False, False, 0), "fair")):
+            self.assertEqual(guide.value(*facts)[0], tier, facts)
+
+    def test_chapters_run_from_best_to_least(self):
+        """Only something that has to be done first may stand before an entry of better value."""
+        rank = {"top": 0, "high": 1, "fair": 2, "step": 0}
+        for chapter in guide.CHAPTERS:
+            keys = [entry["key"] for entry in chapter["entries"]]
+            needed = {key for entry in chapter["entries"] for key in entry.get("after", ())}
+            ranks = [rank[entry["tier"]] for entry in chapter["entries"] if entry["key"] not in needed]
+            self.assertEqual(ranks, sorted(ranks), chapter["key"])
+            for entry in chapter["entries"]:
+                for key in set(entry.get("after", ())) & set(keys):
+                    self.assertLess(keys.index(key), keys.index(entry["key"]))
+
+    def test_links_between_entries_resolve(self):
+        for path, text in guide.outputs().items():
+            if path.suffix == ".md":
+                self.assertNotRegex(text, r"\{[a-z-]+\}")
+                for name, key in re.findall(r"\]\(([\w.-]*)#([a-z-]+)\)", text):
+                    target = guide.outputs()[path.parent / name] if name else text
+                    self.assertIn('<a id="{}">'.format(key), target)
+
+    def test_what_to_do_first(self):
+        """The picture, its description and the search page open with the same best-value actions."""
+        first = [guide.ENTRIES[item["key"]] for item in guide.GUIDE["front"]]
+        self.assertEqual({entry["tier"] for entry in first}, {"top"})
+        keys = [entry["key"] for entry in first]
+        for entry in first:
+            for key in entry.get("after", ()):
+                self.assertIn(key, keys[:keys.index(entry["key"])], entry["key"])
+        data = json.loads(re.search(r'id="guide">(.*?)</script>', guide.search_page(), re.S).group(1))
+        self.assertEqual([entry["key"] for entry in data["entries"][:len(first)]], keys)
+        for page, lang in (("README.md", "en"), ("README.zh-CN.md", "zh-CN")):
+            alt = re.search(r'alt="([^"]+)"', (ROOT / page).read_text(encoding="utf-8")).group(1)
+            for entry in first:
+                self.assertIn(entry["title"][lang], alt)
+
+    def test_front_pages_state_the_numbers(self):
+        grades = [sum(e["grade"] == g for e in guide.ENTRIES.values()) for g in "ABC"]
+        top = sum(e["tier"] == "top" and "do" in e for e in guide.ENTRIES.values())
+        for page, lang, phrases in (
+            ("README.md", "en", ("{} are A, {} are B and {} are C".format(*grades), "{} actions are rated exceptional".format(top))),
+            ("README.zh-CN.md", "zh-CN", ("A 级 {} 条，B 级 {} 条，C 级 {} 条".format(*grades), "有 {} 件事评为".format(top))),
+        ):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            shown = guide.ENTRIES["screen-lock"]
+            for phrase in phrases + (shown["gain"][lang], shown["note"][lang], "{}. {}]".format(10, guide.CHAPTERS[9]["title"][lang])):
+                self.assertIn(phrase, text, page)
+            for chapter in guide.CHAPTERS:
+                row = next(line for line in text.splitlines() if line.startswith("| [{}. ".format(chapter["number"])))
+                self.assertIn(chapter["title"][lang], row)
+                self.assertTrue(row.endswith("| {} |".format(len(chapter["entries"]))), row)
 
 
 class Documents(unittest.TestCase):

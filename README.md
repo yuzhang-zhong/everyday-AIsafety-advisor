@@ -1,24 +1,95 @@
 <div align="center" markdown="1">
 
-# Everyday AI Safety Advisor
+# How to Stay Safe
 
-**Your personal agent becomes your daily AI safety coach.**<br>
-One small action a day, 100 in total. It checks its own permissions, tools and memory when you say yes, helps you with accounts, scams and backups, and remembers where you left off.
+**What to do first to protect your accounts, money, privacy and AI agent.**<br>
+110 entries. Each one gives the time it takes, what you get and how good the evidence is.
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-1f1d1a?style=flat-square)](skills/everyday-aisafety-advisor/SKILL.md)
-[![Tests](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B,_no_packages-b4532a?style=flat-square)](#what-does-it-need-and-what-does-it-store)
-[![MIT license](https://img.shields.io/badge/License-MIT-6f6a62?style=flat-square)](LICENSE)
+[Search it in your browser](#how-to-read-it)&emsp;[Find your chapter](#find-your-chapter)&emsp;[Something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md)&emsp;[One a day with your agent](#one-a-day-with-your-agent)
 
-[Install](#install) · [All 100 actions](skills/everyday-aisafety-advisor/references/actions.en.md) · [If something is wrong right now](skills/everyday-aisafety-advisor/references/incident.md) · [Questions](#questions)
-
-**English** · [简体中文](README.zh-CN.md)
+**English**&emsp;[简体中文](README.zh-CN.md)
 
 </div>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/hundred-days.phone.svg"><img src="docs/hundred-days.svg" width="100%" alt="The 100 actions as ten rows of ten marks, one row per area. Filled marks are actions the agent can look into itself, half-filled marks are done together, open marks are for the person alone, and a dotted ring means the action comes back for a check-up."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/start.phone.dark.svg"><source media="(max-width: 600px)" srcset="docs/start.phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/start.dark.svg"><img src="docs/start.svg" width="100%" alt="Start with these 7, 43 minutes in all: Lock down your main email 10 minutes; Test your recovery phone and email 5 minutes; Print your backup codes 5 minutes; Save your bank's real phone number 3 minutes; Lower your transfer limit 5 minutes; Make your screens lock themselves 5 minutes; Make sure you can undo its edits 10 minutes."></picture></p>
 
-## What a day looks like
+Safety advice is everywhere. The hard part is knowing which piece to do first, so this handbook puts cost and benefit side by side. Locking down your main email takes ten minutes, and in Microsoft's data on business accounts that kind of sign-in cut the risk of a break-in by 99.22%. Public chargers that steal your data have been in the news for over ten years, and nobody can show a real case, so you can let that one go.
+
+21 actions are rated exceptional: a large benefit for almost no effort. Starting with those is enough.
+
+## Start here
+
+| Your situation | Read first |
+| --- | --- |
+| You're being scammed, an account is gone, or your agent is acting up | The [incident guide](skills/everyday-aisafety-advisor/references/incident.md), step by step |
+| You have half an hour | The first four entries of [chapter 1](book/en/01-accounts.md), then [save your bank's real number](book/en/02-money.md#bank-number) |
+| You've just started using an AI agent | [Chapter 4](book/en/04-agent-reach.md), then [chapter 5](book/en/05-agent-input.md) |
+| You want to set things up for your parents | [Set up one person you care about](book/en/03-fakes.md#help-one-person), then agree on [the rule about urgent requests](book/en/03-fakes.md#call-back-rule) |
+| You want to know what you can skip | [Chapter 10: advice you can drop](book/en/10-myths.md) |
+
+## Find your chapter
+
+| Chapter | What it covers | Entries |
+| --- | --- | --- |
+| [1. Keep people out of your accounts](book/en/01-accounts.md) | Mail, two-step sign-in, passwords, signed-in devices, phone number | 11 |
+| [2. Keep your money where it is](book/en/02-money.md) | Payment alerts, transfer limits, freezes, subscriptions, new bank details | 13 |
+| [3. Don't fall for fake voices and messages](book/en/03-fakes.md) | Cloned voices, suspicious messages, QR codes, remote control, a code word | 12 |
+| [4. Limit what your agent can touch](book/en/04-agent-reach.md) | Permissions, folders, keys, spending limits, who may talk to it | 11 |
+| [5. Keep your agent from being led astray](book/en/05-agent-input.md) | Prompt injection, skills, tool servers, memory, scheduled jobs | 10 |
+| [6. Don't take AI's word for everything](book/en/06-trust.md) | Checking answers, undoing edits, approving commands, support numbers | 10 |
+| [7. Choose what you give to AI](book/en/07-sharing.md) | Passwords, work material, old chats, photo locations, recordings | 11 |
+| [8. Be ready to lose a phone or a laptop](book/en/08-devices.md) | Updates, screen locks, backups, theft protection, old devices | 11 |
+| [9. Get ready for the bad day](book/en/09-incident.md) | An emergency card, getting back into your mail, locking a lost phone, drills | 11 |
+| [10. Advice you can drop](book/en/10-myths.md) | Regular password changes, the padlock icon, public Wi-Fi, public chargers | 10 |
+
+## What an entry looks like
+
+From [chapter 8, entry 4](book/en/08-devices.md#screen-lock):
+
+> **Make your screens lock themselves**<br>
+> Exceptional value, large benefit.
+>
+> - **What to do**: Set your phone to lock within a minute and your computer within five, with a passcode of at least six digits.
+> - **Cost**: About 5 minutes, once. You unlock more often.
+> - **Benefit**: Whoever finds your phone can't open it. Use digits and not a pattern: after one look, bystanders got the pattern 64.2% of the time and a six-digit code 10.8%.
+> - **Evidence**: B, recommended or partly measured
+> - **Notes**: That was an online experiment with 1,173 people watching videos. Use your fingerprint or face, so you type the code less in public.
+
+The full entry also says when it counts as done, explains it in plain words and links its sources.
+
+## How to read it
+
+- **Here on GitHub:** open a chapter above. Each one runs from the best value to the least, except where one entry has to come before another; chapter 9 follows the order of preparation.
+- **Search and filter:** open [`index.html`](index.html), press the download button at the top right, and double-click the saved file. It works offline, in English and Chinese, with filters for chapter, time and evidence.
+
+## How value and evidence are rated
+
+**Value** is worked out from time, repetition, bother and the size of the benefit. A large benefit for almost no effort is exceptional.
+
+**Evidence** has three grades. Of the 110 entries, 11 are A, 90 are B and 9 are C:
+
+| Grade | Meaning |
+| --- | --- |
+| A | A figure from measurements, an experiment, a meta-analysis or official statistics on how often the thing happens, or how well the action works |
+| B | Recommended by a standards body, a public agency or the maker, or only partly measured |
+| C | Ordinary good practice without a source of its own |
+
+Hard public figures are rare in this field, which is why there are few As. The sums and the writing rules are in [how entries are rated](book/rules.md). Every source was opened, but nobody has yet read every paper in full by hand, so check the original before you cite it.
+
+## One a day with your agent
+
+If you'd rather not read a handbook, let your agent do it. This repository holds a skill, Everyday AI Safety Advisor, that takes the same 100 actions, gives you one a day and remembers where you left off. It works with OpenClaw, Hermes Agent, Claude Code and any agent that reads `SKILL.md`.
+
+| Agent | Command |
+|---|---|
+| OpenClaw | `git clone https://github.com/yuzhang-zhong/everyday-AIsafety-advisor`, then `openclaw skills install ./everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
+| Hermes Agent | `hermes skills install yuzhang-zhong/everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
+| Claude Code | `/plugin install everyday-aisafety-advisor --marketplace yuzhang-zhong/everyday-AIsafety-advisor` |
+| Any agent that reads `SKILL.md` | copy `skills/everyday-aisafety-advisor/` into its skills folder |
+
+Then say: **"Start my daily AI safety, 9 in the morning."** Your agent sets up its own reminder; the commands for each host are in [hosts.md](skills/everyday-aisafety-advisor/references/hosts.md).
+
+A day looks like this:
 
 > **Agent:** Five minutes today, and this one is about me. I can look at my own settings and list everything I may do without asking you, like sending messages or deleting files. If I misread something, having to ask first keeps the mistake small. Want me to check?
 >
@@ -33,20 +104,7 @@ One small action a day, 100 in total. It checks its own permissions, tools and m
 
 Say "done", "not now", "skip it", "another one" or "weekly is enough". If you go quiet, so does your agent: it drops to one message a week and then stops until you write.
 
-## Install
-
-| Agent | Command |
-|---|---|
-| OpenClaw | `git clone https://github.com/yuzhang-zhong/everyday-AIsafety-advisor`, then `openclaw skills install ./everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
-| Hermes Agent | `hermes skills install yuzhang-zhong/everyday-AIsafety-advisor/skills/everyday-aisafety-advisor` |
-| Claude Code | `/plugin install everyday-aisafety-advisor --marketplace yuzhang-zhong/everyday-AIsafety-advisor` |
-| Any agent that reads `SKILL.md` | copy `skills/everyday-aisafety-advisor/` into its skills folder |
-
-Then say: **"Start my daily AI safety, 9 in the morning."** Your agent sets up its own reminder; the commands for each host are in [hosts.md](skills/everyday-aisafety-advisor/references/hosts.md).
-
-## The first ten days
-
-Many people stop early, so the biggest gains come first.
+The first ten days carry the biggest gains:
 
 1. Lock down your main email
 2. See what your agent can do without asking
@@ -59,16 +117,12 @@ Many people stop early, so the biggest gains come first.
 9. Protect your phone against a thief who knows the passcode
 10. Learn how to stop your agent
 
-After that come nine areas with ten actions each: what your agent can reach, what it reads and installs, accounts, money, fake voices and messages, devices and backups, what you share with AI, trusting what AI says and does, and what to do when something goes wrong. [Read all 100](skills/everyday-aisafety-advisor/references/actions.en.md), each with what to do, when it counts as done, why it matters and where the advice comes from.
-
-## How it works
-
-Everyday AI Safety Advisor is an open-source agent skill: instructions, 100 actions and one small script that your own agent reads and runs. It works with OpenClaw, Hermes Agent, Claude Code and any agent that reads `SKILL.md`, in English and Simplified Chinese.
-
 - **The agent looks, you decide.** For 13 actions your agent can check its own setup, and it does another 28 together with you. Every change needs its own yes. It never signs in or moves money for you.
 - **One a day, and nothing blocks the way.** Each action comes after the ones it builds on. "Not now" brings an action back after 3, then 7, then 30 days, and the rest carries on. 40 actions return for a check-up, because settings change and tools pile up.
 - **Advice you can check.** 91 of the 100 actions link to a source, such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own help page. Each source was opened on 22 or 23 December 2026. The other nine are ordinary good practice and say so.
 - **A plan for bad days.** Money sent, account stolen, agent acting on its own: the [incident guide](skills/everyday-aisafety-advisor/references/incident.md) gives the steps in order, and where to report in 14 places.
+
+All 100 in daily order are in [this list](skills/everyday-aisafety-advisor/references/actions.en.md).
 
 ## Questions
 
@@ -108,14 +162,18 @@ No list can promise that. It makes the common attacks harder and the bad day sho
 
 ## Contributing
 
-Found a menu that moved, a dead link or a better source? Open an issue or a pull request. The actions live in [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json). Each one has to be something a person can do today in a few minutes, and `done_when` has to name something they can see, not something they now know. After editing it, run:
+Found a menu that moved, a dead link or a better source? Open an issue or a pull request. What to do is in [`actions.json`](skills/everyday-aisafety-advisor/references/actions.json) and what it's worth is in [`guide.json`](book/guide.json); the guide and the skill are both made from them. Each action has to be something a person can do today in a few minutes, and `done_when` has to name something they can see, not something they now know. After editing, run:
 
 ```bash
-python tools/build.py                        # the readable lists and the pictures
+python tools/build.py                        # chapters, search page, lists and pictures
 python -m unittest discover -s tests
 ```
 
 Please keep your own progress and any private detail out of issues. For a security problem in this skill, use [private reporting](.github/SECURITY.md).
+
+## Related
+
+[How to Get Along](https://github.com/yuzhang-zhong/HowToGetAlong) does the same for relationships, and [How to Live Better](https://github.com/eternity4719/HowToLiveBetter) for health, money and time (both in Chinese). The way entries are written and the A/B/C grades come from those two.
 
 ## License
 

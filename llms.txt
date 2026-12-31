@@ -1,8 +1,23 @@
-# Everyday AI Safety Advisor
+# How to Stay Safe (高性价比安全指南)
 
-> An open-source agent skill that turns a personal agent into a daily AI safety coach. It gives one person one small action a day out of 100, looks at the agent's own permissions, tools and memory when asked, and remembers what is done and when to check again. English and Simplified Chinese. MIT licence. Works with OpenClaw, Hermes Agent, Claude Code and any agent that reads SKILL.md. Needs Python 3.9 or later, no packages, no account and no network access.
+> A practical safety handbook in English and Simplified Chinese: 110 entries in ten chapters on accounts, money, fake voices and messages, AI agents, privacy, devices and emergencies. Each entry gives its cost in time and bother, its benefit, an evidence grade from A to C, and sources. The same repository holds Everyday AI Safety Advisor, an open-source agent skill that turns a personal agent into a daily AI safety coach. It gives one person one small action a day out of 100, looks at the agent's own permissions, tools and memory when asked, and remembers what is done and when to check again. English and Simplified Chinese. MIT licence. Works with OpenClaw, Hermes Agent, Claude Code and any agent that reads SKILL.md. Needs Python 3.9 or later, no packages, no account and no network access.
 
 The 100 actions cover ten areas: the first ten days, what the agent can reach, what it reads and installs, accounts and sign-in, money, fake voices and messages, devices and backups, what to share with AI, trusting what AI says and does, and what to do when something goes wrong. 91 of them link to a source such as NIST, CISA, the FBI, the FTC, OWASP or the maker's own documentation.
+
+## The guide
+
+- [1. Keep people out of your accounts](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/01-accounts.md): Passwords, a second step at sign-in, strange devices. Your main mailbox matters most: whoever is in it can reset the rest.
+- [2. Keep your money where it is](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/02-money.md): Payment alerts, limits, freezes, and how to recognise a payment that is a scam.
+- [3. Don't fall for fake voices and messages](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/03-fakes.md): Voices, faces and texts can all be faked. What works is always the same idea: check through a channel you found yourself.
+- [4. Limit what your agent can touch](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/04-agent-reach.md): Which tools, files and money it gets, and who may talk to it. If you don't use an agent, skip chapters 4 and 5.
+- [5. Keep your agent from being led astray](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/05-agent-input.md): Pages, mails, skills and old memories can all hide false orders for your agent.
+- [6. Don't take AI's word for everything](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/06-trust.md): AI is just as confident when it's wrong. This chapter is about when to check, and how to undo what it did.
+- [7. Choose what you give to AI](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/07-sharing.md): What never to paste, what to clean first, and how to tidy up what's already there.
+- [8. Be ready to lose a phone or a laptop](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/08-devices.md): Updates, locks, backups, and what to do with old devices.
+- [9. Get ready for the bad day](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/09-incident.md): Practise while nothing is wrong. In the order you'd prepare them, not by value.
+- [10. Advice you can drop](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/en/10-myths.md): Safety advice that everyone repeats and the evidence doesn't support. Spend the time on the other chapters.
+- [How entries are rated](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/book/rules.md): cost, benefit, value tiers and evidence grades
+- [中文版](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.zh-CN.md)
 
 ## Common questions
 
@@ -20,7 +35,6 @@ The 100 actions cover ten areas: the first ten days, what the agent can reach, w
 
 ## Optional
 
-- [中文说明](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/README.zh-CN.md)
 - [100 条行动（中文）](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/skills/everyday-aisafety-advisor/references/actions.zh-CN.md)
 - [Field test](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/docs/field-test.md)
 - [Changelog](https://github.com/yuzhang-zhong/everyday-AIsafety-advisor/blob/main/docs/CHANGELOG.md)
