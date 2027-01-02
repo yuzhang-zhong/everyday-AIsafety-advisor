@@ -173,7 +173,7 @@ python -m unittest discover -s tests
 
 ## 相关项目
 
-[《高性价比关系指南》](https://github.com/yuzhang-zhong/HowToGetAlong)讲怎么和人相处，[《高性价比人生指南》](https://github.com/eternity4719/HowToLiveBetter)讲寿命、钱和时间。条目的写法和 A/B/C 分级是从这两本学来的。
+[《高性价比关系指南》](https://yuzhang-zhong.github.io/HowToGetAlong/)讲怎么和人相处，274 条可以在线检索（[仓库](https://github.com/yuzhang-zhong/HowToGetAlong)）；[《高性价比人生指南》](https://github.com/eternity4719/HowToLiveBetter)讲寿命、钱和时间。条目的写法和 A/B/C 分级是从这两本学来的。
 
 ## 许可
 

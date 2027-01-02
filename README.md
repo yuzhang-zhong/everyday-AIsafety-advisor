@@ -173,7 +173,7 @@ Please keep your own progress and any private detail out of issues. For a securi
 
 ## Related
 
-[How to Get Along](https://github.com/yuzhang-zhong/HowToGetAlong) does the same for relationships, and [How to Live Better](https://github.com/eternity4719/HowToLiveBetter) for health, money and time (both in Chinese). The way entries are written and the A/B/C grades come from those two.
+[How to Get Along](https://yuzhang-zhong.github.io/HowToGetAlong/?lang=en) ([repo](https://github.com/yuzhang-zhong/HowToGetAlong)) does the same for relationships, and [How to Live Better](https://github.com/eternity4719/HowToLiveBetter) for health, money and time (both in Chinese). The way entries are written and the A/B/C grades come from those two.
 
 ## License
 
